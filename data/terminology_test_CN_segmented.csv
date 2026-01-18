@@ -1,37 +1,33 @@
 term,policy,reason
-Agentic AI Fluency,KEEP,Coined term used as the course title; should remain in English.
-Agentic AI,KEEP,Core coined term describing AI built to act as an agent; used as a key concept.
-AI Agents,TRANSLATE,Domain-specific concept that should be translated consistently into Chinese.
-agentic reasoning,TRANSLATE,Domain-specific concept; translate to Chinese in line with other agentic terms.
-agentic planning,TRANSLATE,Domain-specific concept; translate.
-tool use,TRANSLATE,Domain-specific concept; translate as '工具使用'.
-agentic systems,TRANSLATE,Domain-specific concept; translate.
-agentic workflows,TRANSLATE,Domain-specific concept; translate.
-Large Language Models (LLMs),TRANSLATE,Technical concept with established Chinese equivalent '大语言模型'.
-LLMs,TRANSLATE,Abbreviation for Large Language Models; translate consistently.
-ChatGPT,KEEP,Product name; brand name; should not be translated.
-Claude,KEEP,Model/product name; brand.
-Gemini,KEEP,Model/product name; brand.
-OpenAI,KEEP,Brand/company name; maintain English.
-ELIZA,KEEP,Historical AI agent name; keep as proper noun.
-Clippy,KEEP,Historical agent/product name; keep.
-AutoGPT,KEEP,Product name; keep.
-ReAct,KEEP,Model/approach name; keep.
-Chain of Thought,TRANSLATE,Established concept; translate.
-Reflection,TRANSLATE,Established concept; translate.
-Reasoning Models,TRANSLATE,Domain term; translate.
-Artificial Intelligence (AI),TRANSLATE,Core concept; translate to Chinese.
-Neural Network,TRANSLATE,Core technical concept; translate.
-Open-Source Models,TRANSLATE,Domain term; translate.
-Black Box,TRANSLATE,Technical term; translate.
-Mistral,KEEP,Model/brand name; keep.
-LLaMA,KEEP,Model/brand name; keep.
-o-series,TRANSLATE,Model family term; translate.
-Utilities,TRANSLATE,External tools; translate.
-Gmail,KEEP,Brand/product name; keep English.
-Google Sheets,KEEP,Brand/product name; keep English.
-Udacity,KEEP,Brand; keep.
-Discovering Generative AI,KEEP,Course title; keep as proper name.
-Noble AI,KEEP,Company name; keep.
-Advocate,KEEP,Company name; keep.
-MLOps,TRANSLATE,Industry term; translate as '机器学习运维'.
+Agentic AI,KEEP,Coined term central to the topic; should remain in English.
+AI Agents,TRANSLATE,Domain concept that should be translated consistently.
+agentic reasoning,TRANSLATE,Domain concept central to the subject matter.
+agentic systems,TRANSLATE,Domain concept central to the subject matter.
+Large Language Model (LLM),TRANSLATE,Core technical term with established Chinese equivalents.
+Large Language Models (LLMs),TRANSLATE,Plural form of the core term; translation needed for consistency.
+LLMs,TRANSLATE,Acronym for the core term; translation needed.
+ChatGPT,KEEP,Product/brand name that must remain in English.
+Claude,KEEP,Product/brand name that must remain in English.
+Gemini,KEEP,Product/brand name that must remain in English.
+OpenAI,KEEP,Brand/company name that must remain in English.
+Discovering Generative AI,KEEP,Course title; exact string to preserve.
+neural network,TRANSLATE,Technical concept with established Chinese equivalent.
+ELIZA,KEEP,Historical program name; proper noun.
+Clippy,KEEP,Product/brand name.
+AutoGPT,KEEP,Product/brand name.
+Chain of Thought,TRANSLATE,Established technique; translation standard.
+Reflection,TRANSLATE,Technique name; translation standard.
+ReAct,KEEP,Named technique; widely recognized term.
+Reasoning Models,TRANSLATE,Technical class of models; translation needed.
+open-source models,TRANSLATE,Domain concept with established Chinese translation.
+Utilities,TRANSLATE,External tool concept; translation needed.
+Gmail,KEEP,Product name; must remain in English.
+CRM,TRANSLATE,Domain term; commonly translated as 客户关系管理.
+Google Sheets,KEEP,Product name.
+Udacity,KEEP,Organization name.
+Noble AI,KEEP,Company name.
+Advocate,KEEP,Company name.
+Mistral,KEEP,Product/company name.
+LLaMA,KEEP,Model name; brand/term to keep.
+o-series,KEEP,Product family name; brand term.
+DeepSeek,KEEP,Product/model name.

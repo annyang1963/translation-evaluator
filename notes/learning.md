@@ -126,6 +126,29 @@ For the most reliable evaluation, follow these construction rules:
   - Appropriate style and register
   - "This feels right / wrong"
 
+### Systematic Bias: LLM "Fluency" ≠ Human Fluency
+
+**What LLMs subconsciously equate with "fluency":**
+- Longer, syntactically complete sentences
+- Explicit logical connectors ("therefore", "through which", "by means of")
+- Formal, academic register
+- Redundant clarity
+- High token probability patterns seen in textbooks and MT corpora
+- **To the LLM**: complex = careful = fluent
+
+**What humans equate with fluency:**
+- Ease of reading
+- Low cognitive load
+- Shorter, direct constructions
+- Natural pacing
+- Editorial simplicity
+- "I didn't have to think"
+- **To humans**: simple = fluent
+
+**Takeaway**: This is not noise — it's a **systematic bias**. LLMs are trained on formal text and reward complexity. Humans reward simplicity. When LLMs rate verbose translations higher than concise ones, they're not wrong by their training — they're misaligned with human preferences.
+
+**Experiment**: Added a fluency rule to explicitly penalize unnecessary complexity and reward directness.
+
 ### Editing Burden Metric Pitfall
 
 - **Problem**: The "editing burden" approach (asking LLM to identify fixes) doesn't work well for **better translations**.
@@ -180,3 +203,4 @@ For the most reliable evaluation, follow these construction rules:
 | **Coherence** | Terminology penalty | LLM penalizes domain terms; separate terminology from fluency evaluation |
 | **Reporting** | Percentiles | Use both average and 10th percentile to reveal worst-case segments |
 | **Coherence** | LLM fix quality | Suggested fixes can be wrong; use a second LLM to reflect and adjust |
+| **Coherence** | Fluency bias | LLMs reward complexity; humans reward simplicity — systematic misalignment |
