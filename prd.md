@@ -113,8 +113,3 @@ TerminologyScore = 0.6 × TerminologyConsistencyScore + 0.4 × TerminologyCompli
 Weights configurable: Marketing → increase compliance; Technical → increase consistency
 
 - Status: ✅ Implemented in `evaluators/Terminology.ipynb`
-
-#### Factual Accuracy
-- Method: Use an LLM-as-a-Judge to verify factual accuracy and detect any content distortions or hallucinations in the translation.
-- Metric: Binary (Pass/Fail)
-- Implementation strategy: The LLM will be prompted with the source and its translation and asked to identify any factual discrepancies. It can compare statements in both versions to ensure all facts (technical descriptions, numeric values, program outputs, etc.) are consistent. We can even allow the LLM to use tools or RAG if needed. In most cases, however, the source text serves as the ground truth – the LLM just needs to confirm the target hasn’t deviated.

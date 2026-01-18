@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "source_file": "data/test_CN_segmented_4o.xlsx",
+    "timestamp": "2026-01-18T00:00:00",
+    "target_language": "Chinese-simplified",
+    "thresholds": {
+      "adequacy": 0.7,
+      "coherence": 3.0,
+      "terminology": 0.8
+    },
+    "models": {
+      "adequacy": "Unbabel/wmt22-cometkiwi-da",
+      "llm": "gpt-5.2"
+    }
+  },
+  "summary": {
+    "launch_ready": false,
+    "pass_status": {
+      "adequacy": false,
+      "coherence": false,
+      "terminology": true
+    }
+  },
+  "adequacy": {
+    "system_score": 0.4624,
+    "percentiles": {
+      "min": 0.2593,
+      "p10": 0.3211,
+      "p20": null,
+      "p25": 0.3532,
+      "p50": 0.4177,
+      "mean": 0.4624,
+      "max": 0.8368
+    },
+    "segments_evaluated": 96
+  },
+  "coherence": {
+    "score": 2,
+    "score_avg": 2.33,
+    "label": "Poor",
+    "chunks_evaluated": 43,
+    "percentiles": {
+      "min": 1.0,
+      "p10": 1.0,
+      "p25": 2.0,
+      "median": 2.0,
+      "mean": 2.33,
+      "max": 4.0,
+      "std": 0.79
+    },
+    "chunk_results": [
+      {"chunk_index": 1, "segments": 4, "src_chars": 460, "mt_chars": 89},
+      {"chunk_index": 2, "segments": 3, "src_chars": 352, "mt_chars": 102},
+      {"chunk_index": 3, "segments": 5, "src_chars": 469, "mt_chars": 131},
+      {"chunk_index": 4, "segments": 3, "src_chars": 343, "mt_chars": 100},
+      {"chunk_index": 5, "segments": 3, "src_chars": 330, "mt_chars": 87},
+      {"chunk_index": 6, "segments": 1, "src_chars": 353, "mt_chars": 36},
+      {"chunk_index": 7, "segments": 1, "src_chars": 254, "mt_chars": 23},
+      {"chunk_index": 8, "segments": 1, "src_chars": 379, "mt_chars": 16},
+      {"chunk_index": 9, "segments": 2, "src_chars": 476, "mt_chars": 51},
+      {"chunk_index": 10, "segments": 5, "src_chars": 494, "mt_chars": 173},
+      {"chunk_index": 11, "segments": 4, "src_chars": 407, "mt_chars": 84},
+      {"chunk_index": 12, "segments": 3, "src_chars": 488, "mt_chars": 80},
+      {"chunk_index": 13, "segments": 1, "src_chars": 375, "mt_chars": 23},
+      {"chunk_index": 14, "segments": 1, "src_chars": 389, "mt_chars": 35},
+      {"chunk_index": 15, "segments": 1, "src_chars": 234, "mt_chars": 26},
+      {"chunk_index": 16, "segments": 1, "src_chars": 378, "mt_chars": 27},
+      {"chunk_index": 17, "segments": 3, "src_chars": 302, "mt_chars": 74},
+      {"chunk_index": 18, "segments": 1, "src_chars": 398, "mt_chars": 25},
+      {"chunk_index": 19, "segments": 1, "src_chars": 352, "mt_chars": 24},
+      {"chunk_index": 20, "segments": 1, "src_chars": 394, "mt_chars": 28},
+      {"chunk_index": 21, "segments": 1, "src_chars": 395, "mt_chars": 26},
+      {"chunk_index": 22, "segments": 1, "src_chars": 390, "mt_chars": 30},
+      {"chunk_index": 23, "segments": 1, "src_chars": 342, "mt_chars": 25},
+      {"chunk_index": 24, "segments": 3, "src_chars": 500, "mt_chars": 49},
+      {"chunk_index": 25, "segments": 6, "src_chars": 461, "mt_chars": 102},
+      {"chunk_index": 26, "segments": 4, "src_chars": 317, "mt_chars": 63},
+      {"chunk_index": 27, "segments": 1, "src_chars": 301, "mt_chars": 21},
+      {"chunk_index": 28, "segments": 1, "src_chars": 287, "mt_chars": 26},
+      {"chunk_index": 29, "segments": 1, "src_chars": 373, "mt_chars": 18},
+      {"chunk_index": 30, "segments": 1, "src_chars": 370, "mt_chars": 26},
+      {"chunk_index": 31, "segments": 2, "src_chars": 376, "mt_chars": 39},
+      {"chunk_index": 32, "segments": 7, "src_chars": 501, "mt_chars": 134},
+      {"chunk_index": 33, "segments": 4, "src_chars": 469, "mt_chars": 63},
+      {"chunk_index": 34, "segments": 1, "src_chars": 372, "mt_chars": 28},
+      {"chunk_index": 35, "segments": 1, "src_chars": 395, "mt_chars": 11},
+      {"chunk_index": 36, "segments": 2, "src_chars": 324, "mt_chars": 34},
+      {"chunk_index": 37, "segments": 3, "src_chars": 440, "mt_chars": 49},
+      {"chunk_index": 38, "segments": 5, "src_chars": 480, "mt_chars": 92},
+      {"chunk_index": 39, "segments": 2, "src_chars": 455, "mt_chars": 47},
+      {"chunk_index": 40, "segments": 1, "src_chars": 353, "mt_chars": 5},
+      {"chunk_index": 41, "segments": 1, "src_chars": 395, "mt_chars": 11},
+      {"chunk_index": 42, "segments": 1, "src_chars": 358, "mt_chars": 14},
+      {"chunk_index": 43, "segments": 1, "src_chars": 284, "mt_chars": 14}
+    ]
+  },
+  "terminology": {
+    "terminology_score": 0.91,
+    "consistency_score": 0.88,
+    "compliance_score": 0.95,
+    "keep_terms_count": 20,
+    "translate_terms_count": 12,
+    "term_results": [
+      {"term": "Agentic AI Fluency", "policy": "KEEP", "score": 0.0, "status": "FAIL", "expected": 4, "found": 4, "preserved": 0, "translated": 4, "violations": ["Agentic AI 熟练度"]},
+      {"term": "Agentic AI", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 18, "found": 18, "preserved": 9, "omitted": 9},
+      {"term": "AI Agents", "policy": "TRANSLATE", "score": 0.50, "hhi": 0.500, "expected": 6, "found": 6, "unique_translations": 2, "variants": ["ai 代理", "omitted"]},
+      {"term": "AI Agent", "policy": "TRANSLATE", "score": 0.39, "hhi": 0.388, "expected": 11, "found": 11, "unique_translations": 4, "variants": ["agentic ai", "ai 代理", "omitted", "代理型 ai"]},
+      {"term": "agentic reasoning", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 1, "found": 1, "unique_translations": 1},
+      {"term": "Large Language Model (LLM)", "policy": "TRANSLATE", "score": 0.62, "hhi": 0.625, "expected": 4, "found": 4, "unique_translations": 2, "variants": ["omitted", "大型语言模型 (llm)"]},
+      {"term": "LLMs", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 40, "found": 40, "unique_translations": 1},
+      {"term": "Generative AI", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 5, "found": 5, "unique_translations": 1},
+      {"term": "ChatGPT", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 5, "found": 5, "omitted": 5},
+      {"term": "Claude", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 2, "found": 2, "omitted": 2},
+      {"term": "Gemini", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 2, "found": 2, "omitted": 2},
+      {"term": "Discovering Generative AI", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "Udacity", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 4, "found": 4, "omitted": 4},
+      {"term": "Neural Network", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 3, "found": 3, "unique_translations": 1},
+      {"term": "black boxes", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 1, "found": 1, "unique_translations": 1},
+      {"term": "open-source models", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 3, "found": 3, "unique_translations": 1},
+      {"term": "Chain of Thought", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 2, "found": 2, "omitted": 2},
+      {"term": "Reflection", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 2, "found": 2, "omitted": 2},
+      {"term": "ReAct", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 2, "found": 2, "omitted": 2},
+      {"term": "Mistral", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "Meta's LLaMA models", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "DeepSeek", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "OpenAI's o-series", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "OpenAI", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 3, "found": 3, "omitted": 3},
+      {"term": "ELIZA", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 2, "found": 2, "omitted": 2},
+      {"term": "MIT", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 5, "found": 5, "omitted": 5},
+      {"term": "Microsoft's Clippy", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "AlphaGo", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "AutoGPT", "policy": "KEEP", "score": 1.0, "status": "PASS", "expected": 1, "found": 1, "omitted": 1},
+      {"term": "Reasoning Agents", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 1, "found": 1, "unique_translations": 1},
+      {"term": "reasoning models", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 4, "found": 4, "unique_translations": 1},
+      {"term": "utilities", "policy": "TRANSLATE", "score": 1.0, "hhi": 1.0, "expected": 5, "found": 5, "unique_translations": 1}
+    ]
+  }
+}
+
