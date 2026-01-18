@@ -26,6 +26,18 @@
   2. Enforce this rule during the translation process
   3. Validate compliance post-translation during evaluation
 
+### Separation of Concerns: Adequacy vs Terminology
+
+- **Decision**: Moved do-not-translate term handling from Adequacy to Terminology evaluation.
+- **Rationale**: 
+  - Adequacy (COMET) measures semantic preservation — whether meaning is conveyed
+  - Terminology measures term handling — whether terms are kept/translated correctly
+  - Mixing both in one score makes it harder to diagnose issues
+- **Result**: 
+  - Adequacy.ipynb now uses only COMETKiwi (no LLM penalty)
+  - Terminology.ipynb handles KEEP terms (must stay in English) and TRANSLATE terms (consistency)
+- **Takeaway**: Keep evaluation dimensions orthogonal for clearer diagnostics.
+
 ### Low COMET Scores on Short/Fragmented Text
 
 - Translations with **low COMET scores** tend to be:
@@ -273,7 +285,8 @@ For the most reliable evaluation, follow these construction rules:
 |------|----------|-------------|
 | **Adequacy** | COMET scores | High score ≠ good fluency; measures adequacy, not naturalness |
 | **Adequacy** | COMET models | Light version for speed; larger versions available |
-| **Adequacy** | Do-not-translate terms | Use LLM to detect; enforce during translation, not just evaluation |
+| **Adequacy** | Do-not-translate terms | Moved to Terminology; keep Adequacy focused on semantic preservation |
+| **Adequacy** | Separation of concerns | Keep evaluation dimensions orthogonal (Adequacy=meaning, Terminology=terms) |
 | **Adequacy** | Score interpretation | 0.6-0.7 on titles ≈ 0.8 on full sentences; normalize by segment type |
 | **Coherence** | Chunk size | ~500 source chars works well; too large or small causes issues |
 | **Coherence** | LLM strictness | Must enforce via rubric, score caps, and skeptical persona |

@@ -43,20 +43,19 @@ Each evaluator will implement a consistent function signature, returning a per-s
   - `errors`/`warnings` (optional)
 
 ### Backend decisions (v0)
-- **Adequacy (implemented)**: Hugging Face **COMETKiwi** model `Unbabel/wmt22-cometkiwi-da` via the **COMET library** (`unbabel-comet`) (GPU/CPU).
-- **Literal translation penalty (implemented)**: OpenAI API with structured outputs for:
-  - Pass 1: Do-not-translate terminology extraction (brands, products, acronyms, code identifiers)
-  - Pass 2: Per-segment violation detection + severity scoring
-  - Penalty formula: `p_i = w × (severity_i / 5)`, `P = min(P_max, Σp_i)` with `w=0.06`, `P_max=0.30`
+- **Adequacy (implemented)**: Hugging Face **COMETKiwi** model `Unbabel/wmt22-cometkiwi-da` via the **COMET library** (`unbabel-comet`) (GPU/MPS/CPU).
 - **Coherence & Fluency (implemented)**: OpenAI API with `gpt-5-nano` model:
-  - Chunked evaluation (~30 segments per chunk) to handle long documents
-  - Weighted-average aggregation of chunk scores; combined issues with original indices
-  - Structured JSON output with score (1-5), label, rationale, and issues list
-  - Issues include segment indices, types, severity for targeted review
+  - Character-based chunked evaluation (~500 source chars per chunk)
+  - Average aggregation of chunk scores; 10th percentile for worst-case
+  - Structured JSON output with score (1-5), label, rationale
+- **Terminology (implemented)**: OpenAI API with `gpt-5-nano` model:
+  - LLM-based term extraction with KEEP/TRANSLATE policies
+  - LLM-based translation finding (batch by term)
+  - HHI scoring for TRANSLATE terms, binary compliance for KEEP terms
 - **LLM-as-judge**: use OpenAI models (credentials provided) for:
-  - coherence & fluency (✅ implemented in Coherence.ipynb with gpt-5-nano)
+  - coherence & fluency (✅ Coherence.ipynb)
+  - terminology (✅ Terminology.ipynb)
   - factual accuracy (planned)
-  - terminology extraction (implemented in overall.ipynb)
 
 ### Environment caveat (Python 3.14)
 `unbabel-comet==2.2.x` currently imports internal `functools` symbols removed in Python 3.14 (`_HashedSeq`). In `evaluators/overall.ipynb` we add a small compatibility shim before importing `comet` so the COMET library can load on Python 3.14.
@@ -70,9 +69,9 @@ For coherence & fluency, "document-level" means the **whole document**:
 - `io/` (to be created)
   - `excel_reader.py`: load `.xlsx`, enumerate sheets, normalize rows
 - `evaluators/`
-  - `adequacy.py`: COMETKiwi adequacy score (0–1) + literal translation penalty
+  - `adequacy.py`: COMETKiwi adequacy score (0–1)
   - `coherence.py`: LLM-as-judge coherence & fluency (1–5) on grouped text
-  - `terminology.py`: term extraction + consistency scoring via HHI (0–10)
+  - `terminology.py`: term extraction + consistency scoring via HHI (0–1)
   - `factual.py`: LLM-as-judge factual consistency (Pass/Fail)
 - `reports/` (to be created)
   - write per-segment + summary aggregates to `.xlsx`/`.csv`
@@ -84,21 +83,25 @@ Installed locally to inspect Excel files:
 
 We will decide later whether to add heavyweight COMET/torch deps locally or use a hosted API.
 
-### Completed implementation (overall.ipynb → Adequacy)
-The `evaluators/overall.ipynb` notebook implements the **Adequacy** dimension:
+### Completed implementation (Adequacy.ipynb → Adequacy)
+The `evaluators/Adequacy.ipynb` notebook implements the **Adequacy** dimension:
+
+#### Overview
 1. **Data loading**: Load `.xlsx` files, normalize to `src`/`mt`/`language` schema
 2. **COMETKiwi scoring**: Per-segment quality scores (0-1) using `Unbabel/wmt22-cometkiwi-da`
-3. **Pass 1 - Terminology extraction**: LLM extracts do-not-translate terms with structured JSON output
-4. **Pass 2 - Violation detection**: LLM judges each segment for literal translation violations, returns severity (1-5)
-5. **Penalty computation**: Bounded penalty capped at 0.30 to avoid dominating COMET score
-6. **Adjusted score**: `comet_adjusted = cometkiwi_da_score - literal_penalty`
-7. **Export**: Summary statistics and CSV output with violations
+3. **Percentile analysis**: Report min, 10th, 20th, 25th, median, average, max
+4. **Low-score inspection**: Display 20 lowest-scoring segments for review
 
-Key outputs per segment:
-- `cometkiwi_da_score`: Raw COMET score
-- `literal_violations`: JSON array of detected violations
-- `literal_penalty`: Computed penalty (0-0.30)
-- `comet_adjusted`: Final adjusted score
+#### Key Outputs
+- `cometkiwi_da_score`: Per-segment COMET score (0-1)
+- `system_score`: Document-level average score
+- Percentile statistics for quality distribution analysis
+
+#### Note on Do-Not-Translate Terms
+The LLM-based literal translation penalty (Pass 1 + Pass 2) was removed from Adequacy.
+Do-not-translate term handling is now part of **Terminology Consistency** evaluation:
+- KEEP policy terms are checked for preservation in target
+- Violations are penalized in the terminology score, not adequacy
 
 ### Completed implementation (Coherence.ipynb → Coherence & Fluency)
 The `evaluators/Coherence.ipynb` notebook implements the **Coherence & Fluency** dimension:
