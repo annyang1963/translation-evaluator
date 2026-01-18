@@ -2,11 +2,19 @@
 
 This document tracks decisions and the concrete implementation plan as we build.
 
-### Current state (2026-01-15)
+### Current state (2026-01-18)
 - `evaluators/overall.ipynb` is **complete** with:
   - COMETKiwi scoring via COMET library
   - LLM-as-judge literal translation penalty (Pass 1 + Pass 2)
   - Adjusted COMET score computation
+- `evaluators/Coherence.ipynb` is **complete** with:
+  - LLM-as-judge coherence & fluency evaluation (1-5 scale)
+  - Chunked evaluation for long documents
+- `evaluators/Terminology.ipynb` is **complete** with:
+  - LLM-based terminology extraction (KEEP/TRANSLATE policies)
+  - LLM-based translation finding (batch by term)
+  - HHI consistency scoring for TRANSLATE terms
+  - Binary compliance scoring for KEEP terms
 - `evaluators/*.py` are stubs (logic kept inline in notebook for experimentation).
 - Datasets exist in `data/*.xlsx` with two main schemas:
   - Fluency: `component_id`, `progress_key`, `source`, `translation` (+ optional `language`)
@@ -129,9 +137,15 @@ For the most reliable evaluation, follow these construction rules:
 
 3. **Handle Titles Separately**: If you are scoring UI strings or a list of titles, evaluate them as a separate batch. Be aware that a **0.6–0.7 on a title might be equivalent in quality to a 0.8 on a full sentence**.
 
-### Terminology Consistency (Planned Implementation)
+### Completed implementation (Terminology.ipynb → Terminology Consistency)
+The `evaluators/Terminology.ipynb` notebook implements the **Terminology Consistency** dimension:
 
-**Goal**: Extend terminology evaluation beyond consistency to also penalize cases where terms should not be translated but were translated, while keeping metrics interpretable and robust.
+#### Overview
+1. **Data loading**: Load `.xlsx` files, normalize to `src`/`mt`/`language` schema
+2. **Term extraction**: LLM extracts terminology with policy classification (KEEP/TRANSLATE)
+3. **Translation finding**: LLM finds how each term was translated (batch by term)
+4. **Scoring**: HHI for TRANSLATE terms, binary compliance for KEEP terms
+5. **Export**: Results with per-term scores and violations
 
 #### Terminology Types
 Each extracted source term is classified into exactly one policy:
@@ -144,33 +158,42 @@ Each extracted source term is classified into exactly one policy:
 - **KEEP**: Must remain in English in the target (brand names, product names, coined terms, model names, APIs, UI labels)
 - **TRANSLATE**: Expected to be translated; consistency matters
 
-No probabilistic confidence. All decisions are binary.
-
 #### Extraction (LLM-based, source-side)
-- **Input**: source text segments
+- **Input**: Combined source text (numbered segments)
 - **Output**: list of `{term, policy}`
 - **Rules**:
   - Exclude common nouns and generic technical concepts
   - Prefer multi-word proper nouns
   - If uncertain, omit the term
+- **Deduplication**: Case-insensitive deduplication of extracted terms
 - Extraction is **high-precision, low-recall** by design
 
-#### Evaluation Logic (target-side)
+#### Translation Finding (LLM-based, target-side)
+- **Batch by term**: One LLM call per term for accuracy
+- **Pre-filtering**: Only send segments containing the term (case-insensitive match)
+- **Occurrence tracking**: Count expected occurrences in source, validate against found translations
+- **Normalization rules in prompt**:
+  - Minimal extraction (no surrounding context)
+  - Use half-width brackets `()`
+  - Lowercase English
+  - No extra spaces
+
+#### Scoring Logic
 
 **1. TRANSLATE terms → Consistency via HHI**
-- For each TRANSLATE term:
-  - Collect all target realizations across segments
-  - Compute Herfindahl–Hirschman Index: `HHI = Σ(p_i²)` where p_i is proportion of each distinct translation
-  - `TermConsistencyScore = 10 × HHI` (10 = perfectly consistent, lower = inconsistent)
-- Aggregate across terms: simple mean (default) or frequency-weighted mean
+- Collect all target realizations across segments
+- Normalize: lowercase, strip whitespace
+- Compute HHI: `HHI = Σ(p_i²)` where p_i is proportion of each distinct translation
+- `TermConsistencyScore = HHI` (1.0 = perfectly consistent, lower = inconsistent)
+- Aggregate across terms: simple mean
 
 **2. KEEP terms → Compliance check (binary)**
-- For each KEEP term:
-  - Exact match preserved → PASS (score = 10)
-  - Translated / partially translated / transliterated → FAIL (score = 0)
+- Compare translation to source term (case-insensitive)
+- Preserved → PASS (score = 1.0)
+- Translated / partially translated / transliterated → FAIL (score = 0)
 - `TerminologyComplianceScore = mean(KEEP_term_scores)`
 
-#### Final Terminology Score (0–10)
+#### Final Terminology Score (0–1)
 ```
 TerminologyScore = 0.6 × TerminologyConsistencyScore + 0.4 × TerminologyComplianceScore
 ```
@@ -178,39 +201,26 @@ Weights configurable:
 - Marketing / branding → increase compliance weight
 - Technical docs → increase consistency weight
 
-#### Reporting & Debuggability (Required)
-Always log sub-scores and violations:
-```json
-{
-  "terminology": {
-    "overall": 7.8,
-    "consistency_hhi": 8.9,
-    "compliance_keep": 6.0,
-    "violations": [
-      {
-        "term": "Agentic AI",
-        "policy": "KEEP",
-        "found": "智能体AI"
-      }
-    ]
-  }
-}
+#### Key Outputs
+- `terminology_score`: Final weighted score (0-1)
+- `compliance_score`: KEEP terms compliance (0-1)
+- `consistency_score`: TRANSLATE terms HHI average (0-1)
+- `results`: Per-term details (policy, expected/found counts, score, violations)
+- `translations_by_term`: Raw LLM output for debugging
+
+#### Reporting Format
 ```
+📌 ChatGPT [KEEP]: PASS ✓ (Score: 1.00)
+   Expected: 5, Found: 5
+   Preserved: 5, Translated: 0, Omitted: 0
 
-#### Design Principles (Non-negotiable)
-- Do not overload HHI with correctness logic
-- Consistency ≠ correctness
-- Binary decisions > fuzzy penalties
-- Missing a term is better than hallucinating one
-- All penalties must be bounded and explainable
+📌 prompt [TRANSLATE]: HHI=0.720 → Score: 0.72 (varied)
+   Expected: 12, Found: 12
+   Unique translations: 2
+   Variants: ['提示词', '提示']
 
-### Next implementation steps
-- Define a small "runner" script (CLI) that:
-  - loads one or more `.xlsx` files
-  - normalizes records
-  - runs selected evaluators
-  - writes outputs to `reports/`
-- Implement remaining evaluators:
-  - `factual.py`: LLM-as-judge factual accuracy
-  - `terminology.py`: Term consistency via HHI + KEEP compliance
-- Add prompt templates under `prompts/` for the LLM-as-judge evaluators (factual accuracy).
+KEEP terms (Compliance):       3 terms, Score: 0.85
+TRANSLATE terms (Consistency): 13 terms, Score: 0.91
+
+🎯 FINAL TERMINOLOGY SCORE: 0.89
+```

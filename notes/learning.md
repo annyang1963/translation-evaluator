@@ -188,6 +188,74 @@ For the most reliable evaluation, follow these construction rules:
 
 ---
 
+## Terminology Evaluation (LLM-based)
+
+### Batch by Term for Accuracy
+
+- **Problem**: Sending all terms to the LLM in one call leads to confusion and missed translations.
+- **Solution**: Process **one term at a time** — make separate LLM calls for each term.
+- **Tradeoff**: More LLM calls, but each call is focused and more accurate.
+- **Takeaway**: When precision matters more than speed, batch by the unit you're evaluating.
+
+### LLM Extracts Too Much Context
+
+- **Problem**: When asked to find how a term was translated, the LLM often includes surrounding words.
+  - Example: "Large Language Model" → "深入了解大型语言模型" (includes "深入了解" = "explore deeply")
+- **Solution**: Add explicit examples in the prompt showing correct vs wrong extraction:
+  ```
+  ✓ CORRECT: "Large Language Model" → "大型语言模型"
+  ✗ WRONG: "Large Language Model" → "深入了解大型语言模型" (includes extra words)
+  ```
+- **Takeaway**: LLMs need explicit negative examples to understand boundaries.
+
+### Normalize Translations for Fair Comparison
+
+- **Problem**: Same translation appears different due to formatting:
+  - `大型语言模型（LLM）` (full-width brackets)
+  - `大型语言模型 (llm)` (half-width with space)
+  - These are semantically identical but counted as different.
+- **Solution**: Instruct LLM to normalize output:
+  - Use half-width brackets `()`
+  - Lowercase English
+  - No extra spaces
+- **Alternative**: Post-process with normalization function (but LLM normalization is cleaner).
+- **Takeaway**: Define a canonical output format in the prompt to avoid false inconsistencies.
+
+### Pre-filter Segments Before LLM Calls
+
+- **Problem**: Sending all segments to LLM wastes tokens and confuses the model.
+- **Solution**: Use simple string matching to find segments containing each term, then only send those to the LLM.
+- **Implementation**: `src.lower().count(term_lower)` to find occurrences.
+- **Benefit**: Reduces token usage by 80-90% and improves accuracy.
+- **Takeaway**: Do cheap filtering first; reserve LLM for tasks that need understanding.
+
+### Track Expected vs Found Occurrences
+
+- **Problem**: Hard to know if LLM missed translations or if term genuinely doesn't appear.
+- **Solution**: Pre-count occurrences in source, compare to LLM's found count.
+- **Output format**:
+  ```
+  [1/16] ChatGPT: 5 occurrences in 4 segments... found 5 ✓
+  [2/16] prompt: 12 occurrences in 8 segments... found 10 ✗ (expected 12)
+  ```
+- **Takeaway**: Always validate LLM output against ground truth when possible.
+
+### Case-Insensitive Deduplication for Terms
+
+- **Problem**: Same term extracted with different capitalization:
+  - "AI Agents" and "AI agents" are the same term
+- **Solution**: Deduplicate terms case-insensitively before evaluation.
+- **Implementation**: Keep first occurrence, remove duplicates based on `.lower()`.
+- **Takeaway**: Normalize early in the pipeline to avoid downstream issues.
+
+### HHI is Sensitive to Minor Variations
+
+- **Problem**: HHI treats "提示词" and "提示" as completely different translations.
+- **Observation**: This is actually correct behavior — they ARE different translations.
+- **Takeaway**: HHI correctly penalizes inconsistency. If you want to be lenient, adjust the consistency weight in the final score, not the HHI calculation.
+
+---
+
 ## Summary
 
 | Area | Learning | Key Insight |
@@ -204,3 +272,9 @@ For the most reliable evaluation, follow these construction rules:
 | **Reporting** | Percentiles | Use both average and 10th percentile to reveal worst-case segments |
 | **Coherence** | LLM fix quality | Suggested fixes can be wrong; use a second LLM to reflect and adjust |
 | **Coherence** | Fluency bias | LLMs reward complexity; humans reward simplicity — systematic misalignment |
+| **Terminology** | Batch by term | Process one term at a time for accuracy; more calls but better results |
+| **Terminology** | Context extraction | LLM extracts too much; use explicit ✓/✗ examples in prompt |
+| **Terminology** | Normalization | Instruct LLM to use canonical format (half-width brackets, lowercase) |
+| **Terminology** | Pre-filtering | Use string matching before LLM calls to reduce tokens and improve accuracy |
+| **Terminology** | Validation | Track expected vs found occurrences to catch LLM misses |
+| **Terminology** | Deduplication | Case-insensitive dedupe of terms before evaluation |

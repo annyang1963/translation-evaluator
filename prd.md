@@ -49,29 +49,35 @@ All rows will be normalized into a common “segment record”:
 - Status: ✅ Implemented in `evaluators/Coherence.ipynb`
 
 #### Terminology Consistency
-- **Goal**: Extend terminology evaluation beyond consistency to also penalize cases where terms should not be translated but were translated, while keeping metrics interpretable and robust.
-- **Metric**: Quantifiable score (0-10)
+- **Goal**: Evaluate terminology handling: penalize untranslated terms that should be translated, and translated terms that should remain in English.
+- **Metric**: Quantifiable score (0-1)
 
 **Terminology Types** — Each extracted source term is classified into exactly one policy:
 - `KEEP`: Must remain in English in the target (brand names, product names, coined terms, model names, APIs, UI labels)
 - `TRANSLATE`: Expected to be translated; consistency matters
 
 **Extraction (LLM-based, source-side)**:
-- Input: source text segments
+- Input: source text segments (combined)
 - Output: list of `{term, policy}`
 - Rules: Exclude common nouns; prefer multi-word proper nouns; if uncertain, omit
 - High-precision, low-recall by design
+- Deduplicate terms with variant capitalization (case-insensitive)
 
 **Evaluation Logic (target-side)**:
 
-1. **TRANSLATE terms → Consistency via HHI**
+1. **Find translations**: For each term, use LLM to extract exact translations from target segments
+   - Process one term at a time (batch by term) for accuracy
+   - Pre-filter segments containing the term before calling LLM
+   - Track expected vs found occurrences for validation
+
+2. **TRANSLATE terms → Consistency via HHI**
    - Collect all target realizations across segments
    - Compute HHI: `HHI = Σ(p_i²)` where p_i is proportion of each distinct translation
-   - `TermConsistencyScore = 10 × HHI` (10 = perfectly consistent)
-   - Aggregate: simple mean or frequency-weighted mean
+   - `TermConsistencyScore = HHI` (1.0 = perfectly consistent)
+   - Normalize translations: lowercase, half-width brackets, collapse spaces
 
-2. **KEEP terms → Compliance check (binary)**
-   - Exact match preserved → PASS (score = 10)
+3. **KEEP terms → Compliance check (binary)**
+   - Exact match preserved (case-insensitive) → PASS (score = 1.0)
    - Translated/transliterated → FAIL (score = 0)
    - `TerminologyComplianceScore = mean(KEEP_term_scores)`
 
@@ -81,7 +87,7 @@ TerminologyScore = 0.6 × TerminologyConsistencyScore + 0.4 × TerminologyCompli
 ```
 Weights configurable: Marketing → increase compliance; Technical → increase consistency
 
-- Status: 🔲 Planned
+- Status: ✅ Implemented in `evaluators/Terminology.ipynb`
 
 #### Factual Accuracy
 - Method: Use an LLM-as-a-Judge to verify factual accuracy and detect any content distortions or hallucinations in the translation.
