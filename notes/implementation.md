@@ -3,13 +3,12 @@
 This document tracks decisions and the concrete implementation plan as we build.
 
 ### Current state (2026-01-18)
-- `evaluators/overall.ipynb` is **complete** with:
-  - COMETKiwi scoring via COMET library
-  - LLM-as-judge literal translation penalty (Pass 1 + Pass 2)
-  - Adjusted COMET score computation
+- `evaluators/Adequacy.ipynb` is **complete** with:
+  - COMETKiwi scoring via COMET library (0-1 scale)
+  - Percentile analysis (10th, 25th, 50th, average)
 - `evaluators/Coherence.ipynb` is **complete** with:
   - LLM-as-judge coherence & fluency evaluation (1-5 scale)
-  - Chunked evaluation for long documents
+  - Character-based chunked evaluation
 - `evaluators/Terminology.ipynb` is **complete** with:
   - LLM-based terminology extraction (KEEP/TRANSLATE policies)
   - LLM-based translation finding (batch by term)
@@ -103,29 +102,59 @@ Key outputs per segment:
 
 ### Completed implementation (Coherence.ipynb → Coherence & Fluency)
 The `evaluators/Coherence.ipynb` notebook implements the **Coherence & Fluency** dimension:
-1. **Data loading**: Load `.xlsx` files, normalize to `src`/`mt`/`language` schema
-2. **Chunked evaluation**: Documents split into chunks of ~30 segments to handle long files
-3. **LLM-as-Judge**: OpenAI API with `gpt-5-nano` model evaluates each chunk
-4. **Aggregation**: Weighted-average scores by segment count; all issues combined with original indices
-5. **Structured output**: JSON schema enforcing score (1-5), label, rationale, and issues list
-6. **Issue tracking**: Each issue includes segment_index, issue_type, problematic_text, explanation, severity
-7. **Export**: Results saved to CSV with full issue details and per-chunk results
 
-Key outputs per document:
-- `coherence_score`: Final score 1-5 (rounded weighted average)
-- `coherence_score_avg`: Precise weighted average across chunks
-- `coherence_label`: Excellent/Good/Acceptable/Poor/Very Poor
-- `rationale`: Combined rationale from all chunks
-- `issues`: JSON array of specific coherence/fluency issues with segment indices
+#### Overview
+1. **Data loading**: Load `.xlsx` files, normalize to `src`/`mt`/`language` schema
+2. **Character-based chunking**: Split by source character count (~500 chars/chunk)
+3. **Holistic LLM evaluation**: Each chunk evaluated as continuous text
+4. **Aggregation**: Average scores across chunks; 10th percentile for worst-case
+5. **Structured output**: JSON schema with score, label, rationale, examples
+
+#### Prompt Engineering (5 iterations documented)
+- **V1**: Editing test + reading effort — abandoned (editing burden counterproductive)
+- **V2**: Native reading effort test only — **THE BEST PROMPT**
+- **V3**: Excluded terminology/factual accuracy from fluency eval
+- **V4**: Added fluency-specific rules
+- **V5**: Adjusted for over-tuning
+
+#### Key Prompt Components ("Native Reading Effort Test")
+The LLM is instructed to:
+- Act as a "skeptical native editor, not polite reviewer"
+- Evaluate reading effort: pauses, re-reading, mental re-parsing
+- Reward "native-sounding" only, NOT just "understandable"
+- Assess holistically: logical flow, pronoun consistency, transitions
+- Apply hard score caps:
+  - Frequent re-reading → score ≤ 2
+  - Cross-sentence coherence issues → score ≤ 3
+  - Repeated literal patterns → score ≤ 2
+  - Can identify concrete fixes → score ≤ 4 (not 5)
+
+#### Chunking Strategy
+- `CHUNK_SIZE_CHARS = 500` (source characters per chunk)
+- Source and translation provided as **separate blocks** (not interleaved)
+- Each chunk evaluated independently, then aggregated
+
+#### Scoring Rubric
+| Score | Label | Description |
+|-------|-------|-------------|
+| 5 | Excellent | Indistinguishable from professional native writing (rare) |
+| 4 | Good | Native-quality, at most 1-2 minor issues |
+| 3 | Acceptable | Clearly translated, some non-native phrasing |
+| 2 | Poor | Heavily machine-translated, sustained reading effort |
+| 1 | Very Poor | Severe disfluency or coherence breakdowns |
+
+#### Key Outputs
+- `score`: Final score 1-5 (rounded average)
+- `score_avg`: Precise average across chunks
+- `label`: Excellent/Good/Acceptable/Poor/Very Poor
+- `rationale`: Combined rationale with 'original → suggested fix' examples
 - `chunks_evaluated`: Number of chunks processed
 - `chunk_results`: Per-chunk scores and details (for debugging)
 
-Issue types:
-- literal_translation, terminology_error, unnatural_fluency, awkward_phrasing
-- word_choice_error, grammar_error, sentence_structure_error
-- register_mismatch, punctuation_error, other
-
-Severity levels: minor, moderate, major
+#### Percentile Analysis
+- Average score: Overall quality indicator
+- 10th percentile: Reveals worst-case chunks
+- Both reported for full quality picture
 
 ### Segment Construction Guidelines
 

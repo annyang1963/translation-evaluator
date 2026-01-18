@@ -108,10 +108,21 @@ For the most reliable evaluation, follow these construction rules:
 ### Difficulty Differentiating Score 2 vs 3
 
 - **Problem**: LLM emphasizes **meaning clarity**, not awkwardness or readability. As long as meaning is clear, it tends to give score 3+.
-- **Solution**: Use **editing burden** to penalize poor readability.
-  - Frame the question as: "How much effort would an editor need to fix this?"
-  - Score 2 = requires significant rewriting to sound natural
-  - Score 3 = requires moderate edits but structure is salvageable
+- **Solution**: Focus on **reading effort** not editing burden.
+  - Frame as: "Does reading feel mentally tiring despite being understandable?"
+  - If tiring → score ≤ 2, regardless of meaning clarity
+  - Score 2 = sustained reading effort required
+  - Score 3 = some non-native phrasing but readable
+
+### Prompt Iteration is Essential
+
+- **Observation**: 5 prompt versions were tested before finding the best approach
+- **V1 (abandoned)**: Editing test + reading effort — editing burden was counterproductive
+- **V2 (best)**: Native reading effort test only — focus on reading experience
+- **V3**: Added exclusions for terminology and factual accuracy
+- **V4**: Added fluency-specific rules
+- **V5**: Adjusted for over-tuning
+- **Takeaway**: Document prompt versions with clear labels (e.g., `#### THE BEST PROMPT ####`) so you can revert and compare.
 
 ### LLM vs Human Evaluation Gap
 - **LLM rewards**:
@@ -268,6 +279,8 @@ For the most reliable evaluation, follow these construction rules:
 | **Coherence** | LLM strictness | Must enforce via rubric, score caps, and skeptical persona |
 | **Coherence** | Prompt format | Separate source and translation blocks; don't interleave |
 | **Coherence** | Editing burden metric | Doesn't work for good translations; LLM finds more "fixes" in fluent text |
+| **Coherence** | Reading effort test | Focus on "does reading feel tiring?" not "what needs fixing" |
+| **Coherence** | Prompt iteration | 5 versions tested; document with clear labels to compare and revert |
 | **Coherence** | Terminology penalty | LLM penalizes domain terms; separate terminology from fluency evaluation |
 | **Reporting** | Percentiles | Use both average and 10th percentile to reveal worst-case segments |
 | **Coherence** | LLM fix quality | Suggested fixes can be wrong; use a second LLM to reflect and adjust |

@@ -27,25 +27,50 @@ All rows will be normalized into a common “segment record”:
 
 ### Method
 #### Adequacy
-- Method: Use **COMETKiwi** from Hugging Face (`Unbabel/wmt22-cometkiwi-da`) via the **COMET library** (`unbabel-comet`) to score adequacy, complemented by an **LLM-as-Judge literal translation penalty** system.
-- Metric: Quantifiable score (0-1), with adjusted score after penalty
-- Implementation strategy:
-  1. Run `comet_model.predict([{src, mt}, ...])` in batches (GPU/CPU) to get base COMET score.
-  2. **Pass 1 (Terminology LLM)**: Extract a glossary of do-not-translate terms (brands, product names, acronyms, code identifiers) from the source text.
-  3. **Pass 2 (Adjustment LLM)**: For each segment, detect violations where do-not-translate terms were unnecessarily translated.
-  4. Compute penalty: `p_i = w × (severity_i / 5)`, total `P = min(P_max, Σp_i)` where `w=0.06`, `P_max=0.30`.
-  5. Final adjusted score: `comet_adjusted = comet_score - penalty` (clamped to [0,1]).
-- Status: ✅ Implemented in `evaluators/overall.ipynb`
+- **Method**: Use **COMETKiwi** from Hugging Face (`Unbabel/wmt22-cometkiwi-da`) via the **COMET library** (`unbabel-comet`) to score adequacy.
+- **Metric**: Quantifiable score (0-1)
+- **Implementation**:
+  1. Load and normalize data to `src`/`mt`/`language` schema
+  2. Run `comet_model.predict([{src, mt}, ...])` in batches (GPU/MPS/CPU)
+  3. Report per-segment scores and percentile statistics
+- **Note**: Do-not-translate term handling moved to Terminology Consistency evaluation
+- Status: ✅ Implemented in `evaluators/Adequacy.ipynb`
 
 #### Coherence & Fluency
-- Method: Use an **LLM-as-a-Judge** (Qualitative) via OpenAI API (`gpt-5-nano`) to evaluate coherence and fluency using **chunked evaluation**.
-- Metric: Qualitative score (1-5, with labels: Excellent/Good/Acceptable/Poor/Very Poor)
-- Implementation strategy:
-  1. Split document into chunks of ~30 segments to handle long documents within token limits.
-  2. LLM evaluates each chunk as a native speaker would: assessing logical flow, natural phrasing, and readability.
-  3. Aggregate results: weighted-average scores by segment count, combine all issues with original segment indices.
-  4. Returns structured JSON with score, label, rationale, and specific issues (with segment indices and severity).
-  5. Issue types tracked: literal_translation, terminology_error, unnatural_fluency, awkward_phrasing, word_choice_error, grammar_error, sentence_structure_error, register_mismatch, punctuation_error, other.
+- **Method**: Use an **LLM-as-a-Judge** via OpenAI API (`gpt-5-nano`) with **character-based chunking** and **holistic evaluation**.
+- **Metric**: Qualitative score (1-5, with labels: Excellent/Good/Acceptable/Poor/Very Poor)
+
+**Chunking Strategy**:
+- Chunk by **source character count** (~500 chars per chunk by default)
+- Each chunk evaluated holistically as continuous text (not sentence-by-sentence)
+- Source and translation provided as separate blocks (not interleaved)
+
+**Evaluation Approach ("Native Reading Effort Test")**:
+- LLM acts as "skeptical native editor" — critical, not polite
+- Focus on reading effort: pauses, re-reading, mental re-parsing
+- Reward "native-sounding" only, NOT just "understandable"
+- Holistic assessment: logical flow, pronoun consistency, natural connectives
+
+**Hard Score Caps (enforced in prompt)**:
+- Frequent re-reading required → score ≤ 2
+- Cross-sentence coherence problems → score ≤ 3
+- Repeated literal/machine-like patterns → score ≤ 2
+- If concrete fixes can be identified → score ≤ 4 (not 5)
+
+**Scoring Rubric**:
+| Score | Label | Description |
+|-------|-------|-------------|
+| 5 | Excellent | Indistinguishable from professional native writing. Rare. |
+| 4 | Good | Native-quality, at most 1-2 minor issues |
+| 3 | Acceptable | Clearly translated, some non-native phrasing |
+| 2 | Poor | Heavily machine-translated, sustained reading effort |
+| 1 | Very Poor | Severe disfluency or coherence breakdowns |
+
+**Aggregation**:
+- Average scores across chunks
+- Also report 10th percentile to reveal worst-case chunks
+- Combined rationale from all chunks
+
 - Status: ✅ Implemented in `evaluators/Coherence.ipynb`
 
 #### Terminology Consistency
