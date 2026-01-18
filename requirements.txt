@@ -1,0 +1,20 @@
+# Core data I/O
+pandas==2.2.3
+openpyxl==3.1.5
+
+# LLM-as-judge (OpenAI)
+openai
+
+# Overall quality (COMET library + HF model)
+unbabel-comet>=2.0.0
+huggingface-hub
+
+# Quality-of-life (optional but commonly used in the pipeline)
+tqdm>=4.0.0
+
+# Plotting
+matplotlib>=3.8.0
+
+# NOTE: COMET pulls in ML deps (torch/transformers/etc). If installs fail due to
+# SentencePiece, ensure you have `sentencepiece>=0.2.0` available.
+

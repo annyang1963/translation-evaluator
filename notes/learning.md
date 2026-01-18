@@ -1,0 +1,182 @@
+# Translation Quality Evaluation - Learnings
+
+---
+
+## Adequacy Evaluation (COMET)
+
+### COMET Score Limitations
+
+- **COMET scores can be misleading**: In my experiments, COMET scores were quite high (>0.8), but the translations felt unnatural and would not be considered high quality from a native speaker's perspective.
+- **COMET measures adequacy, not fluency**: The metric primarily measures whether all source information is captured in the translation, but pays less attention to fluency and coherence.
+- **Takeaway**: COMET is useful as one signal, but should be complemented with fluency/coherence evaluation to get a complete quality picture.
+
+### COMET Model Variants
+
+- The COMET model can be tuned/selected for different needs.
+- I'm using the **light version** (`Unbabel/wmt22-cometkiwi-da`) for speed.
+- Larger versions exist that may provide more accurate scores at the cost of computation time.
+- Consider benchmarking different model sizes for production use.
+
+### Do-Not-Translate Term Detection
+
+- Used an **LLM call to determine terms that shouldn't be translated** (brand names, technical terms, acronyms, etc.).
+- **Application to reflective translation systems**: This approach should be applied during translation, not just evaluation.
+- **Architecture suggestion**: 
+  1. Have a separate agent to identify what should NOT be translated
+  2. Enforce this rule during the translation process
+  3. Validate compliance post-translation during evaluation
+
+### Low COMET Scores on Short/Fragmented Text
+
+- Translations with **low COMET scores** tend to be:
+  - Fragmented or short sentences
+  - Course titles, section titles
+  - Quiz feedback, button labels
+  - UI strings without full context
+- **Why**: COMET models are trained on full sentences with clear semantic content. Short fragments lack the context needed for accurate scoring.
+- **Takeaway**: Consider filtering out or separately handling very short segments (<20 chars) when computing aggregate COMET scores.
+
+### How to Construct Segments for Reliable Evaluation
+
+For the most reliable evaluation, follow these construction rules:
+
+1. **Sentence-Level Alignment**: Align your source, hypothesis (MT), and reference (human) files so that each line contains exactly one sentence.
+
+2. **Avoid Concatenation**: Do not combine multiple sentences into one segment unless the entire document is under 512 tokens and you are using a specific "document-level" model.
+
+3. **Handle Titles Separately**: If you are scoring UI strings or a list of titles, evaluate them as a separate batch. Be aware that a **0.6–0.7 on a title might be equivalent in quality to a 0.8 on a full sentence**.
+
+### COMET Score Interpretation by Segment Type
+
+- **Problem**: COMET scores are not directly comparable across different segment types (titles vs. full sentences).
+- **Key insight**: A **0.6–0.7 score on a short segment (title, UI label, button text)** may represent the same quality as a **0.8 score on a full sentence**.
+- **Why**: COMET models are trained primarily on full sentences. Short fragments lack the semantic context that helps the model assess quality.
+- **Takeaway**: When interpreting COMET scores, consider the segment type. Don't treat all scores equally — normalize or bucket by segment length/type for fair comparison.
+
+---
+
+## Coherence & Fluency Evaluation (LLM-as-Judge)
+
+### Chunk Size
+
+- **Chunk size is critical** for fluency/coherence evaluation:
+  - **Too large**: Issues get smoothed out; the LLM may miss problems
+  - **Too small**: Trivial issues get over-emphasized; loses cross-sentence context
+- **Current setting**: `CHUNK_SIZE_CHARS = 500` (source characters per chunk)
+- This value generates good results on test files, but may need tuning for different document types.
+- **Chunking strategy**: Chunk by **source character count only** (not combined source + translation), since source lengths are more predictable.
+
+
+### Prompt Format for Chunks
+
+- **How you format chunks matters significantly.**
+- **Wrong approach**:
+  ```
+  SOURCE: segment 1
+  TRANSLATION: segment 1
+  SOURCE: segment 2
+  TRANSLATION: segment 2
+  ...
+  ```
+  - This interleaved format confuses the LLM and breaks coherence evaluation.
+
+- **Correct approach**:
+  ```
+  === SOURCE TEXT ===
+  [entire source text combined]
+  
+  === TRANSLATION ===
+  [entire translation text combined]
+  ```
+  - Provide source and translation as **separate blocks** in the prompt.
+  - This allows the LLM to evaluate the translation as a coherent whole.
+
+### LLM Grader Strictness
+
+- **Problem**: LLM fluency evaluators tend to be "too nice" — they give high scores even when translations have clear issues.
+- **Solution**: Enforce strictness through:
+  1. **Explicit rubric**: Define what each score means precisely
+     - Score 5 = indistinguishable from native professional writing (rare)
+     - Score 4 = at most 1-2 minor issues
+  2. **Hard score caps**:
+     - ≥3 non-trivial issues → score ≤ 2
+     - Cross-sentence coherence issues → score ≤ 3
+     - Repeated literal/machine-like patterns → score ≤ 2
+  3. **"Native pause" test**: If a native reader would pause or think "this sounds translated," it's a defect
+  4. **Skeptical persona**: Instruct the LLM to act as a "skeptical native editor, not a polite reviewer"
+
+### Difficulty Differentiating Score 2 vs 3
+
+- **Problem**: LLM emphasizes **meaning clarity**, not awkwardness or readability. As long as meaning is clear, it tends to give score 3+.
+- **Solution**: Use **editing burden** to penalize poor readability.
+  - Frame the question as: "How much effort would an editor need to fix this?"
+  - Score 2 = requires significant rewriting to sound natural
+  - Score 3 = requires moderate edits but structure is salvageable
+
+### LLM vs Human Evaluation Gap
+- **LLM rewards**:
+  - Semantic plausibility
+  - Grammatical correctness
+  - Familiar structures seen in training data
+  - "This is something I've seen before"
+
+- **Human rewards**:
+  - Low cognitive friction
+  - Absence of subtle literalness
+  - Appropriate style and register
+  - "This feels right / wrong"
+
+### Editing Burden Metric Pitfall
+
+- **Problem**: The "editing burden" approach (asking LLM to identify fixes) doesn't work well for **better translations**.
+- **Why**: When a translation is more fluent, the LLM understands it better and paradoxically identifies *more* potential "fixes" — even though the original translation is already good.
+- **Takeaway**: Editing burden correlates with LLM comprehension, not translation quality. A fluent text is easier to critique than a broken one.
+
+### LLM Penalizes Domain-Specific Terminology
+
+- **Problem**: LLMs tend to penalize translations that use specific domain terminology, especially when the terms don't match the LLM's general expectations.
+- **Potential solutions**:
+  1. **Translation Memory**: If we can build a translation memory, provide it to the LLM and instruct it not to penalize approved term translations.
+  2. **Scope limitation**: Explicitly instruct the LLM to **not worry about term accuracy** — only evaluate fluency and naturalness.
+- **Takeaway**: Separate terminology evaluation from fluency evaluation to avoid conflating the two dimensions.
+
+### Use Percentiles, Not Just Averages
+
+- **Problem**: Average scores can hide a long tail of poor-quality segments.
+- **Solution**: Report both:
+  - **Average score**: Overall quality indicator — still important for fluency as it reflects the typical reading experience
+  - **10th percentile score**: Reveals worst-case segments that may need attention
+- **Takeaway**: The 10th percentile tells you "how bad are the bad segments?" — critical for identifying systemic issues that averages would mask. But the average remains essential for understanding the general fluency level.
+
+#### Recommended Thresholds (Coherence/Fluency 1-5 Scale)
+
+| Metric              | Threshold    | Rationale                          |
+| ------------------- | ------------ | ---------------------------------- |
+| **10th percentile** | **≥ 3**      | Ensures weak tail is still usable  |
+| **Median (50th)**   | **≥ 4**      | Typical learner experience is good |
+| **Mean**            | **≥ 4.0**    | Overall quality is strong          |
+| **% scores ≥ 4**    | **≥ 75–80%** | Most translations are clearly good |
+
+### LLM Suggested Fixes Can Be Wrong
+
+- **Problem**: Sometimes the LLM's suggested changes are actually worse than the original translation, or introduce new errors.
+- **Potential solution**: Use a **second LLM as a reflector** to review the first LLM's score and suggested fixes, then adjust the score if the suggestions are invalid.
+- **Takeaway**: Single-pass LLM evaluation is prone to false positives; a reflection step can improve reliability.
+
+---
+
+## Summary
+
+| Area | Learning | Key Insight |
+|------|----------|-------------|
+| **Adequacy** | COMET scores | High score ≠ good fluency; measures adequacy, not naturalness |
+| **Adequacy** | COMET models | Light version for speed; larger versions available |
+| **Adequacy** | Do-not-translate terms | Use LLM to detect; enforce during translation, not just evaluation |
+| **Adequacy** | Score interpretation | 0.6-0.7 on titles ≈ 0.8 on full sentences; normalize by segment type |
+| **Coherence** | Chunk size | ~500 source chars works well; too large or small causes issues |
+| **Coherence** | LLM strictness | Must enforce via rubric, score caps, and skeptical persona |
+| **Coherence** | Prompt format | Separate source and translation blocks; don't interleave |
+| **Coherence** | Editing burden metric | Doesn't work for good translations; LLM finds more "fixes" in fluent text |
+| **Coherence** | Terminology penalty | LLM penalizes domain terms; separate terminology from fluency evaluation |
+| **Reporting** | Percentiles | Use both average and 10th percentile to reveal worst-case segments |
+| **Coherence** | LLM fix quality | Suggested fixes can be wrong; use a second LLM to reflect and adjust |
