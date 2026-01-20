@@ -346,13 +346,15 @@ def save_results(
         "terminology": None,
     }
     
-    # Add adequacy results
+    # Add adequacy results (including raw scores for plotting)
     if "adequacy" in results:
         adequacy = results["adequacy"]
+        scores = adequacy.get("scores", [])
         json_results["adequacy"] = {
             "system_score": adequacy.get("system_score"),
             "percentiles": adequacy.get("percentiles"),
-            "scores": adequacy.get("scores"),
+            "scores": scores,  # Raw per-segment scores
+            "segments_evaluated": len(scores) if scores else adequacy.get("segments_evaluated", 0),
         }
     
     # Add coherence results
@@ -423,6 +425,8 @@ def main():
     if len(sys.argv) < 2:
         print("Usage: python report.py <results.json> [--verbose]")
         print("\nDisplay saved evaluation results from a JSON file.")
+        print("\nExample:")
+        print("  python report.py reports/test_CN_segmented_4o_eval_20260118.json")
         sys.exit(1)
     
     file_path = sys.argv[1]

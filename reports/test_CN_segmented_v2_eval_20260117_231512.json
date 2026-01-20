@@ -1,0 +1,1070 @@
+{
+  "metadata": {
+    "source_file": "data/test_CN_segmented_v2.xlsx",
+    "timestamp": "2026-01-17T23:15:12.331280",
+    "target_language": "Chinese-simplified",
+    "thresholds": {
+      "adequacy": 0.7,
+      "coherence": 3.0,
+      "terminology": 0.8
+    },
+    "models": {
+      "adequacy": "Unbabel/wmt22-cometkiwi-da",
+      "llm": "gpt-5.2"
+    }
+  },
+  "summary": {
+    "launch_ready": false,
+    "pass_status": {
+      "adequacy": true,
+      "coherence": true,
+      "terminology": false
+    }
+  },
+  "adequacy": {
+    "system_score": 0.8135609750946363,
+    "percentiles": {
+      "min": 0.6340433359146118,
+      "p10": 0.7309060394763947,
+      "p20": 0.7968357801437378,
+      "p25": 0.8092227131128311,
+      "p50": 0.8282972574234009,
+      "mean": 0.8135609750946363,
+      "max": 0.8709181547164917
+    },
+    "scores": [
+      0.6952314972877502,
+      0.8451273441314697,
+      0.6952314972877502,
+      0.6617007255554199,
+      0.8484286069869995,
+      0.6809396743774414,
+      0.8564985394477844,
+      0.8497023582458496,
+      0.8209911584854126,
+      0.8181208372116089,
+      0.8231780529022217,
+      0.853646993637085,
+      0.8056126832962036,
+      0.8269150853157043,
+      0.8472974896430969,
+      0.8366946578025818,
+      0.8218358159065247,
+      0.8602851629257202,
+      0.860387921333313,
+      0.8573291301727295,
+      0.8314644694328308,
+      0.8584296107292175,
+      0.7773212194442749,
+      0.8505880832672119,
+      0.7968357801437378,
+      0.8316261768341064,
+      0.8250190615653992,
+      0.8511558175086975,
+      0.8598732948303223,
+      0.8520734310150146,
+      0.846139669418335,
+      0.7316787242889404,
+      0.8187477588653564,
+      0.6940329074859619,
+      0.824973464012146,
+      0.8370998501777649,
+      0.8307697772979736,
+      0.8704878091812134,
+      0.8107308745384216,
+      0.7014443874359131,
+      0.6340433359146118,
+      0.8471623063087463,
+      0.8288780450820923,
+      0.8027474880218506,
+      0.8448978662490845,
+      0.8171034455299377,
+      0.8408634662628174,
+      0.8421262502670288,
+      0.8158071041107178,
+      0.8525237441062927,
+      0.8452229499816895,
+      0.8042484521865845,
+      0.8601800799369812,
+      0.6426343321800232,
+      0.8599980473518372,
+      0.796758770942688,
+      0.8709181547164917,
+      0.8260302543640137,
+      0.8628293871879578,
+      0.8510175943374634,
+      0.7301333546638489,
+      0.8344816565513611,
+      0.844130277633667,
+      0.8476101160049438,
+      0.8212374448776245,
+      0.8374555110931396,
+      0.7693061828613281,
+      0.8278616666793823,
+      0.8104260563850403,
+      0.7742313146591187,
+      0.816218912601471,
+      0.8192132711410522,
+      0.8486785292625427,
+      0.7594250440597534,
+      0.823514461517334,
+      0.7690377235412598,
+      0.6966232061386108,
+      0.8126612901687622,
+      0.8452881574630737,
+      0.8211393356323242,
+      0.833879292011261,
+      0.8424433469772339,
+      0.8287328481674194,
+      0.8255565166473389,
+      0.812190592288971,
+      0.8442412614822388,
+      0.8017633557319641,
+      0.8413994908332825,
+      0.7609797120094299,
+      0.781551718711853,
+      0.8323231935501099,
+      0.839889407157898,
+      0.8455111980438232,
+      0.8251605033874512,
+      0.8508347272872925,
+      0.8150844573974609
+    ],
+    "segments_evaluated": 96
+  },
+  "coherence": {
+    "score": 3,
+    "score_avg": 3.49,
+    "label": "Acceptable",
+    "rationale": "[Chunk 1] (Score: 3/5) Overall readable and coherent, but it still sounds like a translation in several places. There are calque-like word choices and a few clunky noun stacks that increase native reading effort (minor-to-moderate). No major cross-sentence reference issues, so it’s not a 2, but multiple localized rewrites are clearly possible, so it can’t be 4–5.\n\nKey fluency/coherence issues:\n\n1) Title term is unnatural / inconsistent register\n- “Agentic AI 熟练度” reads awkwardly in Chinese: “熟练度” collocates with skills (e.g., 语言熟练度) but not as a product/course title, and “Agentic” is left untranslated, creating a half-English label that feels MT-like.\n  - Original: “Agentic AI 熟练度” → Fix: “智能体式 AI 素养” / “智能体 AI 素养” / “智能体 AI 入门” (depending on intended positioning)\n\n2) “传统聊天机器人” slightly distorts “basic chatbots”\n- “basic” is more “基础/初级” than “传统”. “传统” implies “old-fashioned/legacy,” which shifts meaning.\n  - Original: “超越传统聊天机器人” → Fix: “超越基础聊天机器人” / “不止于基础聊天机器人”\n\n3) “下一波自动化浪潮” is a stiff calque\n- Understandable, but reads like a direct rendering; Chinese would more naturally say “新一轮/下一轮自动化” and avoid heavy metaphor stacking.\n  - Original: “深入理解下一波自动化浪潮” → Fix: “深入理解新一轮自动化趋势/变革”\n\n4) “运作方式” with “AI 智能体” is slightly mechanical\n- Not wrong, but “如何运作/如何工作” is more natural in this context.\n  - Original: “了解 AI 智能体是什么以及它们的运作方式。” → Fix: “了解什么是 AI 智能体，以及它们如何运作/如何工作。”\n\n5) Noun stacking and parallelism feel translated\n- The long sentence packs multiple nominalizations (“掌握…的知识”), and the parallel items are not perfectly aligned, causing a small re-parse.\n  - Original: “掌握识别企业中智能体系统的高价值机会、评估其表现，并与技术团队在 AI 项目上有效合作的知识。”\n  - Fix: “掌握相关能力：识别企业中智能体系统的高价值机会，评估其表现，并在 AI 项目上与技术团队高效协作。”\n\n6) Minor terminology consistency\n- Text alternates between “AI 智能体” and “智能体系统” without establishing the relationship; it’s understandable but slightly choppy.\n  - Original: “AI 智能体…智能体系统” → Fix: “AI 智能体…智能体系统（或统一用法：AI 智能体系统）”\n\nNet effect: Clear, mostly smooth, but with enough translationese phrasing and fixable structures that it reads “acceptable but clearly translated.” | [Chunk 2] (Score: 4/5) Overall reads smooth and native-like, with only a few localized awkward/translation-y choices. No cross-sentence coherence issues; progression is clear.\n\nMain fluency issues (localized):\n1) Title term choice is unnatural/ambiguous in Chinese\n- \"欢迎学习 Agentic AI 熟练度\" → \"欢迎学习 Agentic AI\" / \"欢迎来到《Agentic AI 入门》\" / \"欢迎来到 Agentic AI 实战课程\"\nReason: “熟练度” sounds like a measurable skill level (proficiency score) rather than a course title; it feels like a literal rendering of “Fluency.” Native Chinese course titles rarely use “熟练度” this way.\n\n2) Slightly stiff phrasing in the first line\n- \"先了解一下课程结构、授课作者以及必要的前置知识。\" → \"先了解课程结构、讲师/作者团队，以及学习所需的前置知识。\"\nReason: “授课作者” is odd collocation (either 讲师 or 作者). Also “必要的前置知识” is correct but a bit bureaucratic; “所需的前置知识/基础” is more natural.\n\n3) Minor register/word-choice friction\n- \"Agentic AI 的意义在于打造……\" → \"Agentic AI 的核心在于构建……\" / \"Agentic AI 指的是构建……\"\nReason: “意义在于” is slightly abstract/essay-like here; “核心/指的是” fits an intro definition better.\n\n4) Slightly calque-like ending\n- \"像人类团队一样助你改造工作流程。\" → \"像人类团队一样，帮助你重塑/优化工作流程。\"\nReason: “改造工作流程” can sound harsh/industrial; “重塑/优化” is more idiomatic in this context.\n\nWhy not 5: The translation is largely fluent, but the course title and a couple collocations (“熟练度”, “授课作者”) are noticeable MT-ish or non-native choices that have clear fixes. | [Chunk 3] (Score: 3/5) Overall it’s readable and coherent, but it still shows clear “translated” stiffness and a couple of non-native collocations that create small pauses.\n\nKey fluency/coherence issues:\n1) Awkward collocation / meaning drift\n- “释放你专注创新” is not natural Chinese and slightly distorts the intended logic (“allowing you to focus”). It reads like “release you to focus,” which is calqued.\n  - original: “让 AI 负责繁琐细节，释放你专注创新。” → suggested fix: “让 AI 负责繁琐细节，让你把精力集中在创新上。” / “从而让你专注于创新。”\n\n2) Calque-like phrasing and register inconsistency\n- “挖掘这一潜能” is understandable but a bit stiff/abstract here; Chinese marketing copy more often uses “释放潜力/解锁潜能”. Also “这一潜能” is slightly clunky in this short pitch.\n  - original: “现在正是挖掘这一潜能的最佳时机” → suggested fix: “现在正是释放/解锁这一潜力的最佳时机。”\n\n3) Term handling: “Agentic AI” left untranslated without support\n- Keeping “Agentic AI” in English is not inherently wrong, but in a Chinese course intro it reads abrupt and may cause a pause because it’s not integrated (no translation or explanation).\n  - original: “你如何设想 Agentic AI 将改变你的工作流程…” → suggested fix: “你如何设想‘智能体式AI（Agentic AI）’将改变你的工作流程…” / “你如何设想智能体AI将改变…”\n\n4) Minor discourse smoothness\n- The first sentence is a bit compressed and the causal relationship is slightly tangled (“学习如何…让…释放…”). It’s coherent but not as smooth as native copy.\n  - original: “你将学习如何设计系统去处理复杂的多步骤任务，让 AI 负责繁琐细节，释放你专注创新。” → suggested fix: “你将学习如何设计系统来应对复杂的多步骤任务；AI 负责繁琐细节，你则可以专注于创新。”\n\nWhy score = 3:\nThe text is clear and flows logically (no cross-sentence reference problems), but multiple spots show translationese collocations and compressed structure that a native editor would rewrite. It’s acceptable yet clearly translated, so it doesn’t reach 4. | [Chunk 4] (Score: 3/5) Overall readable Chinese, but clearly translated and has a couple of meaning/logic hiccups that cause noticeable pauses. Flow is mostly fine within the paragraph; the bigger issue is local calque phrasing and one cross-sentence inconsistency in roles/names.\n\nKey fluency/coherence defects:\n1) Calque/awkward modifier stacking that reads non-native\n- \"Advocate 初创公司的 AI 工程师\" → \"Advocate 的 AI 工程师（Advocate 是一家初创公司）\"\n  Rationale: Chinese prefers separating the apposition; the current phrasing is stiff and MT-like.\n\n2) Meaning drift / clunky semantics in the second sentence\n- \"构建了利用大型语言模型为申领人提供端到端服务的数据管道\" → \"构建端到端数据管道，借助大语言模型为申请人提供支持/服务\"\n  Rationale: \"数据管道\"本身不“提供端到端服务”，而是“端到端的数据处理流程/管道”。现句需要重解析：到底是“端到端服务”还是“端到端管道”。此外“申领人”偏法律/公文腔，和上下文创业公司介绍不太搭。\n\n3) Term choice slightly off / inconsistent with natural tech Chinese\n- \"大型语言模型\" → \"大语言模型\"（更常用）\n- \"机器学习工程师负责人\" → \"机器学习工程团队负责人\" / \"带领机器学习工程师团队\"\n  Rationale: \"负责人\"可用，但\"机器学习工程师负责人\"不够地道，像直译“led ML Engineers”。\n\n4) Cross-line coherence/naming issue (requires reader to stop)\n- Body says course author is Gordon Dri; then heading says \"课程作者：Noble Ackerson\".\n  Even if this comes from the source layout, as Chinese text it reads inconsistent and forces re-checking.\n- \"课程作者 Gordon Dri 的照片\" → \"课程作者 Gordon Dri 的照片\" (fine) but then the next line contradicts; should be reconciled, e.g. \"课程作者照片：Gordon Dri\" or ensure the heading matches.\n\nWhy score = 3 (not 4): multiple places need rewriting for native flow, and the second sentence’s structure plus the author-name mismatch create noticeable rereading/mental reparsing. Still, the paragraph is generally understandable and not fully broken, so it’s above 2. | [Chunk 5] (Score: 3/5) Overall reads smoothly enough, but it still feels like a translation in several spots, with noticeable calques and inconsistent terminology that cause small pauses.\n\nKey fluency/coherence issues:\n1) Awkward/Calque phrasing for “practical insights”\n- “他分享如何构建…的实践洞见” is not idiomatic; “洞见” doesn’t naturally take “实践” as a modifier in Chinese.\n- original → suggested fix:\n  - “他分享如何构建负责任、以用户为中心的 AI 系统的实践洞见” → “他分享关于如何构建负责任、以用户为中心的 AI 系统的实用经验/实践见解/实操方法”\n\n2) Range expression is stiff and slightly unclear\n- “涵盖智能产品到 Agentic AI 工作流” is a literal structure; “从…到…” is the natural pair, and the object needs parallelism.\n- original → suggested fix:\n  - “涵盖智能产品到 Agentic AI 工作流” → “内容涵盖从智能产品到智能体（Agentic）工作流的构建”\n  - or “包括智能产品以及智能体式（agentic）的工作流设计”\n\n3) Terminology handling: “Agentic AI” left half-translated, causing a bump\n- Dropping “Agentic” into Chinese without explanation looks unedited and breaks reading rhythm. If you keep it, add a Chinese gloss or choose a more standard rendering.\n- original → suggested fix:\n  - “Agentic AI 工作流” → “智能体式（agentic）AI 工作流” / “代理式 AI 工作流（agentic）” / “智能体工作流”\n\n4) Minor cohesion/genre polish\n- The standalone line “课程作者 Noble Ackerson 的照片” is understandable but reads like an image alt-text pasted into body copy. In Chinese course pages it’s often formatted as a caption.\n- original → suggested fix:\n  - “课程作者 Noble Ackerson 的照片” → “（课程作者 Noble Ackerson 照片）” / “图：课程作者 Noble Ackerson”\n\nBecause these issues are localized and do not severely impede comprehension, it’s not a 2. But the calque-y phrasing and inconsistent handling of “Agentic” prevent it from sounding fully native, so it cannot be 4 or 5. | [Chunk 6] (Score: 4/5) Overall reads natural and coherent in Simplified Chinese, with only a couple of minor fluency/precision issues. No cross-sentence coherence problems; structure and tone fit a course outline.\n\nMain issues (localized):\n1) Slight meaning shift/over-smoothing: the source says “No direct technical or coding experience is required.” The translation drops “direct” and sounds a bit absolute.\n- “无需技术或编程经验。” → “不要求具备直接的技术或编程经验。” / “不需要具备直接的技术或编程背景。”\n\n2) Mild stiffness/word choice: “要顺利完成本课程” is understandable but can sound like a calque for “be successful,” and “成功” here is more about “学得好/完成学习目标.”\n- “要顺利完成本课程” → “想在本课程中取得良好学习效果” / “为了更好地学习本课程”\n\n3) Slightly formal/awkward modal pairing: “无须成为专家” is fine, but “无需/无须” consistency could be improved; also “成为专家” is a bit literal.\n- “无须成为专家，但应熟悉以下方面” → “不必精通，但应熟悉以下内容/方面”\n\nBecause the text is largely native-sounding with only 1–2 small spots that could be polished, it fits score 4 rather than 5 (clear, fixable edits exist). | [Chunk 7] (Score: 4/5) Overall reads natural and coherent as Chinese bullet points. The three items are parallel enough and flow logically; no cross-sentence reference issues. However, there are a few minor fluency/style inconsistencies that make it feel slightly like a translation rather than fully native-polished.\n\nKey issues:\n1) Slightly mixed register/verbs across bullets (理解/了解/明白) creates mild unevenness.\n- \"理解什么是大型语言模型（LLM）及其基本功能\" → \"了解大型语言模型（LLM）是什么及其基本功能\" (or unify all bullets with \"了解…\")\n- \"明白 AI 模型是通过数据“训练”的基本概念\" → \"理解/了解 AI 模型通过数据进行“训练”的基本概念\" (make verb consistent and more formal)\n\n2) Minor calque-like phrasing / punctuation that could be more idiomatic:\n- \"例如预测下一个词\" is acceptable, but Chinese technical writing often says “下一个词/词语/token” with a clearer object.\n  \"（例如预测下一个词）\" → \"（例如预测下一个词/词语）\" or \"（例如预测下一个词元）\" depending on audience.\n\n3) Slight awkwardness in the last bullet’s structure:\n- \"明白 AI 模型是通过数据“训练”的基本概念\" reads a bit tangled because “明白…概念” + “是…” is less smooth.\n  \"明白 AI 模型是通过数据“训练”的基本概念\" → \"了解 AI 模型通过数据进行“训练”的基本原理/概念\" (remove the “是” construction)\n\nBecause these are localized polish issues and the text does not require substantive rewriting, a 4 fits better than 3; it’s native-sounding overall but not fully indistinguishable from professional native copy. | [Chunk 8] (Score: 3/5) Overall reads fairly smoothly, but it still feels translated and has a couple of non-native / slightly awkward spots. No major coherence breakdown, but there are localized fluency and terminology issues that a native editor would likely revise.\n\nKey issues:\n1) Awkward front-loaded structure / slight syntactic stiffness\n- \"本课程旨在在你已有基础之上，教你设计和应用…\" is understandable, but the double prepositional framing (\"旨在…之上\") reads a bit clunky and MT-ish.\n  - original → suggested fix: \"本课程旨在在你已有基础之上，教你设计和应用…\" → \"本课程旨在巩固你的基础知识，并教你设计与应用…\" / \"本课程将在你已有基础之上进一步拓展，带你学习如何设计与应用…\"\n\n2) Word choice: \"应用\" + \"系统\" collocation slightly off\n- \"设计和应用…系统\" in Chinese more naturally becomes \"设计并使用/部署…系统\" or \"设计并落地…系统\" depending on context. \"应用系统\" can also be misread as a noun phrase.\n  - original → suggested fix: \"教你设计和应用能够推理…的 Agentic AI 系统\" → \"教你设计并部署/使用具备推理…能力的 agentic AI 系统\"\n\n3) Untranslated / inconsistent terminology (hurts native flow)\n- Keeping \"Agentic AI\" fully in English (and capitalized) inside a Chinese sentence feels abrupt. In Chinese technical writing, you’d typically either translate it or standardize the casing (e.g., \"agentic AI\"), and often add a Chinese gloss.\n  - original → suggested fix: \"Agentic AI 系统\" → \"具备自主代理能力（agentic）的 AI 系统\" / \"代理型（agentic）AI 系统\"\n\n4) Minor phrasing stiffness in the second sentence\n- \"或你对生成式 AI 尚属新手\" is intelligible but a bit bookish/translated; natives more often say \"如果你刚接触生成式 AI\".\n  - original → suggested fix: \"或你对生成式 AI 尚属新手\" → \"或如果你刚接触生成式 AI\"\n\nWhy score = 3 (Acceptable):\n- The text is coherent and generally readable without re-reading, so it’s not a 2.\n- But multiple spots show translation stiffness and unnatural collocations/terminology handling, meaning it’s clearly not native-polished. These are more than 1–2 tiny nits, so it doesn’t reach 4. | [Chunk 9] (Score: 4/5) Overall reads smooth and native-like; no re-reading needed. The structure is coherent and the transitions work. Still, there are a couple of localized fluency/style issues that prevent a 5.\n\n1) Slightly calque/stiff phrasing in the course description\n- \"时长 45 分钟的入门课程\" → \"一门 45 分钟的入门课程\" / \"一门时长 45 分钟的入门课程\"\n  Reason: \"时长 45 分钟的…\" is understandable but reads a bit like a direct template translation; adding \"一门\" makes it more idiomatic.\n\n2) Awkward/mildly unidiomatic expression for “how it is used”\n- \"如何使用\" → \"如何应用\" / \"如何被应用\"\n  Reason: For describing a technology, Chinese more naturally says \"应用\" rather than \"使用\"; \"如何使用\" sounds slightly like instructing the learner how to operate it.\n\n3) Title choice is acceptable but slightly off-register\n- \"知识检测小测\" → \"知识检测\" / \"小测验\" / \"知识测验\"\n  Reason: \"小测\" is colloquial/informal; stacking \"知识检测\" + \"小测\" is a bit redundant. Either term alone is cleaner.\n\n4) Question sentence is mostly natural; minor polishing possible\n- \"像驱动 ChatGPT 这样的 LLM 的核心功能是什么？\" → \"像驱动 ChatGPT 的大型语言模型（LLM）的主要功能是什么？\"\n  Reason: \"像…这样的\" is fine, but slightly wordy; also introducing the full term once (\"大型语言模型\") improves clarity and reads more like native instructional content.\n\nGiven these minor, fixable issues (but no major coherence breakdown or heavy MT artifacts), the appropriate rating is 4. | [Chunk 10] (Score: 3/5) Overall reads smoothly at the sentence level, but as a continuous piece it feels like disjointed answer options rather than a coherent explanation, and there are several calque-ish or slightly off collocations that make it sound translated.\n\nKey fluency/coherence issues:\n1) Cross-sentence/whole-piece coherence: the standalone lines read like fragments without explicit framing (e.g., “以下哪些是/不是……”). A native text would usually mark these as options.\n- “在互联网中实时浏览并查找答案。” → “（用于）浏览实时互联网并查找即时答案。” / “用于上网实时检索答案。”\n- “根据训练数据预测序列中最可能出现的下一个词或符号。” → “（其功能是）根据训练数据预测序列里最可能的下一个词/Token。”\n\n2) Non-native collocation / stiffness:\n- “牢固掌握了 LLM 的核心概念” is understandable but slightly stiff/over-literal; Chinese more naturally uses “很好地理解/掌握”.\n  “你已经牢固掌握了 LLM 的核心概念” → “你已经很好地理解了 LLM 的核心概念”\n- “在互联网中实时浏览” is an awkward locative calque; you don’t typically “在互联网中” do things.\n  “在互联网中实时浏览并查找答案” → “在互联网上实时浏览并查找答案” / “上网实时浏览并找答案”\n\n3) Subtle meaning/terminology drift:\n- “token” rendered as “符号” is not the most natural in this context; it can mislead (符号 sounds like symbols/punctuation). Common CN ML usage is “Token/词元/标记”.\n  “下一个词或符号” → “下一个词或 token（词元）”\n\n4) Minor style consistency:\n- “浏览网络” vs “实时搜索” vs “实时浏览” mixes terms; a tighter native version would keep one set (e.g., 浏览网页/联网检索/实时搜索) to avoid a slightly patched feel.\n  “浏览网络…进行实时搜索” → “浏览网页…进行实时检索/搜索”\n\nWhy not 4: multiple localized awkward phrases and a terminology choice (“符号”) that feels translated; plus the option-like fragments reduce holistic coherence unless additional framing is added. | [Chunk 11] (Score: 3/5) Overall reads fairly smooth, but it still feels translated and has a couple of coherence/idiom issues that cause small pauses.\n\n1) Fragment / missing linkage hurts flow\n- The second line is a standalone fragment with no subject or connector, so it reads like a heading but isn’t formatted as one.\n  - “执行代码和进行数学计算。” → “（它们的作用之一是）执行代码和进行数学计算。” / “用于执行代码并进行数学计算。”\n  Evidence: As continuous prose, the reader has to infer what this sentence is attached to.\n\n2) Slight meaning drift / unnatural collocation\n- “核心职责” is a job-duty collocation; for technical description, “核心功能/核心机制/本质” is more native.\n  - “但其核心职责是语言预测” → “但其核心功能是语言预测” / “但其本质是进行语言预测”\n\n3) Minor stiffness / calque-like phrasing\n- “以结构化方式存储和检索文件” is understandable but a bit literal; Chinese tech writing more naturally says “像传统数据库那样结构化地存取数据/信息”，and “文件” is slightly off (database stores data/records rather than ‘files’).\n  - “以结构化方式存储和检索文件” → “像传统数据库那样以结构化方式存取数据（或信息）”\n\n4) Terminology consistency\n- “LLM” left in English is fine, but mixed with “AI 智能体” can feel inconsistent; usually it’s “AI智能体/智能代理” without the space.\n  - “从 AI 到 AI 智能体” → “从AI到AI智能体” / “从AI到智能体”\n\nThese issues don’t make it hard to understand, but they do make the text noticeably non-native/translated in spots and slightly disrupt the cross-sentence flow, so it fits score 3 rather than 4+. | [Chunk 12] (Score: 4/5) Overall reads smoothly and natively in Simplified Chinese, with clear progression and no cross-sentence reference problems. However, there are a few slightly translated/unnatural choices and minor terminology consistency issues that prevent a 5.\n\nKey fluency/coherence issues (with concrete fixes):\n1) Title phrasing is slightly non-native / calque-like\n- \"深入研究 Agentic AI 的基本组成\" → \"探究/梳理 Agentic AI 的核心构成\" or \"深入探讨 Agentic AI 的核心要素\"\n  Rationale: “基本组成” is understandable but stiff; “核心构成/核心要素” is more natural in this context.\n\n2) Terminology: “Agents” rendered as “智能体” is OK, but consistency with “AI Agent” could be tightened\n- \"标准 AI 与智能体的区别\" → \"传统 AI 与智能体（Agent）的区别\" or \"传统 AI 与 Agent（智能体）的区别\"\n  Rationale: In Chinese technical writing, mixing English headings (“AI and Agents”) with fully Chinese “智能体” can feel slightly floating; adding “Agent” once helps coherence for readers.\n\n3) Minor unnatural connective/wording in the heading line\n- \"### 简要回顾我们的历程\" → \"### 简要回顾我们如何走到今天\" or \"### 我们如何走到今天（简述）\"\n  Rationale: “我们的历程” sounds like a corporate/biographical narrative; the source means “how we got here” (field evolution), so the suggested versions read more idiomatic and aligned.\n\n4) Slightly translated structure in the last sentence (still quite good)\n- \"通过了解这两项技术的各自历史，你会发现它们最终的结合几乎是必然的。\" → \"回顾这两项技术各自的发展脉络，就会发现它们的最终融合几乎是必然的。\"\n  Rationale: “通过了解…你会发现…” is a common translated pattern; the revision is more compact and native in expository Chinese.\n\nEvidence for score 4: The text is coherent and easy to read without re-parsing, but the above items are noticeable MT-style/translated patterns and slightly off-register phrasing in headings. Fixes are localized (1–2 sentences + headings), not requiring substantive rewriting across the whole passage. | [Chunk 13] (Score: 4/5) Overall reads fluent and coherent in Simplified Chinese, with clear logical progression and no cross-sentence reference problems. However, there are a couple of minor, translation-ish choices and terminology consistency issues that prevent a 5.\n\nKey issues:\n1) Slightly stiff/calqish connective and framing\n- “在现代智能体系统的语境下，谈到…我们主要指…” → more native would streamline the framing.\n  Suggested: “在现代智能体系统中，提到人工智能（AI），通常主要是指大型语言模型（LLM）。”\n  Rationale: “语境下” + “谈到” is a bit stacked and written/translated-sounding; “中/里…提到…” is smoother.\n\n2) Title wording is a bit bookish/unnatural\n- “定义构成要素” → “构成要素” is fine, but “定义构成要素” feels slightly stiff.\n  Suggested: “组件/要素的定义：‘AI’与‘智能体’” or “界定组成部分：‘AI’与‘智能体’”。\n\n3) Minor terminology consistency (plural vs singular)\n- “大型语言模型 (LLM)” in the header vs the source’s plural “LLMs”. In Chinese, it’s natural to use “大型语言模型（LLM）” as a category, but consistency could be improved.\n  Suggested: “大型语言模型（LLM/LLMs）” or simply “大型语言模型（LLM）” consistently while avoiding implying a single model in contexts where plurality matters.\n\nThese are localized and easy to fix; the text otherwise reads naturally and requires no re-reading, hence 4 rather than 3, but identifiable fixes rule out 5. | [Chunk 14] (Score: 4/5) Overall reads natural and coherent as Simplified Chinese; minimal MT artifacts. Flow across sentences is smooth and references are consistent. However, there are a few localized phrasing choices that feel slightly translationese or could be more idiomatic.\n\nKey issues (minor, fixable):\n1) Slightly stiff/English-leaning structure in the first sentence.\n- \"许多人通过 ChatGPT、Claude 或 Gemini 等工具已经熟悉这类 AI。\" → \"许多人早已通过使用 ChatGPT、Claude 或 Gemini 等工具熟悉了这类 AI。\"\n  Reason: Adding “使用” and moving “早已/已经” to a more natural position improves rhythm; the current version is understandable but a bit clipped.\n\n2) Lexical choice “并不新鲜” is acceptable but slightly colloquial/odd for a definition section; “并不陌生/并非新概念” is more standard.\n- \"“智能体”一词并不新鲜\" → \"“智能体”这一概念并不陌生 / 并非新概念\"\n\n3) Example list is fluent, but parallelism can be tightened; the current list mixes noun phrases and actions slightly.\n- \"例如，乘坐自动驾驶汽车、与文本聊天机器人交流，或在视频游戏中与智能角色互动。\" → \"例如，乘坐自动驾驶汽车、与文字聊天机器人对话，或在电子游戏中与智能角色互动。\"\n  Reason: “文字聊天机器人/对话” is a bit more idiomatic; “视频游戏” is acceptable but “电子游戏” is more common in Mainland usage.\n\nWhy not 5: These are concrete, sentence-level improvements a native editor would likely make (wording/idiom/parallelism), so it’s not fully indistinguishable from polished native writing. Still, reading effort is low and there are no coherence breakdowns, so 4 fits. | [Chunk 15] (Score: 4/5) Overall reads natural and coherent in Chinese, with smooth sentence linkage and clear meaning. No re-reading needed.\n\nMinor fluency/idiomatic issues (localized):\n- Slightly stiff phrasing: “设计用来” is understandable but a bit translation-like. \n  Original: “它们都是设计用来与环境互动的智能系统。” → Suggested fix: “它们都是为了与环境交互而设计的智能系统。” / “它们都是与环境交互的智能系统。”\n\n- Word choice/parallelism: “物理的/数字的/人的” is mostly fine, but “人的（如聊天机器人）” feels a bit awkward; native Chinese more often says “人类社会/人类/与人互动的环境” or directly “人类（用户）”. Also, “聊天机器人” is not an “environment” itself; the intended meaning is “human environment”.\n  Original: “或人的（如聊天机器人）” → Suggested fix: “或人类的（如面向用户的聊天机器人）” / “或与人类互动的（如聊天机器人）”.\n\nBecause the issues are minor and easily fixable, but still slightly non-native in places, this fits score 4 rather than 5. | [Chunk 16] (Score: 3/5) Overall reads fairly natural Chinese with only light MT stiffness, but there are a couple of issues that cause small pauses and clearly mark it as a translation.\n\n1) Slightly non-native / wordy phrasing\n- “描述一个重复的多步骤任务” → “描述一项重复的、多步骤的任务”\n  The original is understandable, but “一个…任务” + “多步骤” feels a bit calqued; adding “一项” and inserting pauses with commas is more native.\n- “你需要从某处收集信息…再在另一处呈现” → “你需要从一个地方收集信息…然后在另一个地方展示/呈现”\n  “某处/另一处” is grammatical but a bit stiff and vague in Chinese; “一个地方/另一个地方” reads smoother.\n\n2) Terminology choice that slightly weakens intent\n- “手工步骤” → “手动步骤/人工步骤”\n  “手工步骤” can evoke handicraft/handmade, not necessarily “manual (non-automated) steps.” This is minor but noticeable.\n\n3) Coherence/completeness problem due to truncation (major presentation defect, though caused by source cut-off)\n- “它需要连接哪些具体软件或工具（例如” → “它需要对接哪些具体软件或工具？（例如：……）”\n  Ending with an open parenthesis feels incomplete in Chinese and creates a clear stop. Even if the source is truncated, the Chinese output as presented is not self-contained.\n\nBecause the text is mostly fluent but has clear translated stiffness plus an incomplete final bullet that interrupts reading, it fits score 3 (acceptable but clearly translated), not 4+. | [Chunk 17] (Score: 3/5) Overall it’s readable and mostly natural, but it clearly shows translation artifacts and some context/cohesion problems that cause small pauses.\n\n1) Fragmented first line / punctuation coherence issue (needs re-parsing)\n- The translation starts with a leading comma and a dangling closing parenthesis, which reads like a broken fragment and forces the reader to guess missing context.\n  - \"，Gmail、特定 CRM、Google 表格、项目管理工具等）？\" → \"（例如 Gmail、某个 CRM、Google 表格或项目管理工具等）需要连接哪些系统？\"\nThis is a cross-sentence/structural coherence issue (it looks like the beginning got cut), which alone prevents a higher score.\n\n2) Unnatural collocations / calque-y wording\n- \"最大的受益\" is not idiomatic; natives more often say \"最大好处/最大收益\".\n  - \"对你而言最大的受益是什么？\" → \"对你来说最大的好处是什么？\" / \"你最大的收益会是什么？\"\n- \"深入了解大型语言模型\" is acceptable as a heading, but a bit stiff/translated; more natural title style would be \"深入理解大语言模型\" or \"大语言模型深入解读\" depending on tone.\n  - \"深入了解大型语言模型\" → \"深入理解大语言模型\"\n\n3) Terminology/tone consistency is slightly off\n- \"AI 智能体\" is fine, but \"“智能体”思维\" is a bit awkward because it repeats the term and sounds like a calque of “agentic mindset”. Common Chinese renderings are \"智能体式思维\" or \"主体性思维/能动性思维\" (depending on intended meaning).\n  - \"开始培养“智能体”思维\" → \"开始培养智能体式思维\" / \"开始培养更具能动性的思维方式\"\n\nBecause the text is mostly understandable and reasonably fluent except for the broken first fragment and some stiff word choices, it fits score 3 (acceptable but clearly translated), not 4. | [Chunk 18] (Score: 3/5) Overall readable, but it has clear translation stiffness and one jarring calque that breaks native fluency. A native reader will pause a few times, though not constantly.\n\nKey fluency/coherence defects (with fixes):\n1) Awkward framing/logic in the first sentence\n- “我们从第一个组成部分开始：AI，尤其是 LLM。” → “我们先从第一个部分——AI（尤其是 LLM）——开始。”\n  Problems: “组成部分” is vague without prior context; “AI，尤其是 LLM” reads like a list fragment rather than a natural appositive.\n\n2) Heavy calque: “workhorses” translated literally\n- “并追溯它们演变为今天强大工作马的历程。” → “并回顾/梳理它们如何发展成如今强大的主力工具/中坚力量。”\n  Problems: “工作马” is not idiomatic in Chinese and causes an obvious stop. Also “演变为…的历程” is wordy and MT-like.\n\n3) Clunky phrasing in the learning sentence\n- “大型语言模型通过学习海量数据来训练” → “大型语言模型在海量数据上进行训练/用海量数据进行训练”\n  Problems: “通过学习…来训练” is semantically tangled (learning vs training); it reads like a literal mapping of English structure.\n\n4) Slightly stiff conceptual connector\n- “这在概念上类似于从互联网上大部分内容学习。” → “从概念上讲，这类似于从互联网上的大部分内容中学习。”\n  Problems: Missing “讲/来说” and the “中” makes it read more natural; current version feels translated.\n\nEvidence for score 3: The text is coherent and understandable, but the repeated literal structures and especially “强大工作马” are clear non-native artifacts requiring rewriting. Not poor enough for 2 because the reader doesn’t need frequent re-reading across most sentences, but it’s definitely not native-quality. | [Chunk 19] (Score: 4/5) Overall reads smoothly and coherently for native Simplified Chinese, with only a couple of localized MT-ish choices that slightly reduce naturalness/precision.\n\n1) Terminology choice is a bit off / calque-like\n- “下一个词或‘符号’” sounds odd in Chinese NLP context; “符号” is not the natural rendering for token here and can cause a small pause.\n  original → suggested fix:\n  “预测序列中下一个词或‘符号’” → “预测序列中下一个词或‘标记（token）’/‘词元（token）’”\n\n2) Minor unnatural verb/object collocation\n- “当模型看到……” is understandable but slightly colloquial/visual; in technical writing “给定/输入” is more idiomatic.\n  original → suggested fix:\n  “当模型看到‘法国的首都是……’时” → “当给模型输入/提供‘法国的首都是……’时”\n\n3) Slightly stiff phrasing at the end\n- “根据训练赋予每种补全概率” is grammatical but reads a bit like a direct translation; native technical Chinese more naturally says “基于训练数据/训练结果，为……分配概率”。\n  original → suggested fix:\n  “并根据训练赋予每种补全概率” → “并基于其训练，为每种补全分配/赋予一个概率”\n\nDespite these tweaks, the text is coherent, flows well, and does not require re-reading. Issues are minor and localized, so a 4 fits. | [Chunk 20] (Score: 4/5) Overall reads natural and coherent in Chinese, with smooth sentence flow and no reference confusion. It largely avoids MT stiffness. However, there are a couple of localized phrasing issues where the wording is slightly calque-like or semantically imprecise, preventing a 5.\n\n1) Slightly awkward/over-literal phrasing in the opener\n- “这种概率学习通过 **神经网络** 的训练过程完成。” → “这种对概率的学习是在**神经网络**的训练过程中完成的。”\nRationale: “概率学习” is a bit compressed and technical-sounding; “通过…完成” is acceptable but slightly stiff. Adding “对” and restructuring reads more idiomatic.\n\n2) Causality/subject linkage is a little mechanical\n- “反复处理大量数据，使网络不断优化预测、识别模式并作出更聪明的决策。” → “网络通过反复处理大量数据，不断提升预测能力、识别模式，并作出更明智的决策。”\nRationale: The original uses a dangling-cause structure (“…使…”) that’s understandable but a touch translated. Also “优化预测” is slightly odd collocation; Chinese more naturally says “提升预测能力/提高预测准确性”. “更聪明的决策” is intelligible but less idiomatic than “更明智的决策”.\n\n3) Minor meaning/idiom mismatch in the last clause\n- “它掌握了词与词之间复杂的排列规律。” → “它逐渐学会了词语通常如何前后衔接的复杂模式/规律。”\nRationale: “排列规律” can suggest a more rigid ‘arrangement’ than the intended “how words typically follow one another.” “前后衔接/跟随” better matches natural phrasing and nuance.\n\nDespite these minor issues, the passage reads smoothly to a native speaker with low reading effort and good coherence, so 4 is appropriate. | [Chunk 21] (Score: 3/5) Reads smoothly overall, but it still feels like a translation in several spots and has minor coherence/terminology issues that a native editor would adjust.\n\nKey fluency/coherence issues:\n\n1) Over-literal structure and slightly stiff phrasing\n- “例如，可以给模型一些填空句子…用以练习预测最可能的缺失词。” is understandable but reads a bit written/translated. “用以练习预测” is clunky.\n  - original: “例如，可以给模型一些填空句子…用以练习预测最可能的缺失词。” → suggested fix: “例如，可以给模型一些带缺词的句子……让它练习预测最可能缺失的词。”\n\n2) Awkward term choice for “masked sentences”\n- “填空句子” is not wrong, but it’s slightly off-register for NLP context; native technical Chinese more often says “掩码句子/带掩码的句子” or “带[MASK]的句子”.\n  - original: “填空句子” → suggested fix: “掩码句子/带掩码的句子/带缺词的句子” (pick one consistent with the intended audience)\n\n3) Mixed-language examples create a jarring read without localization cues\n- Leaving English fragments is acceptable given the source, but the Chinese surrounding them could better signal they are examples (e.g., “比如：‘…’、‘…’”). Current punctuation/flow is slightly tight.\n  - original: “如“Udacity is an online suite of…”或“teach students topics from Data…”” → suggested fix: “比如：“Udacity is an online suite of …”或“teach students topics from Data …””\n\n4) Reference/cohesion: “it/they” ambiguity and slightly unnatural “内部机制”\n- “由于内部机制极其复杂，人们常把它们称为 **黑盒**。” The antecedent of “它们” can momentarily be read as “LLM” (singular) vs “these models” (plural). Also, “内部机制” is less natural than “内部运作/内部工作原理” here.\n  - original: “由于内部机制极其复杂，人们常把它们称为 **黑盒**。” → suggested fix: “但这些模型的内部运作极其复杂，因此常被称为“黑盒”。”\n\nWhy not 4/5:\n- The text is readable and mostly natural, but several phrases (“用以练习预测”, “内部机制”, “填空句子”) have a clear translated feel and would typically be revised in native technical writing. No major breakdowns, so it’s not ≤2, but it doesn’t reach native-quality polish. | [Chunk 22] (Score: 4/5) Overall reads smoothly and natively with clear logic and no cross-sentence reference issues. However, there are a few localized calques and slightly stiff choices that a native editor would likely adjust, so it’s not “indistinguishable” from professional original Chinese.\n\nKey fluency/coherence issues (with fixes):\n1) Slightly calqued contrast connector\n- “相对地，还有一些 **开源模型**……” → “相比之下，也有一些**开源模型**……”\n“相对地” is understandable but a bit written/translated; “相比之下” is the more idiomatic contrast.\n\n2) “知名” collocation is a bit off in this context\n- “许多知名 LLM……” → “许多流行的/主流的 LLM……”\n“知名” is more often used for people/brands; for models, “主流/流行/常见” reads more natural and matches the source nuance.\n\n3) “并向公众开放” is slightly stiff/ambiguous\n- “更加透明并向公众开放” → “更透明，也更便于公众获取/更易于公开获取”\n“向公众开放” can sound like a venue opening; for open-source models, “公众可获取/公开可用” is more precise and natural.\n\n4) Minor header phrasing\n- “LLM 的简要发展史” → “LLM 的简要发展历程/简史”\nNot wrong, but “发展历程/简史” is a more natural title style.\n\nWhy 4 (not 5): multiple small but noticeable translation-leaning choices (“相对地”, “知名 LLM”, “向公众开放”) that are easily fixable yet present enough to prevent a perfect native-writing feel. | [Chunk 23] (Score: 4/5) Overall reads smoothly and coherently in native Chinese; the two sentences connect naturally and require little to no re-parsing. Still, there are a couple of slightly translation-y or imprecise spots that could be polished, so it’s not a 5.\n\nKey issues (with concrete fixes):\n1) Slightly awkward time marker / sentence opening\n- “然而直到 2022 年，OpenAI 推出 ChatGPT 后，LLM 才走入大众视野。” → “然而，直到2022年OpenAI推出ChatGPT之后，LLM才真正进入主流视野/才开始走入大众视野。”\n  Rationale: The current “然而直到…后” is understandable but a bit clunky; adding a pause after “然而” and using “之后” improves flow. “走入大众视野” is okay, but “进入主流” better matches “entered the mainstream.”\n\n2) Mild meaning/logic blur around “turning point”\n- “同年，学术界取得了重要突破…” → “同年也成为一个转折点：学术界取得了重要突破…”\n  Rationale: The source explicitly frames the year as a turning point; the translation conveys the breakthroughs but weakens the rhetorical structure (“marked a turning point”). Adding “也成为一个转折点” makes the logic crisper.\n\n3) Slight collocation/agency stiffness in the second sentence\n- “如…等方法，释放了强大的新能力” → “诸如…等方法，解锁/带来了强大的新能力”\n  Rationale: “释放能力” is a common MT-like calque; Chinese more naturally says “解锁能力/带来能力/激发潜能.” Also “如…等” is redundant; prefer “如/诸如…等.”\n\n4) Terminology consistency (minor)\n- “链式思维” → “思维链（Chain-of-Thought）/链式思维（CoT）”\n  Rationale: “链式思维” is understandable but “思维链” is the more standard Chinese rendering in many contexts; not a hard error, just a polish point.\n\nEvidence for score 4: The passage is fluent and coherent with only 1–2 localized awkward/calque choices (“然而直到…后”, “释放…能力”) and a slight rhetorical weakening of “turning point.” It does not feel heavily machine-translated, but it is not fully indistinguishable from native professional writing. | [Chunk 24] (Score: 3/5) Overall reads fairly smooth, but it still feels like a translation in several places. There are noticeable calques and slightly awkward connectives that make a native reader pause, though not to the point of sustained re-reading.\n\nKey fluency/coherence issues:\n\n1) Topic-time framing is unnatural / slightly stiff\n- “2023 与 2024 年，…崛起。” is a calque of “The years 2023 and 2024 saw…”. Native Chinese would typically lead with “在…期间/这两年间/近两年”.\n  - original → suggested fix\n  - “2023 与 2024 年，Mistral 和 Meta 的 LLaMA 等流行开源 LLM 崛起。” → “在2023—2024年间，Mistral、Meta 的 LLaMA 等开源大模型迅速走红/崛起。”\n\n2) “成为…关键驱动力” collocation is slightly off and reads translated\n- “成为现代 AI 智能体强大能力的关键驱动力” is understandable but not very idiomatic: “能力的驱动力” is a bit of an Englishy abstraction; Chinese would more naturally say “推动…能力提升的关键因素/核心原因/关键支撑”.\n  - original → suggested fix\n  - “成为现代 AI 智能体强大能力的关键驱动力。” → “成为推动现代 AI 智能体能力跃升的关键因素/关键支撑。”\n\n3) Cross-sentence coherence: “今年” is slightly abrupt and context-dependent\n- The source implies “the current year (after 2024)”. In Chinese, “今年” without explicit reference can feel conversational and slightly vague in a standalone text. “目前/当前/在最近一年” would be more neutral.\n  - original → suggested fix\n  - “今年，…依然在快速进步。” → “目前，…仍在快速推进/持续快速发展。”\n\n4) “在其训练背景下” is unnatural and forces re-parsing\n- This phrase is not idiomatic Chinese and is a direct calque of “in the context of its training”. It causes a noticeable pause; a native version would be “从训练角度/在训练过程中/就训练而言”.\n  - original → suggested fix\n  - “在其训练背景下，大型语言模型 (LLM) 的主要功能是什么？” → “从训练角度看，大型语言模型（LLM）的主要作用是什么？” / “在训练过程中，LLM的核心任务是什么？”\n\n5) Minor punctuation/typography consistency\n- There’s mixed spacing around years and “LLM”, and bold markers are kept. Not a major issue, but it slightly signals MT formatting.\n  - original → suggested fix\n  - “2023 与 2024 年” → “2023—2024年”\n  - “大型语言模型 (LLM)” → “大型语言模型（LLM）”\n\nWhy score 3:\n- The text is coherent and generally readable, but multiple phrases (“2023 与 2024 年…”, “能力的关键驱动力”, “在其训练背景下”) feel translated and would benefit from rewriting to sound fully native. These issues create intermittent pauses, so it doesn’t reach native-quality (4) but also isn’t poor enough for 2. | [Chunk 25] (Score: 3/5) Overall it reads smoothly enough, but it still feels translated in multiple places with awkward collocations and slight meaning drift that would make a native reader pause. Not heavy MT, but clearly not polished native Chinese.\n\nKey fluency / coherence issues:\n\n1) Unnatural / misleading phrasing (calque-like)\n- “LLM 是为了在没有任何训练的情况下管理大型数据集而构建的。” → “LLM 被设计用来在无需训练的情况下管理大型数据集。”\n  Problems: “为了…而构建的” is stiff; “在没有任何训练的情况下” is clunky; “管理大型数据集” doesn’t sound like a natural description of LLM capability in Chinese and reads like a literal mapping.\n\n2) Pronoun/reference and wording that feels non-native\n- “想想 LLM 实际上如何处理它所接收的数据。” → “想想 LLM 实际上是如何处理它输入/接触到的数据的。”\n  Problems: “它所接收的数据” is a direct calque (“data they process/receive”) and slightly bureaucratic; “输入数据”/“处理的数据” is more idiomatic.\n\n3) Awkward expression and missing specificity\n- “想想 LLM 与一种熟悉功能的相似之处。” → “想想 LLM 和某个你熟悉的功能/机制有什么相似之处。”\n  Problems: “一种熟悉功能” is unnatural and vague in Chinese; it reads like word-for-word translation and causes a pause.\n\n4) Terminology choice slightly off\n- “预测序列中的下一个词或符号。” → “预测序列中的下一个词或 token（标记）。” / “预测下一个词元。”\n  Problems: “符号” is not the standard rendering of “token” in this context; it risks meaning drift and sounds odd to technically literate Chinese readers.\n\nWhy not 4 or 5:\n- Multiple phrases are stiff or calqued (“为了…而构建的”, “它所接收的数据”, “一种熟悉功能”), and at least one terminology choice (“符号”) is not idiomatic. These are concrete fixable issues across the passage, so it cannot be native-quality. Still, it is coherent, easy to follow, and doesn’t require constant re-reading, so it’s above 2. | [Chunk 26] (Score: 3/5) Overall it’s readable and coherent, but it still sounds like a translation and has a couple of non-native/awkward choices that cause small pauses.\n\nKey fluency/coherence issues:\n1) Unnatural collocation / word choice\n- “你错过了正确答案。” reads odd in Chinese; “错过” is for missing a time/opportunity, not for choosing wrong in a quiz context. This is a calque that makes the opening feel non-native.\n  - original: “你错过了正确答案。” → fix: “你选错了答案。” / “你没有选到正确答案。”\n\n2) Slightly stiff, translated instructional tone\n- “请思考 LLM 的训练方式以及它们的根本目标。” is understandable but rigid; “训练方式” + “根本目标” feels like a direct mapping and not the most natural phrasing for UI feedback.\n  - original: “请思考 LLM 的训练方式以及它们的根本目标。” → fix: “想想 LLM 是如何训练的，以及它们的根本目的是什么。”\n\n3) A comma splice / parallelism issue causing a pause\n- “再看看你选择的答案，考虑训练过程及其目的。” has two imperatives glued by a comma; it reads slightly choppy. Also “训练过程及其目的” is abstract and a bit bureaucratic.\n  - original: “再看看你选择的答案，考虑训练过程及其目的。” → fix: “再看看你刚才选的答案，并想想训练过程以及训练的目的。” / “再回看你的选择，结合训练过程和目的再想一想。”\n\n4) Heading phrasing is okay but could be more idiomatic depending on context\n- “AI 智能体的演进” is understandable; however, “演进” is a bit academic and may not match common UI/course headings.\n  - original: “AI 智能体的演进” → fix: “AI 智能体的发展历程” / “AI 智能体的进化” (depending on desired tone)\n\nWhy score 3 (not 4+): multiple places show calque-like wording (“错过正确答案”, “训练方式/根本目标”), and several sentences would benefit from rewriting to sound native. Still, it’s coherent and doesn’t require heavy re-reading, so it’s not a 2. | [Chunk 27] (Score: 3/5) Overall readable and coherent, but it still has clear translationese and a couple of unnatural collocations that would make a native reader pause slightly. No cross-sentence coherence issues in this short excerpt, but several phrases want rewriting.\n\nKey fluency/coherence defects (with fixes):\n\n1) Stiff, calque-like phrasing\n- “现在让我们把注意力转到‘智能体’的概念。” → “现在我们把重点放在什么是‘智能体’上。”\n  Reason: “把注意力转到…” is understandable but bookish/translated; “把重点放在…” or “转向讨论…” is more natural in Chinese expository writing.\n\n2) Unnatural word choice / collocation\n- “下面提供一个宽泛而统一的定义” → “下面给出一个宽泛且统一的定义” / “下面给出一个概括性的统一定义”\n  Reason: “宽泛” is less idiomatic in this context; “宽泛且/并” reads smoother. “提供一个…定义” is also slightly bureaucratic; “给出” is more natural.\n\n3) Slightly awkward modifier stacking\n- “以涵盖历史与现代 AI 驱动的应用。” → “用来涵盖历史上的以及现代的 AI 驱动应用。” / “以覆盖历史与当代的 AI 应用场景。”\n  Reason: “历史与现代 AI 驱动的应用” is grammatically OK but the attachment is a bit rigid; native Chinese often clarifies scope (“历史上的…以及现代的…”) or uses “当代/现代…场景”.\n\n4) Literal rendering of ‘actions’\n- “智能体能够执行四项关键动作：” → “智能体可以完成四项关键任务：” / “具备四种关键能力：”\n  Reason: In this conceptual definition, “动作” sounds too physical/mechanical; “任务/能力/行为” fits better and reads more natural.\n\nEvidence for score 3:\n- The text is easy to understand and flows logically, but multiple phrases (“把注意力转到”, “宽泛而统一”, “关键动作”) feel like direct English calques and would benefit from smoothing. This goes beyond 1–2 tiny nits, so it doesn’t reach 4, but it’s not poor enough to require re-reading, so it stays at 3. | [Chunk 28] (Score: 3/5) Reads mostly smooth and understandable, but it still has clear translation artifacts and some awkward choices that a native writer would likely revise.\n\nKey fluency/coherence issues:\n1) Dangling/incorrect list numbering breaks coherence.\n- \"1.\" (final line) → delete it, or complete the list item. Example: \"1.\" → (remove) / or \"3. **……：** ……\". This stray \"1.\" forces a pause and feels like formatting leakage from the source.\n\n2) Slightly non-native/over-literal phrasing.\n- \"感知其环境\" → more natural would be \"感知周围环境\" or \"感知环境\". \"其\" is bookish and a bit stiff in this context.\n\n3) Word choice that feels redundant or MT-ish.\n- \"编程智能体智能解析源代码\" → \"编程智能体解析源代码\" / \"编程代理智能地解析源代码\". The repetition of \"智能体\" + \"智能\" is clunky.\n\n4) Minor collocation awkwardness.\n- \"检测可用文件\" → \"检测/发现可用的文件\" or \"检测可用文件是否存在\" depending on intent. As-is, it’s understandable but slightly blunt/technical in a non-native way.\n- \"跟踪抽屉的内容\" → often more natural as \"追踪/记录抽屉里的物品/内容\". \"抽屉的内容\" is okay, but \"跟踪\" + \"内容\" is a bit mechanical.\n\nOverall: most of the sentences read fine, but the formatting error plus several stiffness/redundancy issues make it clearly translated rather than native-polished. Hence 3, not 4. | [Chunk 29] (Score: 4/5) Overall reads natural and coherent as Simplified Chinese. The flow is clear and requires little effort. However, there are a few localized issues that make it feel slightly translated and not fully polished native prose.\n\nKey fluency/coherence issues:\n1) Minor unnatural collocation / word choice\n- \"搜索网络\" is understandable but a bit calque-like; common native phrasing is \"上网搜索\"/\"搜索网页\"/\"在网上搜索\" depending on context.\n  - original: \"搜索网络\" → fix: \"上网搜索\" / \"在网上搜索信息\"\n\n2) Slight stiffness / missing parallelism in the example list\n- The example list mixes structures; adding \"可以\" or using a consistent verb-object pattern improves rhythm.\n  - original: \"例如 AI 智能体发送电子邮件、搜索网络，或机器人实际移动物体。\" → fix: \"例如，AI 智能体可以发送邮件、上网搜索信息，或由机器人在现实世界中移动物体。\"\n\n3) Slightly awkward modifier\n- \"机器人实际移动物体\" sounds like a literal rendering of “physically”; native Chinese would typically say \"在物理世界/现实环境中\" rather than \"实际\" here.\n  - original: \"机器人实际移动物体\" → fix: \"机器人在现实环境中移动物体\" / \"机器人在物理世界中搬动物体\"\n\n4) Enumeration formatting coherence\n- The first bullet is not numbered while the second starts with \"1.\"; as continuous text, this can cause a brief pause (format mismatch).\n  - original: first line unnumbered, second line starts \"1.\" → fix: either remove \"1.\" or number both items consistently.\n\nWhy not 5:\nThese are fixable but concrete: a couple of calque-ish phrases (\"搜索网络\", \"实际移动\") and minor stylistic stiffness. Still, the text is largely native-sounding with only 1–2 small rewrites needed, supporting a 4. | [Chunk 30] (Score: 4/5) Overall reads smoothly and coherently as native Chinese, with clear progression (ELIZA → early agents like Clippy → limitations). Only a couple of localized phrasing issues prevent a 5.\n\nKey fluency/coherence issues (with fixes):\n1) Slightly awkward modifier placement / information packaging\n- “这是一款基于规则的计算机程序，用来模拟心理治疗师。” → “它是一款基于规则脚本的程序，用于模拟心理治疗师。”\nReason: the source highlights “rule-based script”; current Chinese is fine but a bit generic, and “计算机程序” is redundant in Chinese (程序 already implies computer software). Adding “规则脚本” makes it more idiomatic and precise.\n\n2) Minor collocation / logic tightness at the end\n- “难以扩展到简单任务之外。” → “难以扩展到更复杂的任务/超出简单任务的范围。”\nReason: “扩展到……之外” is a slightly stiff calque; native Chinese more often says “扩展到更复杂的任务” or “超出……范围”。Current wording is understandable but mildly non-native.\n\n3) Terminology consistency (minor)\n- “早期的许多智能体” → “早期的许多代理/助手/智能代理”\nReason: “智能体” is acceptable in some AI contexts, but in popular/historical narration it can feel academic; “代理/助手” reads more naturally. Not a correctness error, but a register/fluency optimization.\n\nEvidence for score 4: The text does not require re-reading and has natural sentence flow; issues are limited to a few small calque-ish or slightly stiff collocations rather than pervasive MT artifacts. | [Chunk 31] (Score: 4/5) Overall reads smooth and native-like, with clear progression across sentences. However, there are a few slightly calque-ish or terminology/wording choices that a native editor would likely tweak; hence not a 5.\n\nKey fluency/coherence issues (with fixes):\n1) Slightly stiff/translated connective\n- “即便是更先进的智能体，如 AlphaGo，也存在相似的挑战。” → “即使是更先进的智能体（如 AlphaGo），也面临类似的挑战。”\n  Rationale: “即便…也存在…” is understandable but a bit written/MT-ish; “面临” collocates more naturally with “挑战.”\n\n2) “融入 LLM” is a mild calque and sounds vague\n- “这些局限最终通过融入 LLM 得到解决。” → “这些局限最终通过引入/整合 LLM 得以解决。”\n  Rationale: “融入” can work, but “引入/整合” is more idiomatic for technical integration; “得到解决” is serviceable but “得以解决” is slightly more natural in formal prose.\n\n3) Slightly awkward sentence framing / dangling topic\n- “随后，将推理模型结合进来，催生出 **推理型智能体**。” → “随后又引入推理模型，发展出 **推理型智能体**。”\n  Rationale: The original has a topicless “将…结合进来” construction that reads a bit like a translation; making the subject implicit but the verb more direct (“引入/加入…发展出”) improves flow.\n\n4) Terminology consistency is okay, but could be tightened\n- “推理型智能体” → “推理智能体/具备推理能力的智能体”\n  Rationale: Not wrong, but “推理型” can feel like a direct suffixing (“-type”) from English; depending on style guide, a more native technical term might be preferred.\n\nWhy score = 4:\n- The passage is coherent, easy to read, and largely native-sounding.\n- Issues are localized and fixable with small edits; no cross-sentence reference problems.\n- Still shows faint translation fingerprints (“融入”, “将…结合进来”, “存在相似的挑战”), so it doesn’t reach indistinguishable-from-native (5). | [Chunk 32] (Score: 3/5) Overall it reads clearly, but the piece feels like a direct translation and has internal coherence issues across sentences (the content contradicts itself). Several phrases are slightly stiff or calqued, causing small pauses.\n\nMajor coherence problem (cross-sentence logic):\n- The text first says an agent’s definition includes four abilities, then twice states “only” two/one abilities. As continuous Chinese text, this reads self-contradictory and forces re-reading to figure out whether these are quiz options.\n  - “智能体只能处理信息并采取行动。…智能体只能感知其环境。” → If these are meant as alternative choices, Chinese should mark them as such: “（下列说法中哪项正确？）智能体只能……/智能体只能……” or “有一种说法是：智能体只能……（但这不完整）”. If it’s not multiple choice, then revise to be consistent: “智能体不仅能处理信息并采取行动，还能感知环境并根据经验适应。”\n\nStiff / non-native phrasing (MT-like):\n- “智能体的定义包含……” is understandable but a bit bookish and translated.\n  - “智能体的定义包含感知、处理信息、采取行动以及根据经验适应。” → “智能体的定义包括：感知、信息处理、采取行动，以及基于经验的适应能力。”\n\nAwkward collocations:\n- “动作组合” sounds mechanical; in Chinese for agents, “行为” is more natural than “动作,” and “组合” could be “组合方式/一组行为.”\n  - “想一想智能体能够执行的动作组合。” → “想一想智能体能做的一组行为（或这些行为的组合方式）。”\n\nMinor register/consistency issues:\n- Pronoun “其环境” is fine but slightly formal; “周围环境/所处环境” reads more natural.\n  - “智能体只能感知其环境。” → “智能体只能感知其所处的环境。”\n\nChoppy instructional flow:\n- A series of short imperatives (“想一想…再看看…请考虑…”) is acceptable, but without connectors it feels like separate UI prompts pasted together.\n  - “再看看智能体如何与环境互动。” → “再回顾一下：智能体是如何与环境交互的。”\n\nGiven the noticeable translated stiffness plus a clear cross-sentence coherence/logic conflict that disrupts continuous reading, this cannot score above 3. | [Chunk 33] (Score: 3/5) Overall reads fairly smoothly, but it still feels like a translation and has a few non-native or slightly off collocations that cause small pauses. No major cross-sentence coherence problems, so it’s not a 2, but several phrases could be rewritten to sound more idiomatic.\n\nKey fluency/coherence issues:\n\n1) Slightly awkward/technical calque in the first sentence\n- “智能体只能根据预设的响应进行适应。” → “智能体只能基于预先编程的回应来调整/应对。”\n  *“进行适应” in this context is a bit stiff and abstract; “调整/应对” is more natural. Also “预设的响应” feels like a literal rendering; Chinese usually says “预先编程的回应/反应/规则”。\n\n2) Imperative phrasing is a bit translationese\n- “记住内容中提到的早期智能体的局限性。” → “请记住文中提到的早期智能体的局限。” / “注意文中提到的早期智能体有哪些局限。”\n  *Starting with bare “记住…” reads like a direct command and feels slightly abrupt in Chinese instructional prose; adding “请/注意” or rephrasing makes it smoother.\n\n3) Title handling / repetition feels clunky\n- “融合：Agentic AI” (followed immediately by the same heading) → either keep only one, or unify formatting:\n  - “融合：智能体式 AI（Agentic AI）” / “技术融合：Agentic AI”\n  *The standalone line plus the Markdown heading repeats the title, which is structurally odd in Chinese unless the source requires it. Also leaving “Agentic AI” untranslated without explanation can read abrupt; at minimum, introduce a Chinese term once.\n\n4) Minor punctuation/spacing and term consistency\n- ““AI 智能体”和 “Agentic AI” 都特指…” → ““AI 智能体”和“Agentic AI”都特指…”\n  *Extra spaces around quotation marks are nonstandard in Chinese typography and create visual/reading friction.\n\n5) Sentence is mostly fluent but slightly heavy\n- “LLM 与智能体这两项技术的结合，形成了我们现在称为 **Agentic AI** 的概念。” → “LLM 与智能体两项技术的融合，催生了我们如今称为 **Agentic AI** 的概念。”\n  *“形成了…概念” is serviceable but a bit stiff; “催生了/诞生了” is more idiomatic.\n\nWhy score 3:\n- The passage is coherent and understandable without re-reading, but multiple spots have clear MT-style calques (“预设的响应进行适应”, abrupt “记住…”, title handling, spacing), making it feel translated rather than native-polished. With a few targeted edits it could reach 4. | [Chunk 34] (Score: 4/5) Reads smoothly and coherently overall with near-native flow; only a few localized choices feel slightly translated/technical or mildly imprecise.\n\nKey fluency/coherence issues (with fixes):\n1) Mild MT-like parallelism / ellipsis in the action list\n- \"LLM 能在多步过程中做决策、执行并调整策略\" → \"LLM 能在多步过程中做出决策、采取行动并调整策略\"\n  Rationale: “执行” is missing an object and sounds clipped; the English has “take actions,” so “采取行动” is more natural and complete.\n\n2) Slightly awkward connector phrase\n- \"自主规划与行动\" → \"自主规划并采取行动\" / \"自主规划、并付诸行动\"\n  Rationale: “规划与行动” is understandable but reads a bit like a calque; native Chinese typically uses “并” or “付诸行动” to express the sequence.\n\n3) Word choice: “表现强劲” is acceptable but a bit slogan-like/marketing\n- \"使其在复杂环境中表现强劲\" → \"使其在复杂环境中表现出色\" / \"因此在复杂环境中非常强大\"\n  Rationale: “表现强劲” can feel like a report headline; “表现出色/非常强大” is more neutral and natural in explanatory prose.\n\n4) Minor consistency/precision: “过去的系统” slightly broad vs “过去的 agentic systems”\n- \"过去的系统依赖…\" → \"以往的智能体系统/早期的智能体系统依赖…\"\n  Rationale: Not a major coherence problem, but tightening the referent improves clarity and keeps terminology consistent.\n\nEvidence for score 4: The paragraph is cohesive, reads naturally without re-reading, and the logical progression is clear. However, the above spots are identifiable, concrete fixes, so it cannot be a 5. | [Chunk 35] (Score: 4/5) Reads smoothly overall and sounds largely native; no cross-sentence coherence issues. Minor translationese and slight meaning/idiom awkwardness prevent a 5.\n\nKey issues (with fixes):\n1) Slightly calqued title phrasing\n- \"规划的力量与对工具的需求\" → \"规划的力量与工具的必要性\" / \"规划的力量及工具之必要\"\nReason: \"对……的需求\" is usable but a bit stiff/English-like here; \"必要性\" is more idiomatic.\n\n2) Unnatural/ambiguous reference and register in the second sentence\n- \"这源自其训练数据的多样性\" → \"这种能力源于其训练数据的多样性\" / \"这得益于训练数据的多样性\"\nReason: \"这\" is slightly vague; adding \"这种能力\" improves coherence. \"源自\" is fine but a touch formal; \"源于/得益于\" reads more natural in popular-science prose.\n\n3) Awkward enumeration collocations\n- \"包括逐步数学题\" → \"包括分步骤的数学题\" / \"包含分步推导的数学题\"\nReason: \"逐步数学题\" is not a natural collocation; readers may pause.\n\n4) Slightly non-native connectives within the list\n- \"教科书中的逻辑推理、代码中的条件语句以及法律文档中的结构化论证\" → \"教科书里的逻辑推理、代码里的 if-then/条件语句，以及法律文书中的结构化论证\"\nReason: The list is fine, but \"if-then\" is an important cue from the source; keeping it (or tightening to \"if-then 条件语句\") improves clarity and reduces literal drift.\n\n5) Minor stylistic choice in the last sentence\n- \"然而，LLM 亦有局限。\" → \"不过，LLM 也有局限。\" / \"但 LLM 也有其局限。\"\nReason: \"亦有\" is slightly bookish; not wrong, just mildly stiff.\n\nOverall: coherent, readable, and close to native. A handful of localized phrasing/collocation tweaks would make it fully polished. | [Chunk 36] (Score: 3/5) Overall readable, but it has clear translationese and a couple of phrasing choices that cause native-reader pauses.\n\n1) Awkward calque / ill-fitting word choice\n- “外部工具或 **实用工具**” sounds unnatural in Chinese for “utilities.” “实用工具” is not wrong, but reads like a literal rendering and feels redundant next to “工具.” More native would use “外部工具或实用程序/工具程序/插件等”.\n  - “外部工具或 实用工具” → “外部工具或实用程序（utilities）/外部工具与工具程序”\n\n2) Quotation and apposition structure is choppy\n- The segment “或 **实用工具**，“求助朋友”。” has punctuation that makes the sentence stumble: the comma + quoted phrase reads like a dangling aside, and “求助朋友” as a bare quoted verb phrase is odd.\n  - “外部工具或 实用工具，“求助朋友”” → “外部工具或实用程序，才能‘向朋友求助’，并在现实世界中采取行动”\n\n3) Minor coherence/flow issue in the first sentence\n- The cause-effect is fine, but the fronting “为了在现实世界采取行动” + later “‘求助朋友’” makes the intent slightly unclear on first pass (are they calling a friend, or using tools?). A more native ordering would group the purpose and the mechanism cleanly.\n  - “为了在现实世界采取行动，它们必须连接到外部工具…‘求助朋友’。” → “要在现实世界中采取行动，它们必须接入外部工具/实用程序，相当于可以‘向朋友求助’。”\n\n4) Term consistency / naturalness\n- “Agentic AI” is left untranslated while “LLM” is abbreviated; that’s acceptable in technical contexts, but “Agentic AI” could benefit from a more natural Chinese label if the surrounding text is Chinese.\n  - “关于 Agentic AI 和 LLM 的说法” → “关于具代理能力的 AI（Agentic AI）和大语言模型（LLM）的说法”\n\nBecause the text is understandable and mostly grammatical but has multiple noticeable MT artifacts (literal word choice, awkward punctuation/apposition), it fits score 3 rather than 4–5. | [Chunk 37] (Score: 3/5) Overall reads clearly and is coherent, but it still feels like a translation in multiple places. Several phrases are literal/calqued and slightly unidiomatic, causing small pauses. Not bad enough for “Poor,” but not native-smooth enough for 4.\n\nKey fluency/coherence issues:\n1) Punctuation/structure feels machine-like (stacked semicolons) and disrupts natural rhythm.\n- “正确！LLM 需要外部实用工具来执行现实世界的任务；多样化的训练数据让它们能有效解决复杂问题；此外，可适应性是 Agentic AI 的关键特征。”\n  → Suggested: “正确！LLM 需要借助外部工具来完成现实世界的任务，而多样化的数据训练也使它们能够有效应对复杂问题。此外，适应性还是 Agentic AI 的关键特征。”\n\n2) Word choice is slightly off / calque-ish.\n- “外部实用工具” is not a natural collocation in Chinese; it reads like “external utilities” copied over.\n  → “外部实用工具 → 外部工具 / 外部工具链 / 外部工具（如检索、调用API等）”\n- “执行现实世界的任务” is understandable but stiff; “执行” + “任务” is OK, yet “现实世界的任务” sounds translated.\n  → “执行现实世界的任务 → 在现实场景中完成任务 / 处理现实任务”\n\n3) Some phrasing is grammatically fine but not idiomatic in context.\n- “多样化的训练数据让它们能有效解决复杂问题” reads a bit blunt/causal like MT; Chinese would more naturally say training “使其具备能力/更擅长”.\n  → “让它们能有效解决复杂问题 → 使它们能够更有效地应对复杂问题 / 提升它们处理复杂问题的能力”\n\n4) Slightly awkward emphasis/wording in the second paragraph.\n- “LLM 可根据遇到的任务调整自身行为” is understandable, but “遇到的任务” is a direct calque of “encounter”; “面对/针对” fits better.\n  → “根据遇到的任务 → 针对所面对的任务 / 根据不同任务”\n- “使得问题解决更加灵活” is also calqued; Chinese commonly says “解决问题更灵活/更具灵活性”.\n  → “使得问题解决更加灵活 → 让解决问题更灵活 / 从而更灵活地解决问题”\n\n5) Bracketed UI message is OK but can be more natural.\n- “[你错过了一个正确答案。]” is understandable but slightly odd in Chinese UX; usually “漏选/漏答/错过” depends on context.\n  → “你错过了一个正确答案 → 你漏选了一个正确选项 / 你漏答了一题（正确答案）”\n\nBecause multiple areas would benefit from rewriting for native flow (collocations, calques, and machine-like semicolon chaining), the text is “acceptable but clearly translated,” aligning with score 3. | [Chunk 38] (Score: 3/5) Overall it’s readable and logically ordered, but it consistently feels like a direct translation with several calques and awkward collocations. A native reader will pause in multiple places, though it’s not totally broken.\n\nKey fluency/coherence issues:\n\n1) Unnatural/half-translated term left in English\n- “Agentic AI 依赖硬编码的规则…” → “智能体 AI/代理式 AI 依赖预设（硬编码）的规则…”\n  Keeping “Agentic AI” untranslated is jarring in otherwise Chinese text and hurts coherence/terminology consistency.\n\n2) Awkward instruction phrasing / missing object\n- “再审视你的选择。” → “再看看你选的答案。” / “请再检查你选择的答案。”\n  “再审视你的选择” is stiff and sounds like a literal calque; also the source implies “the answer you selected,” not just a generic “choice.”\n\n3) Calque of “utilities” and wrong register\n- “外部 **实用工具**” → “外部工具/外部功能（工具）/外部组件”\n  “实用工具” reads like “handy tools” or PC “utilities,” and the bolding around it makes it feel like an unlocalized glossary item rather than natural Chinese.\n\n4) “Actions” rendered inconsistently and unnaturally as “动作”\n- “执行…动作” → “执行…操作/采取行动/完成…任务”\n  In this AI context, “动作” is oddly physical and makes the sentence feel translated.\n\n5) Reference/wording slightly off in the bracketed feedback\n- “[你错过了一个正确答案。]” → “[你漏选了一个正确答案。]” / “[你遗漏了一个正确选项。]”\n  “错过” is more like “missed the chance,” less natural for quiz feedback.\n\n6) Final sentence is grammatical but still MT-stiff\n- “LLM 在多样化的数据集上训练，这帮助它们分解复杂问题。” → “LLM 在多样化数据集上进行训练，因此能够将复杂问题拆解开来。”\n  “这帮助它们…” is a common translationese structure; “分解复杂问题” is also less idiomatic than “拆解/拆分复杂问题.”\n\nWhy score 3:\n- The text is understandable and flows sentence-to-sentence, but multiple recurring translationese patterns (“再审视”, “实用工具”, “动作”, “这帮助它们…”) mean it does not read natively. Several sentences would benefit from rewriting, but the reader doesn’t get completely lost or face major cross-sentence coherence failures. | [Chunk 39] (Score: 4/5) Overall reads natural and coherent, with only a couple of minor translation-ish choices that create slight stiffness or register mismatch.\n\n1) Minor awkward phrasing / calque feel\n- \"想一想是什么让 LLM 能够有效处理复杂问题。\" → \"想想是什么让 LLM 能够高效地处理复杂问题。\"\n  Rationale: \"想一想\" is a bit instructional/childlike and slightly stilted here; \"高效地\" is more idiomatic than \"有效\" for \"process\" in this context.\n\n2) Term choice / consistency\n- \"### 关键术语\" → \"### 核心术语\" / \"### 关键概念\"\n  Rationale: \"Key Terms\" is commonly rendered as \"核心术语/关键概念\". \"关键术语\" is understandable but slightly less natural as a heading.\n\n3) Sentence rhythm and connectives\n- \"与环境互动的智能系统，如自动驾驶汽车、文本聊天机器人和视频游戏角色等。\" → \"与环境交互的智能系统，例如自动驾驶汽车、文本聊天机器人，以及电子游戏中的角色。\"\n  Rationale: Current list is fine, but \"互动\" is acceptable yet slightly colloquial; adding a light connective (\"例如/以及\") improves native flow. Also \"视频游戏角色\" can sound like a direct calque; \"电子游戏中的角色\" is a bit more idiomatic.\n\n4) One spot slightly heavy/MT-like density (but still fluent)\n- \"让其无需遵循硬编码规则便能自主规划和行动的理念。\" → \"其核心是把大型语言模型作为智能体的“大脑”，使其不必依赖硬编码规则，也能自主规划并采取行动。\"\n  Rationale: The original is grammatical, but information is packed into a single modifier chain; a small restructure improves readability.\n\nEvidence for score: The passage is largely smooth and native-sounding, with no cross-sentence coherence issues and only minor localized stiffness/word-choice calques. Fixes are optional refinements rather than necessary rewrites, so it fits a 4 rather than 3 or 5. | [Chunk 40] (Score: 4/5) Overall reads natural and coherent as Simplified Chinese, with only minor stiffness and one reference ambiguity.\n\nKey issues:\n1) Pronoun/reference is slightly unclear in the opening sentence\n- \"在本文中，它特指由 LLM 驱动的 AI 智能体。\" → \"本文所指的是由 LLM 驱动的 AI 智能体。\" / \"在本文中，该术语特指由 LLM 驱动的 AI 智能体。\"\nRationale: Starting with “它” forces the reader to infer what “it” refers to (which term?). This creates a small pause even though it’s understandable.\n\n2) Minor calque/technical stiffness\n- \"在本文语境下\" → \"在本文中\" / \"在本文语境中\"\nRationale: “语境下” is common but a bit formulaic/translated; “在本文中” is smoother and more direct for glossary-style definitions.\n\n3) Slightly literal causal connector in the Black Box definition\n- \"用以描述像 LLM 这样的复杂模型，因为人们往往难以完全理解其内部过程。\" → \"用于形容 LLM 等复杂模型，因为其内部机理往往难以完全理解。\"\nRationale: Current sentence is acceptable, but “用以描述…因为…” reads a touch bookish and MT-ish; tightening improves native fluency.\n\nEvidence for score 4: The text is largely native-sounding and flows well, with only localized edits needed; no major coherence breakdowns, but the initial “它” prevents a 5. | [Chunk 41] (Score: 3/5) Overall reads smoothly enough, but it has multiple clear translation-calque choices and terminology awkwardness that make it feel “translated” rather than native. The bullets are coherent and the references are consistent, so it’s not broken—just stiff and slightly off in phrasing.\n\nKey fluency/coherence issues:\n1) Non-native terminology / calque in the first item\n- “链式思维” is not the common Chinese term for “Chain of Thought” in this context; native technical writing overwhelmingly uses “思维链/思维链（CoT）”. “链式思维” reads like a literal back-formation and causes a small pause.\n  - “链式思维、反思、ReAct” → “思维链（Chain-of-Thought/CoT）、反思（Reflection）、ReAct”\n- “为 AI 解锁了许多新能力” is a direct calque of “unlocking capabilities” and sounds marketing-like/translated. Native phrasing would be “促成/带来/推动……新能力”.\n  - “为 AI 解锁了许多新能力” → “推动了 AI 的多项新能力” / “让 AI 获得了许多新能力”\n\n2) Awkward noun phrase in item 1\n- “2022 和 2023 年的重要学术突破” is understandable, but it’s slightly clunky; “2022—2023 年间的” is more natural.\n  - “2022 和 2023 年的重要学术突破” → “2022—2023 年间的重要学术突破”\n\n3) Minor register/word choice issues in item 2\n- “最早的智能体例子之一” is a bit redundant (“例子” with “之一”) and not the most natural collocation; “案例/实例” works better.\n  - “最早的智能体例子之一” → “最早的智能体实例之一”\n- “电脑程序” is acceptable but slightly colloquial/dated in technical text; “计算机程序” is more standard.\n  - “基于规则的电脑程序” → “基于规则的计算机程序”\n- “用来模拟心理治疗师” is understandable but slightly unnatural; in Chinese you’d more often say “模拟……进行对话/咨询”.\n  - “用来模拟心理治疗师” → “用于模拟心理治疗师进行对话/咨询”\n\n4) Terminology consistency in item 3\n- “大型语言模型 (LLM)” is okay, but the standard term is “大语言模型（LLM）”. “大型语言模型” reads like a literal translation and feels less idiomatic in current Chinese AI discourse.\n  - “大型语言模型 (LLM)” → “大语言模型（LLM）”\n- “深度学习和 AI 的一个分支” is slightly odd because LLMs are typically described as a model class within NLP/AI rather than a “branch”. A more natural phrasing is “一种……模型/模型家族”.\n  - “深度学习和 AI 的一个分支” → “深度学习领域的一类模型/AI 中的一类模型”\n\nWhy score 3:\n- The text is coherent and readable without re-reading, so it’s not ≤2.\n- But multiple recurring calques/terminology choices (“链式思维”, “解锁新能力”, “大型语言模型”, “一个分支”) make it clearly translated and in need of several small rewrites, so it cannot be 4 or 5. | [Chunk 42] (Score: 4/5) Overall reads natural and coherent in Chinese; minimal MT artifacts. Flow is fine across bullets, and terminology is mostly idiomatic.\n\nMinor fluency / wording issues (localized):\n1) Slightly calqued/technical mismatch: “token” rendered as “符号” can feel off in ML context (reads like punctuation/symbols rather than ‘token’ units).\n   - “下一个词或符号” → “下一个词或词元（token）/标记（token）”\n\n2) Awkward intensifier stack: “高度先进的自动补全功能” is understandable but a bit stiff; Chinese would more naturally say “更高级的自动补全”.\n   - “类似于高度先进的自动补全功能” → “类似于更高级的自动补全（功能）”\n\n3) Bullet definition slightly unnatural: “模型训练过程所在的系统” reads like a location/hosting calque; more idiomatic would describe it as the computational structure/framework.\n   - “模型训练过程所在的系统” → “用于进行模型训练的系统/进行模型训练的计算框架”\n\nThese are small, fixable phrasing choices; the text does not require re-reading and largely sounds native, so 4 fits (not 5 because concrete improvements are clearly identifiable). | [Chunk 43] (Score: 4/5) Overall reads naturally and coherently as Chinese. Both bullets are smooth and require no re-reading. Minor issues are mostly lexical choice and slight stiffness, not meaning-breaking.\n\nKey issues / suggested improvements:\n1) Slightly awkward collocation in the first bullet\n- \"是现代 AI 智能体强大表现的重要原因\" → \"是现代 AI 智能体之所以能力强大的关键原因之一\" / \"是现代 AI 智能体能力显著提升的关键因素之一\"\nRationale: \"强大表现\" is a bit calquey and abstract; \"能力强大/能力提升\" is more idiomatic.\n\n2) \"实用工具\" is understandable but not the most idiomatic term for \"Utilities\" in this context\n- \"实用工具\" → \"工具（Utilities）\" / \"外部工具\" / \"实用程序（utilities）\"\nRationale: In AI/agent tooling contexts, \"外部工具\" or keeping the English/gloss is more standard; \"实用工具\" can sound like a generic consumer phrase.\n\n3) Minor syntactic tightening in the second bullet for naturalness\n- \"可以连接 LLM 的外部工具，使其在现实世界中采取行动\" → \"可与 LLM 连接的外部工具，使其能够在现实世界中执行操作\"\nRationale: \"采取行动\" is fine, but \"执行操作\" fits technical writing better; adding \"能够\" improves flow.\n\nEvidence for score 4: The text is native-quality overall with only 1–2 localized phrasing/terminology tweaks; no cross-sentence coherence problems and no heavy MT artifacts.",
+    "chunks_evaluated": 43,
+    "chunk_results": [
+      {
+        "chunk_index": 0,
+        "segment_count": 4,
+        "src_chars": 460,
+        "mt_chars": 166,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall readable and coherent, but it still sounds like a translation in several places. There are calque-like word choices and a few clunky noun stacks that increase native reading effort (minor-to-moderate). No major cross-sentence reference issues, so it’s not a 2, but multiple localized rewrites are clearly possible, so it can’t be 4–5.\n\nKey fluency/coherence issues:\n\n1) Title term is unnatural / inconsistent register\n- “Agentic AI 熟练度” reads awkwardly in Chinese: “熟练度” collocates with skills (e.g., 语言熟练度) but not as a product/course title, and “Agentic” is left untranslated, creating a half-English label that feels MT-like.\n  - Original: “Agentic AI 熟练度” → Fix: “智能体式 AI 素养” / “智能体 AI 素养” / “智能体 AI 入门” (depending on intended positioning)\n\n2) “传统聊天机器人” slightly distorts “basic chatbots”\n- “basic” is more “基础/初级” than “传统”. “传统” implies “old-fashioned/legacy,” which shifts meaning.\n  - Original: “超越传统聊天机器人” → Fix: “超越基础聊天机器人” / “不止于基础聊天机器人”\n\n3) “下一波自动化浪潮” is a stiff calque\n- Understandable, but reads like a direct rendering; Chinese would more naturally say “新一轮/下一轮自动化” and avoid heavy metaphor stacking.\n  - Original: “深入理解下一波自动化浪潮” → Fix: “深入理解新一轮自动化趋势/变革”\n\n4) “运作方式” with “AI 智能体” is slightly mechanical\n- Not wrong, but “如何运作/如何工作” is more natural in this context.\n  - Original: “了解 AI 智能体是什么以及它们的运作方式。” → Fix: “了解什么是 AI 智能体，以及它们如何运作/如何工作。”\n\n5) Noun stacking and parallelism feel translated\n- The long sentence packs multiple nominalizations (“掌握…的知识”), and the parallel items are not perfectly aligned, causing a small re-parse.\n  - Original: “掌握识别企业中智能体系统的高价值机会、评估其表现，并与技术团队在 AI 项目上有效合作的知识。”\n  - Fix: “掌握相关能力：识别企业中智能体系统的高价值机会，评估其表现，并在 AI 项目上与技术团队高效协作。”\n\n6) Minor terminology consistency\n- Text alternates between “AI 智能体” and “智能体系统” without establishing the relationship; it’s understandable but slightly choppy.\n  - Original: “AI 智能体…智能体系统” → Fix: “AI 智能体…智能体系统（或统一用法：AI 智能体系统）”\n\nNet effect: Clear, mostly smooth, but with enough translationese phrasing and fixable structures that it reads “acceptable but clearly translated.”"
+      },
+      {
+        "chunk_index": 1,
+        "segment_count": 3,
+        "src_chars": 352,
+        "mt_chars": 150,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smooth and native-like, with only a few localized awkward/translation-y choices. No cross-sentence coherence issues; progression is clear.\n\nMain fluency issues (localized):\n1) Title term choice is unnatural/ambiguous in Chinese\n- \"欢迎学习 Agentic AI 熟练度\" → \"欢迎学习 Agentic AI\" / \"欢迎来到《Agentic AI 入门》\" / \"欢迎来到 Agentic AI 实战课程\"\nReason: “熟练度” sounds like a measurable skill level (proficiency score) rather than a course title; it feels like a literal rendering of “Fluency.” Native Chinese course titles rarely use “熟练度” this way.\n\n2) Slightly stiff phrasing in the first line\n- \"先了解一下课程结构、授课作者以及必要的前置知识。\" → \"先了解课程结构、讲师/作者团队，以及学习所需的前置知识。\"\nReason: “授课作者” is odd collocation (either 讲师 or 作者). Also “必要的前置知识” is correct but a bit bureaucratic; “所需的前置知识/基础” is more natural.\n\n3) Minor register/word-choice friction\n- \"Agentic AI 的意义在于打造……\" → \"Agentic AI 的核心在于构建……\" / \"Agentic AI 指的是构建……\"\nReason: “意义在于” is slightly abstract/essay-like here; “核心/指的是” fits an intro definition better.\n\n4) Slightly calque-like ending\n- \"像人类团队一样助你改造工作流程。\" → \"像人类团队一样，帮助你重塑/优化工作流程。\"\nReason: “改造工作流程” can sound harsh/industrial; “重塑/优化” is more idiomatic in this context.\n\nWhy not 5: The translation is largely fluent, but the course title and a couple collocations (“熟练度”, “授课作者”) are noticeable MT-ish or non-native choices that have clear fixes."
+      },
+      {
+        "chunk_index": 2,
+        "segment_count": 5,
+        "src_chars": 469,
+        "mt_chars": 174,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall it’s readable and coherent, but it still shows clear “translated” stiffness and a couple of non-native collocations that create small pauses.\n\nKey fluency/coherence issues:\n1) Awkward collocation / meaning drift\n- “释放你专注创新” is not natural Chinese and slightly distorts the intended logic (“allowing you to focus”). It reads like “release you to focus,” which is calqued.\n  - original: “让 AI 负责繁琐细节，释放你专注创新。” → suggested fix: “让 AI 负责繁琐细节，让你把精力集中在创新上。” / “从而让你专注于创新。”\n\n2) Calque-like phrasing and register inconsistency\n- “挖掘这一潜能” is understandable but a bit stiff/abstract here; Chinese marketing copy more often uses “释放潜力/解锁潜能”. Also “这一潜能” is slightly clunky in this short pitch.\n  - original: “现在正是挖掘这一潜能的最佳时机” → suggested fix: “现在正是释放/解锁这一潜力的最佳时机。”\n\n3) Term handling: “Agentic AI” left untranslated without support\n- Keeping “Agentic AI” in English is not inherently wrong, but in a Chinese course intro it reads abrupt and may cause a pause because it’s not integrated (no translation or explanation).\n  - original: “你如何设想 Agentic AI 将改变你的工作流程…” → suggested fix: “你如何设想‘智能体式AI（Agentic AI）’将改变你的工作流程…” / “你如何设想智能体AI将改变…”\n\n4) Minor discourse smoothness\n- The first sentence is a bit compressed and the causal relationship is slightly tangled (“学习如何…让…释放…”). It’s coherent but not as smooth as native copy.\n  - original: “你将学习如何设计系统去处理复杂的多步骤任务，让 AI 负责繁琐细节，释放你专注创新。” → suggested fix: “你将学习如何设计系统来应对复杂的多步骤任务；AI 负责繁琐细节，你则可以专注于创新。”\n\nWhy score = 3:\nThe text is clear and flows logically (no cross-sentence reference problems), but multiple spots show translationese collocations and compressed structure that a native editor would rewrite. It’s acceptable yet clearly translated, so it doesn’t reach 4."
+      },
+      {
+        "chunk_index": 3,
+        "segment_count": 3,
+        "src_chars": 343,
+        "mt_chars": 178,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall readable Chinese, but clearly translated and has a couple of meaning/logic hiccups that cause noticeable pauses. Flow is mostly fine within the paragraph; the bigger issue is local calque phrasing and one cross-sentence inconsistency in roles/names.\n\nKey fluency/coherence defects:\n1) Calque/awkward modifier stacking that reads non-native\n- \"Advocate 初创公司的 AI 工程师\" → \"Advocate 的 AI 工程师（Advocate 是一家初创公司）\"\n  Rationale: Chinese prefers separating the apposition; the current phrasing is stiff and MT-like.\n\n2) Meaning drift / clunky semantics in the second sentence\n- \"构建了利用大型语言模型为申领人提供端到端服务的数据管道\" → \"构建端到端数据管道，借助大语言模型为申请人提供支持/服务\"\n  Rationale: \"数据管道\"本身不“提供端到端服务”，而是“端到端的数据处理流程/管道”。现句需要重解析：到底是“端到端服务”还是“端到端管道”。此外“申领人”偏法律/公文腔，和上下文创业公司介绍不太搭。\n\n3) Term choice slightly off / inconsistent with natural tech Chinese\n- \"大型语言模型\" → \"大语言模型\"（更常用）\n- \"机器学习工程师负责人\" → \"机器学习工程团队负责人\" / \"带领机器学习工程师团队\"\n  Rationale: \"负责人\"可用，但\"机器学习工程师负责人\"不够地道，像直译“led ML Engineers”。\n\n4) Cross-line coherence/naming issue (requires reader to stop)\n- Body says course author is Gordon Dri; then heading says \"课程作者：Noble Ackerson\".\n  Even if this comes from the source layout, as Chinese text it reads inconsistent and forces re-checking.\n- \"课程作者 Gordon Dri 的照片\" → \"课程作者 Gordon Dri 的照片\" (fine) but then the next line contradicts; should be reconciled, e.g. \"课程作者照片：Gordon Dri\" or ensure the heading matches.\n\nWhy score = 3 (not 4): multiple places need rewriting for native flow, and the second sentence’s structure plus the author-name mismatch create noticeable rereading/mental reparsing. Still, the paragraph is generally understandable and not fully broken, so it’s above 2."
+      },
+      {
+        "chunk_index": 4,
+        "segment_count": 3,
+        "src_chars": 330,
+        "mt_chars": 154,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads smoothly enough, but it still feels like a translation in several spots, with noticeable calques and inconsistent terminology that cause small pauses.\n\nKey fluency/coherence issues:\n1) Awkward/Calque phrasing for “practical insights”\n- “他分享如何构建…的实践洞见” is not idiomatic; “洞见” doesn’t naturally take “实践” as a modifier in Chinese.\n- original → suggested fix:\n  - “他分享如何构建负责任、以用户为中心的 AI 系统的实践洞见” → “他分享关于如何构建负责任、以用户为中心的 AI 系统的实用经验/实践见解/实操方法”\n\n2) Range expression is stiff and slightly unclear\n- “涵盖智能产品到 Agentic AI 工作流” is a literal structure; “从…到…” is the natural pair, and the object needs parallelism.\n- original → suggested fix:\n  - “涵盖智能产品到 Agentic AI 工作流” → “内容涵盖从智能产品到智能体（Agentic）工作流的构建”\n  - or “包括智能产品以及智能体式（agentic）的工作流设计”\n\n3) Terminology handling: “Agentic AI” left half-translated, causing a bump\n- Dropping “Agentic” into Chinese without explanation looks unedited and breaks reading rhythm. If you keep it, add a Chinese gloss or choose a more standard rendering.\n- original → suggested fix:\n  - “Agentic AI 工作流” → “智能体式（agentic）AI 工作流” / “代理式 AI 工作流（agentic）” / “智能体工作流”\n\n4) Minor cohesion/genre polish\n- The standalone line “课程作者 Noble Ackerson 的照片” is understandable but reads like an image alt-text pasted into body copy. In Chinese course pages it’s often formatted as a caption.\n- original → suggested fix:\n  - “课程作者 Noble Ackerson 的照片” → “（课程作者 Noble Ackerson 照片）” / “图：课程作者 Noble Ackerson”\n\nBecause these issues are localized and do not severely impede comprehension, it’s not a 2. But the calque-y phrasing and inconsistent handling of “Agentic” prevent it from sounding fully native, so it cannot be 4 or 5."
+      },
+      {
+        "chunk_index": 5,
+        "segment_count": 1,
+        "src_chars": 353,
+        "mt_chars": 100,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent in Simplified Chinese, with only a couple of minor fluency/precision issues. No cross-sentence coherence problems; structure and tone fit a course outline.\n\nMain issues (localized):\n1) Slight meaning shift/over-smoothing: the source says “No direct technical or coding experience is required.” The translation drops “direct” and sounds a bit absolute.\n- “无需技术或编程经验。” → “不要求具备直接的技术或编程经验。” / “不需要具备直接的技术或编程背景。”\n\n2) Mild stiffness/word choice: “要顺利完成本课程” is understandable but can sound like a calque for “be successful,” and “成功” here is more about “学得好/完成学习目标.”\n- “要顺利完成本课程” → “想在本课程中取得良好学习效果” / “为了更好地学习本课程”\n\n3) Slightly formal/awkward modal pairing: “无须成为专家” is fine, but “无需/无须” consistency could be improved; also “成为专家” is a bit literal.\n- “无须成为专家，但应熟悉以下方面” → “不必精通，但应熟悉以下内容/方面”\n\nBecause the text is largely native-sounding with only 1–2 small spots that could be polished, it fits score 4 rather than 5 (clear, fixable edits exist)."
+      },
+      {
+        "chunk_index": 6,
+        "segment_count": 1,
+        "src_chars": 254,
+        "mt_chars": 104,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent as Chinese bullet points. The three items are parallel enough and flow logically; no cross-sentence reference issues. However, there are a few minor fluency/style inconsistencies that make it feel slightly like a translation rather than fully native-polished.\n\nKey issues:\n1) Slightly mixed register/verbs across bullets (理解/了解/明白) creates mild unevenness.\n- \"理解什么是大型语言模型（LLM）及其基本功能\" → \"了解大型语言模型（LLM）是什么及其基本功能\" (or unify all bullets with \"了解…\")\n- \"明白 AI 模型是通过数据“训练”的基本概念\" → \"理解/了解 AI 模型通过数据进行“训练”的基本概念\" (make verb consistent and more formal)\n\n2) Minor calque-like phrasing / punctuation that could be more idiomatic:\n- \"例如预测下一个词\" is acceptable, but Chinese technical writing often says “下一个词/词语/token” with a clearer object.\n  \"（例如预测下一个词）\" → \"（例如预测下一个词/词语）\" or \"（例如预测下一个词元）\" depending on audience.\n\n3) Slight awkwardness in the last bullet’s structure:\n- \"明白 AI 模型是通过数据“训练”的基本概念\" reads a bit tangled because “明白…概念” + “是…” is less smooth.\n  \"明白 AI 模型是通过数据“训练”的基本概念\" → \"了解 AI 模型通过数据进行“训练”的基本原理/概念\" (remove the “是” construction)\n\nBecause these are localized polish issues and the text does not require substantive rewriting, a 4 fits better than 3; it’s native-sounding overall but not fully indistinguishable from professional native copy."
+      },
+      {
+        "chunk_index": 7,
+        "segment_count": 1,
+        "src_chars": 379,
+        "mt_chars": 119,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads fairly smoothly, but it still feels translated and has a couple of non-native / slightly awkward spots. No major coherence breakdown, but there are localized fluency and terminology issues that a native editor would likely revise.\n\nKey issues:\n1) Awkward front-loaded structure / slight syntactic stiffness\n- \"本课程旨在在你已有基础之上，教你设计和应用…\" is understandable, but the double prepositional framing (\"旨在…之上\") reads a bit clunky and MT-ish.\n  - original → suggested fix: \"本课程旨在在你已有基础之上，教你设计和应用…\" → \"本课程旨在巩固你的基础知识，并教你设计与应用…\" / \"本课程将在你已有基础之上进一步拓展，带你学习如何设计与应用…\"\n\n2) Word choice: \"应用\" + \"系统\" collocation slightly off\n- \"设计和应用…系统\" in Chinese more naturally becomes \"设计并使用/部署…系统\" or \"设计并落地…系统\" depending on context. \"应用系统\" can also be misread as a noun phrase.\n  - original → suggested fix: \"教你设计和应用能够推理…的 Agentic AI 系统\" → \"教你设计并部署/使用具备推理…能力的 agentic AI 系统\"\n\n3) Untranslated / inconsistent terminology (hurts native flow)\n- Keeping \"Agentic AI\" fully in English (and capitalized) inside a Chinese sentence feels abrupt. In Chinese technical writing, you’d typically either translate it or standardize the casing (e.g., \"agentic AI\"), and often add a Chinese gloss.\n  - original → suggested fix: \"Agentic AI 系统\" → \"具备自主代理能力（agentic）的 AI 系统\" / \"代理型（agentic）AI 系统\"\n\n4) Minor phrasing stiffness in the second sentence\n- \"或你对生成式 AI 尚属新手\" is intelligible but a bit bookish/translated; natives more often say \"如果你刚接触生成式 AI\".\n  - original → suggested fix: \"或你对生成式 AI 尚属新手\" → \"或如果你刚接触生成式 AI\"\n\nWhy score = 3 (Acceptable):\n- The text is coherent and generally readable without re-reading, so it’s not a 2.\n- But multiple spots show translation stiffness and unnatural collocations/terminology handling, meaning it’s clearly not native-polished. These are more than 1–2 tiny nits, so it doesn’t reach 4."
+      },
+      {
+        "chunk_index": 8,
+        "segment_count": 2,
+        "src_chars": 476,
+        "mt_chars": 236,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smooth and native-like; no re-reading needed. The structure is coherent and the transitions work. Still, there are a couple of localized fluency/style issues that prevent a 5.\n\n1) Slightly calque/stiff phrasing in the course description\n- \"时长 45 分钟的入门课程\" → \"一门 45 分钟的入门课程\" / \"一门时长 45 分钟的入门课程\"\n  Reason: \"时长 45 分钟的…\" is understandable but reads a bit like a direct template translation; adding \"一门\" makes it more idiomatic.\n\n2) Awkward/mildly unidiomatic expression for “how it is used”\n- \"如何使用\" → \"如何应用\" / \"如何被应用\"\n  Reason: For describing a technology, Chinese more naturally says \"应用\" rather than \"使用\"; \"如何使用\" sounds slightly like instructing the learner how to operate it.\n\n3) Title choice is acceptable but slightly off-register\n- \"知识检测小测\" → \"知识检测\" / \"小测验\" / \"知识测验\"\n  Reason: \"小测\" is colloquial/informal; stacking \"知识检测\" + \"小测\" is a bit redundant. Either term alone is cleaner.\n\n4) Question sentence is mostly natural; minor polishing possible\n- \"像驱动 ChatGPT 这样的 LLM 的核心功能是什么？\" → \"像驱动 ChatGPT 的大型语言模型（LLM）的主要功能是什么？\"\n  Reason: \"像…这样的\" is fine, but slightly wordy; also introducing the full term once (\"大型语言模型\") improves clarity and reads more like native instructional content.\n\nGiven these minor, fixable issues (but no major coherence breakdown or heavy MT artifacts), the appropriate rating is 4."
+      },
+      {
+        "chunk_index": 9,
+        "segment_count": 5,
+        "src_chars": 494,
+        "mt_chars": 153,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads smoothly at the sentence level, but as a continuous piece it feels like disjointed answer options rather than a coherent explanation, and there are several calque-ish or slightly off collocations that make it sound translated.\n\nKey fluency/coherence issues:\n1) Cross-sentence/whole-piece coherence: the standalone lines read like fragments without explicit framing (e.g., “以下哪些是/不是……”). A native text would usually mark these as options.\n- “在互联网中实时浏览并查找答案。” → “（用于）浏览实时互联网并查找即时答案。” / “用于上网实时检索答案。”\n- “根据训练数据预测序列中最可能出现的下一个词或符号。” → “（其功能是）根据训练数据预测序列里最可能的下一个词/Token。”\n\n2) Non-native collocation / stiffness:\n- “牢固掌握了 LLM 的核心概念” is understandable but slightly stiff/over-literal; Chinese more naturally uses “很好地理解/掌握”.\n  “你已经牢固掌握了 LLM 的核心概念” → “你已经很好地理解了 LLM 的核心概念”\n- “在互联网中实时浏览” is an awkward locative calque; you don’t typically “在互联网中” do things.\n  “在互联网中实时浏览并查找答案” → “在互联网上实时浏览并查找答案” / “上网实时浏览并找答案”\n\n3) Subtle meaning/terminology drift:\n- “token” rendered as “符号” is not the most natural in this context; it can mislead (符号 sounds like symbols/punctuation). Common CN ML usage is “Token/词元/标记”.\n  “下一个词或符号” → “下一个词或 token（词元）”\n\n4) Minor style consistency:\n- “浏览网络” vs “实时搜索” vs “实时浏览” mixes terms; a tighter native version would keep one set (e.g., 浏览网页/联网检索/实时搜索) to avoid a slightly patched feel.\n  “浏览网络…进行实时搜索” → “浏览网页…进行实时检索/搜索”\n\nWhy not 4: multiple localized awkward phrases and a terminology choice (“符号”) that feels translated; plus the option-like fragments reduce holistic coherence unless additional framing is added."
+      },
+      {
+        "chunk_index": 10,
+        "segment_count": 4,
+        "src_chars": 407,
+        "mt_chars": 133,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads fairly smooth, but it still feels translated and has a couple of coherence/idiom issues that cause small pauses.\n\n1) Fragment / missing linkage hurts flow\n- The second line is a standalone fragment with no subject or connector, so it reads like a heading but isn’t formatted as one.\n  - “执行代码和进行数学计算。” → “（它们的作用之一是）执行代码和进行数学计算。” / “用于执行代码并进行数学计算。”\n  Evidence: As continuous prose, the reader has to infer what this sentence is attached to.\n\n2) Slight meaning drift / unnatural collocation\n- “核心职责” is a job-duty collocation; for technical description, “核心功能/核心机制/本质” is more native.\n  - “但其核心职责是语言预测” → “但其核心功能是语言预测” / “但其本质是进行语言预测”\n\n3) Minor stiffness / calque-like phrasing\n- “以结构化方式存储和检索文件” is understandable but a bit literal; Chinese tech writing more naturally says “像传统数据库那样结构化地存取数据/信息”，and “文件” is slightly off (database stores data/records rather than ‘files’).\n  - “以结构化方式存储和检索文件” → “像传统数据库那样以结构化方式存取数据（或信息）”\n\n4) Terminology consistency\n- “LLM” left in English is fine, but mixed with “AI 智能体” can feel inconsistent; usually it’s “AI智能体/智能代理” without the space.\n  - “从 AI 到 AI 智能体” → “从AI到AI智能体” / “从AI到智能体”\n\nThese issues don’t make it hard to understand, but they do make the text noticeably non-native/translated in spots and slightly disrupt the cross-sentence flow, so it fits score 3 rather than 4+."
+      },
+      {
+        "chunk_index": 11,
+        "segment_count": 3,
+        "src_chars": 488,
+        "mt_chars": 156,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smoothly and natively in Simplified Chinese, with clear progression and no cross-sentence reference problems. However, there are a few slightly translated/unnatural choices and minor terminology consistency issues that prevent a 5.\n\nKey fluency/coherence issues (with concrete fixes):\n1) Title phrasing is slightly non-native / calque-like\n- \"深入研究 Agentic AI 的基本组成\" → \"探究/梳理 Agentic AI 的核心构成\" or \"深入探讨 Agentic AI 的核心要素\"\n  Rationale: “基本组成” is understandable but stiff; “核心构成/核心要素” is more natural in this context.\n\n2) Terminology: “Agents” rendered as “智能体” is OK, but consistency with “AI Agent” could be tightened\n- \"标准 AI 与智能体的区别\" → \"传统 AI 与智能体（Agent）的区别\" or \"传统 AI 与 Agent（智能体）的区别\"\n  Rationale: In Chinese technical writing, mixing English headings (“AI and Agents”) with fully Chinese “智能体” can feel slightly floating; adding “Agent” once helps coherence for readers.\n\n3) Minor unnatural connective/wording in the heading line\n- \"### 简要回顾我们的历程\" → \"### 简要回顾我们如何走到今天\" or \"### 我们如何走到今天（简述）\"\n  Rationale: “我们的历程” sounds like a corporate/biographical narrative; the source means “how we got here” (field evolution), so the suggested versions read more idiomatic and aligned.\n\n4) Slightly translated structure in the last sentence (still quite good)\n- \"通过了解这两项技术的各自历史，你会发现它们最终的结合几乎是必然的。\" → \"回顾这两项技术各自的发展脉络，就会发现它们的最终融合几乎是必然的。\"\n  Rationale: “通过了解…你会发现…” is a common translated pattern; the revision is more compact and native in expository Chinese.\n\nEvidence for score 4: The text is coherent and easy to read without re-parsing, but the above items are noticeable MT-style/translated patterns and slightly off-register phrasing in headings. Fixes are localized (1–2 sentences + headings), not requiring substantive rewriting across the whole passage."
+      },
+      {
+        "chunk_index": 12,
+        "segment_count": 1,
+        "src_chars": 375,
+        "mt_chars": 147,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads fluent and coherent in Simplified Chinese, with clear logical progression and no cross-sentence reference problems. However, there are a couple of minor, translation-ish choices and terminology consistency issues that prevent a 5.\n\nKey issues:\n1) Slightly stiff/calqish connective and framing\n- “在现代智能体系统的语境下，谈到…我们主要指…” → more native would streamline the framing.\n  Suggested: “在现代智能体系统中，提到人工智能（AI），通常主要是指大型语言模型（LLM）。”\n  Rationale: “语境下” + “谈到” is a bit stacked and written/translated-sounding; “中/里…提到…” is smoother.\n\n2) Title wording is a bit bookish/unnatural\n- “定义构成要素” → “构成要素” is fine, but “定义构成要素” feels slightly stiff.\n  Suggested: “组件/要素的定义：‘AI’与‘智能体’” or “界定组成部分：‘AI’与‘智能体’”。\n\n3) Minor terminology consistency (plural vs singular)\n- “大型语言模型 (LLM)” in the header vs the source’s plural “LLMs”. In Chinese, it’s natural to use “大型语言模型（LLM）” as a category, but consistency could be improved.\n  Suggested: “大型语言模型（LLM/LLMs）” or simply “大型语言模型（LLM）” consistently while avoiding implying a single model in contexts where plurality matters.\n\nThese are localized and easy to fix; the text otherwise reads naturally and requires no re-reading, hence 4 rather than 3, but identifiable fixes rule out 5."
+      },
+      {
+        "chunk_index": 13,
+        "segment_count": 1,
+        "src_chars": 389,
+        "mt_chars": 132,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent as Simplified Chinese; minimal MT artifacts. Flow across sentences is smooth and references are consistent. However, there are a few localized phrasing choices that feel slightly translationese or could be more idiomatic.\n\nKey issues (minor, fixable):\n1) Slightly stiff/English-leaning structure in the first sentence.\n- \"许多人通过 ChatGPT、Claude 或 Gemini 等工具已经熟悉这类 AI。\" → \"许多人早已通过使用 ChatGPT、Claude 或 Gemini 等工具熟悉了这类 AI。\"\n  Reason: Adding “使用” and moving “早已/已经” to a more natural position improves rhythm; the current version is understandable but a bit clipped.\n\n2) Lexical choice “并不新鲜” is acceptable but slightly colloquial/odd for a definition section; “并不陌生/并非新概念” is more standard.\n- \"“智能体”一词并不新鲜\" → \"“智能体”这一概念并不陌生 / 并非新概念\"\n\n3) Example list is fluent, but parallelism can be tightened; the current list mixes noun phrases and actions slightly.\n- \"例如，乘坐自动驾驶汽车、与文本聊天机器人交流，或在视频游戏中与智能角色互动。\" → \"例如，乘坐自动驾驶汽车、与文字聊天机器人对话，或在电子游戏中与智能角色互动。\"\n  Reason: “文字聊天机器人/对话” is a bit more idiomatic; “视频游戏” is acceptable but “电子游戏” is more common in Mainland usage.\n\nWhy not 5: These are concrete, sentence-level improvements a native editor would likely make (wording/idiom/parallelism), so it’s not fully indistinguishable from polished native writing. Still, reading effort is low and there are no coherence breakdowns, so 4 fits."
+      },
+      {
+        "chunk_index": 14,
+        "segment_count": 1,
+        "src_chars": 234,
+        "mt_chars": 70,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent in Chinese, with smooth sentence linkage and clear meaning. No re-reading needed.\n\nMinor fluency/idiomatic issues (localized):\n- Slightly stiff phrasing: “设计用来” is understandable but a bit translation-like. \n  Original: “它们都是设计用来与环境互动的智能系统。” → Suggested fix: “它们都是为了与环境交互而设计的智能系统。” / “它们都是与环境交互的智能系统。”\n\n- Word choice/parallelism: “物理的/数字的/人的” is mostly fine, but “人的（如聊天机器人）” feels a bit awkward; native Chinese more often says “人类社会/人类/与人互动的环境” or directly “人类（用户）”. Also, “聊天机器人” is not an “environment” itself; the intended meaning is “human environment”.\n  Original: “或人的（如聊天机器人）” → Suggested fix: “或人类的（如面向用户的聊天机器人）” / “或与人类互动的（如聊天机器人）”.\n\nBecause the issues are minor and easily fixable, but still slightly non-native in places, this fits score 4 rather than 5."
+      },
+      {
+        "chunk_index": 15,
+        "segment_count": 1,
+        "src_chars": 378,
+        "mt_chars": 114,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads fairly natural Chinese with only light MT stiffness, but there are a couple of issues that cause small pauses and clearly mark it as a translation.\n\n1) Slightly non-native / wordy phrasing\n- “描述一个重复的多步骤任务” → “描述一项重复的、多步骤的任务”\n  The original is understandable, but “一个…任务” + “多步骤” feels a bit calqued; adding “一项” and inserting pauses with commas is more native.\n- “你需要从某处收集信息…再在另一处呈现” → “你需要从一个地方收集信息…然后在另一个地方展示/呈现”\n  “某处/另一处” is grammatical but a bit stiff and vague in Chinese; “一个地方/另一个地方” reads smoother.\n\n2) Terminology choice that slightly weakens intent\n- “手工步骤” → “手动步骤/人工步骤”\n  “手工步骤” can evoke handicraft/handmade, not necessarily “manual (non-automated) steps.” This is minor but noticeable.\n\n3) Coherence/completeness problem due to truncation (major presentation defect, though caused by source cut-off)\n- “它需要连接哪些具体软件或工具（例如” → “它需要对接哪些具体软件或工具？（例如：……）”\n  Ending with an open parenthesis feels incomplete in Chinese and creates a clear stop. Even if the source is truncated, the Chinese output as presented is not self-contained.\n\nBecause the text is mostly fluent but has clear translated stiffness plus an incomplete final bullet that interrupts reading, it fits score 3 (acceptable but clearly translated), not 4+."
+      },
+      {
+        "chunk_index": 16,
+        "segment_count": 3,
+        "src_chars": 302,
+        "mt_chars": 102,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall it’s readable and mostly natural, but it clearly shows translation artifacts and some context/cohesion problems that cause small pauses.\n\n1) Fragmented first line / punctuation coherence issue (needs re-parsing)\n- The translation starts with a leading comma and a dangling closing parenthesis, which reads like a broken fragment and forces the reader to guess missing context.\n  - \"，Gmail、特定 CRM、Google 表格、项目管理工具等）？\" → \"（例如 Gmail、某个 CRM、Google 表格或项目管理工具等）需要连接哪些系统？\"\nThis is a cross-sentence/structural coherence issue (it looks like the beginning got cut), which alone prevents a higher score.\n\n2) Unnatural collocations / calque-y wording\n- \"最大的受益\" is not idiomatic; natives more often say \"最大好处/最大收益\".\n  - \"对你而言最大的受益是什么？\" → \"对你来说最大的好处是什么？\" / \"你最大的收益会是什么？\"\n- \"深入了解大型语言模型\" is acceptable as a heading, but a bit stiff/translated; more natural title style would be \"深入理解大语言模型\" or \"大语言模型深入解读\" depending on tone.\n  - \"深入了解大型语言模型\" → \"深入理解大语言模型\"\n\n3) Terminology/tone consistency is slightly off\n- \"AI 智能体\" is fine, but \"“智能体”思维\" is a bit awkward because it repeats the term and sounds like a calque of “agentic mindset”. Common Chinese renderings are \"智能体式思维\" or \"主体性思维/能动性思维\" (depending on intended meaning).\n  - \"开始培养“智能体”思维\" → \"开始培养智能体式思维\" / \"开始培养更具能动性的思维方式\"\n\nBecause the text is mostly understandable and reasonably fluent except for the broken first fragment and some stiff word choices, it fits score 3 (acceptable but clearly translated), not 4."
+      },
+      {
+        "chunk_index": 17,
+        "segment_count": 1,
+        "src_chars": 398,
+        "mt_chars": 139,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall readable, but it has clear translation stiffness and one jarring calque that breaks native fluency. A native reader will pause a few times, though not constantly.\n\nKey fluency/coherence defects (with fixes):\n1) Awkward framing/logic in the first sentence\n- “我们从第一个组成部分开始：AI，尤其是 LLM。” → “我们先从第一个部分——AI（尤其是 LLM）——开始。”\n  Problems: “组成部分” is vague without prior context; “AI，尤其是 LLM” reads like a list fragment rather than a natural appositive.\n\n2) Heavy calque: “workhorses” translated literally\n- “并追溯它们演变为今天强大工作马的历程。” → “并回顾/梳理它们如何发展成如今强大的主力工具/中坚力量。”\n  Problems: “工作马” is not idiomatic in Chinese and causes an obvious stop. Also “演变为…的历程” is wordy and MT-like.\n\n3) Clunky phrasing in the learning sentence\n- “大型语言模型通过学习海量数据来训练” → “大型语言模型在海量数据上进行训练/用海量数据进行训练”\n  Problems: “通过学习…来训练” is semantically tangled (learning vs training); it reads like a literal mapping of English structure.\n\n4) Slightly stiff conceptual connector\n- “这在概念上类似于从互联网上大部分内容学习。” → “从概念上讲，这类似于从互联网上的大部分内容中学习。”\n  Problems: Missing “讲/来说” and the “中” makes it read more natural; current version feels translated.\n\nEvidence for score 3: The text is coherent and understandable, but the repeated literal structures and especially “强大工作马” are clear non-native artifacts requiring rewriting. Not poor enough for 2 because the reader doesn’t need frequent re-reading across most sentences, but it’s definitely not native-quality."
+      },
+      {
+        "chunk_index": 18,
+        "segment_count": 1,
+        "src_chars": 352,
+        "mt_chars": 91,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smoothly and coherently for native Simplified Chinese, with only a couple of localized MT-ish choices that slightly reduce naturalness/precision.\n\n1) Terminology choice is a bit off / calque-like\n- “下一个词或‘符号’” sounds odd in Chinese NLP context; “符号” is not the natural rendering for token here and can cause a small pause.\n  original → suggested fix:\n  “预测序列中下一个词或‘符号’” → “预测序列中下一个词或‘标记（token）’/‘词元（token）’”\n\n2) Minor unnatural verb/object collocation\n- “当模型看到……” is understandable but slightly colloquial/visual; in technical writing “给定/输入” is more idiomatic.\n  original → suggested fix:\n  “当模型看到‘法国的首都是……’时” → “当给模型输入/提供‘法国的首都是……’时”\n\n3) Slightly stiff phrasing at the end\n- “根据训练赋予每种补全概率” is grammatical but reads a bit like a direct translation; native technical Chinese more naturally says “基于训练数据/训练结果，为……分配概率”。\n  original → suggested fix:\n  “并根据训练赋予每种补全概率” → “并基于其训练，为每种补全分配/赋予一个概率”\n\nDespite these tweaks, the text is coherent, flows well, and does not require re-reading. Issues are minor and localized, so a 4 fits."
+      },
+      {
+        "chunk_index": 19,
+        "segment_count": 1,
+        "src_chars": 394,
+        "mt_chars": 94,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent in Chinese, with smooth sentence flow and no reference confusion. It largely avoids MT stiffness. However, there are a couple of localized phrasing issues where the wording is slightly calque-like or semantically imprecise, preventing a 5.\n\n1) Slightly awkward/over-literal phrasing in the opener\n- “这种概率学习通过 **神经网络** 的训练过程完成。” → “这种对概率的学习是在**神经网络**的训练过程中完成的。”\nRationale: “概率学习” is a bit compressed and technical-sounding; “通过…完成” is acceptable but slightly stiff. Adding “对” and restructuring reads more idiomatic.\n\n2) Causality/subject linkage is a little mechanical\n- “反复处理大量数据，使网络不断优化预测、识别模式并作出更聪明的决策。” → “网络通过反复处理大量数据，不断提升预测能力、识别模式，并作出更明智的决策。”\nRationale: The original uses a dangling-cause structure (“…使…”) that’s understandable but a touch translated. Also “优化预测” is slightly odd collocation; Chinese more naturally says “提升预测能力/提高预测准确性”. “更聪明的决策” is intelligible but less idiomatic than “更明智的决策”.\n\n3) Minor meaning/idiom mismatch in the last clause\n- “它掌握了词与词之间复杂的排列规律。” → “它逐渐学会了词语通常如何前后衔接的复杂模式/规律。”\nRationale: “排列规律” can suggest a more rigid ‘arrangement’ than the intended “how words typically follow one another.” “前后衔接/跟随” better matches natural phrasing and nuance.\n\nDespite these minor issues, the passage reads smoothly to a native speaker with low reading effort and good coherence, so 4 is appropriate."
+      },
+      {
+        "chunk_index": 20,
+        "segment_count": 1,
+        "src_chars": 395,
+        "mt_chars": 167,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Reads smoothly overall, but it still feels like a translation in several spots and has minor coherence/terminology issues that a native editor would adjust.\n\nKey fluency/coherence issues:\n\n1) Over-literal structure and slightly stiff phrasing\n- “例如，可以给模型一些填空句子…用以练习预测最可能的缺失词。” is understandable but reads a bit written/translated. “用以练习预测” is clunky.\n  - original: “例如，可以给模型一些填空句子…用以练习预测最可能的缺失词。” → suggested fix: “例如，可以给模型一些带缺词的句子……让它练习预测最可能缺失的词。”\n\n2) Awkward term choice for “masked sentences”\n- “填空句子” is not wrong, but it’s slightly off-register for NLP context; native technical Chinese more often says “掩码句子/带掩码的句子” or “带[MASK]的句子”.\n  - original: “填空句子” → suggested fix: “掩码句子/带掩码的句子/带缺词的句子” (pick one consistent with the intended audience)\n\n3) Mixed-language examples create a jarring read without localization cues\n- Leaving English fragments is acceptable given the source, but the Chinese surrounding them could better signal they are examples (e.g., “比如：‘…’、‘…’”). Current punctuation/flow is slightly tight.\n  - original: “如“Udacity is an online suite of…”或“teach students topics from Data…”” → suggested fix: “比如：“Udacity is an online suite of …”或“teach students topics from Data …””\n\n4) Reference/cohesion: “it/they” ambiguity and slightly unnatural “内部机制”\n- “由于内部机制极其复杂，人们常把它们称为 **黑盒**。” The antecedent of “它们” can momentarily be read as “LLM” (singular) vs “these models” (plural). Also, “内部机制” is less natural than “内部运作/内部工作原理” here.\n  - original: “由于内部机制极其复杂，人们常把它们称为 **黑盒**。” → suggested fix: “但这些模型的内部运作极其复杂，因此常被称为“黑盒”。”\n\nWhy not 4/5:\n- The text is readable and mostly natural, but several phrases (“用以练习预测”, “内部机制”, “填空句子”) have a clear translated feel and would typically be revised in native technical writing. No major breakdowns, so it’s not ≤2, but it doesn’t reach native-quality polish."
+      },
+      {
+        "chunk_index": 21,
+        "segment_count": 1,
+        "src_chars": 390,
+        "mt_chars": 140,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smoothly and natively with clear logic and no cross-sentence reference issues. However, there are a few localized calques and slightly stiff choices that a native editor would likely adjust, so it’s not “indistinguishable” from professional original Chinese.\n\nKey fluency/coherence issues (with fixes):\n1) Slightly calqued contrast connector\n- “相对地，还有一些 **开源模型**……” → “相比之下，也有一些**开源模型**……”\n“相对地” is understandable but a bit written/translated; “相比之下” is the more idiomatic contrast.\n\n2) “知名” collocation is a bit off in this context\n- “许多知名 LLM……” → “许多流行的/主流的 LLM……”\n“知名” is more often used for people/brands; for models, “主流/流行/常见” reads more natural and matches the source nuance.\n\n3) “并向公众开放” is slightly stiff/ambiguous\n- “更加透明并向公众开放” → “更透明，也更便于公众获取/更易于公开获取”\n“向公众开放” can sound like a venue opening; for open-source models, “公众可获取/公开可用” is more precise and natural.\n\n4) Minor header phrasing\n- “LLM 的简要发展史” → “LLM 的简要发展历程/简史”\nNot wrong, but “发展历程/简史” is a more natural title style.\n\nWhy 4 (not 5): multiple small but noticeable translation-leaning choices (“相对地”, “知名 LLM”, “向公众开放”) that are easily fixable yet present enough to prevent a perfect native-writing feel."
+      },
+      {
+        "chunk_index": 22,
+        "segment_count": 1,
+        "src_chars": 342,
+        "mt_chars": 120,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smoothly and coherently in native Chinese; the two sentences connect naturally and require little to no re-parsing. Still, there are a couple of slightly translation-y or imprecise spots that could be polished, so it’s not a 5.\n\nKey issues (with concrete fixes):\n1) Slightly awkward time marker / sentence opening\n- “然而直到 2022 年，OpenAI 推出 ChatGPT 后，LLM 才走入大众视野。” → “然而，直到2022年OpenAI推出ChatGPT之后，LLM才真正进入主流视野/才开始走入大众视野。”\n  Rationale: The current “然而直到…后” is understandable but a bit clunky; adding a pause after “然而” and using “之后” improves flow. “走入大众视野” is okay, but “进入主流” better matches “entered the mainstream.”\n\n2) Mild meaning/logic blur around “turning point”\n- “同年，学术界取得了重要突破…” → “同年也成为一个转折点：学术界取得了重要突破…”\n  Rationale: The source explicitly frames the year as a turning point; the translation conveys the breakthroughs but weakens the rhetorical structure (“marked a turning point”). Adding “也成为一个转折点” makes the logic crisper.\n\n3) Slight collocation/agency stiffness in the second sentence\n- “如…等方法，释放了强大的新能力” → “诸如…等方法，解锁/带来了强大的新能力”\n  Rationale: “释放能力” is a common MT-like calque; Chinese more naturally says “解锁能力/带来能力/激发潜能.” Also “如…等” is redundant; prefer “如/诸如…等.”\n\n4) Terminology consistency (minor)\n- “链式思维” → “思维链（Chain-of-Thought）/链式思维（CoT）”\n  Rationale: “链式思维” is understandable but “思维链” is the more standard Chinese rendering in many contexts; not a hard error, just a polish point.\n\nEvidence for score 4: The passage is fluent and coherent with only 1–2 localized awkward/calque choices (“然而直到…后”, “释放…能力”) and a slight rhetorical weakening of “turning point.” It does not feel heavily machine-translated, but it is not fully indistinguishable from native professional writing."
+      },
+      {
+        "chunk_index": 23,
+        "segment_count": 3,
+        "src_chars": 500,
+        "mt_chars": 194,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads fairly smooth, but it still feels like a translation in several places. There are noticeable calques and slightly awkward connectives that make a native reader pause, though not to the point of sustained re-reading.\n\nKey fluency/coherence issues:\n\n1) Topic-time framing is unnatural / slightly stiff\n- “2023 与 2024 年，…崛起。” is a calque of “The years 2023 and 2024 saw…”. Native Chinese would typically lead with “在…期间/这两年间/近两年”.\n  - original → suggested fix\n  - “2023 与 2024 年，Mistral 和 Meta 的 LLaMA 等流行开源 LLM 崛起。” → “在2023—2024年间，Mistral、Meta 的 LLaMA 等开源大模型迅速走红/崛起。”\n\n2) “成为…关键驱动力” collocation is slightly off and reads translated\n- “成为现代 AI 智能体强大能力的关键驱动力” is understandable but not very idiomatic: “能力的驱动力” is a bit of an Englishy abstraction; Chinese would more naturally say “推动…能力提升的关键因素/核心原因/关键支撑”.\n  - original → suggested fix\n  - “成为现代 AI 智能体强大能力的关键驱动力。” → “成为推动现代 AI 智能体能力跃升的关键因素/关键支撑。”\n\n3) Cross-sentence coherence: “今年” is slightly abrupt and context-dependent\n- The source implies “the current year (after 2024)”. In Chinese, “今年” without explicit reference can feel conversational and slightly vague in a standalone text. “目前/当前/在最近一年” would be more neutral.\n  - original → suggested fix\n  - “今年，…依然在快速进步。” → “目前，…仍在快速推进/持续快速发展。”\n\n4) “在其训练背景下” is unnatural and forces re-parsing\n- This phrase is not idiomatic Chinese and is a direct calque of “in the context of its training”. It causes a noticeable pause; a native version would be “从训练角度/在训练过程中/就训练而言”.\n  - original → suggested fix\n  - “在其训练背景下，大型语言模型 (LLM) 的主要功能是什么？” → “从训练角度看，大型语言模型（LLM）的主要作用是什么？” / “在训练过程中，LLM的核心任务是什么？”\n\n5) Minor punctuation/typography consistency\n- There’s mixed spacing around years and “LLM”, and bold markers are kept. Not a major issue, but it slightly signals MT formatting.\n  - original → suggested fix\n  - “2023 与 2024 年” → “2023—2024年”\n  - “大型语言模型 (LLM)” → “大型语言模型（LLM）”\n\nWhy score 3:\n- The text is coherent and generally readable, but multiple phrases (“2023 与 2024 年…”, “能力的关键驱动力”, “在其训练背景下”) feel translated and would benefit from rewriting to sound fully native. These issues create intermittent pauses, so it doesn’t reach native-quality (4) but also isn’t poor enough for 2."
+      },
+      {
+        "chunk_index": 24,
+        "segment_count": 6,
+        "src_chars": 461,
+        "mt_chars": 151,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall it reads smoothly enough, but it still feels translated in multiple places with awkward collocations and slight meaning drift that would make a native reader pause. Not heavy MT, but clearly not polished native Chinese.\n\nKey fluency / coherence issues:\n\n1) Unnatural / misleading phrasing (calque-like)\n- “LLM 是为了在没有任何训练的情况下管理大型数据集而构建的。” → “LLM 被设计用来在无需训练的情况下管理大型数据集。”\n  Problems: “为了…而构建的” is stiff; “在没有任何训练的情况下” is clunky; “管理大型数据集” doesn’t sound like a natural description of LLM capability in Chinese and reads like a literal mapping.\n\n2) Pronoun/reference and wording that feels non-native\n- “想想 LLM 实际上如何处理它所接收的数据。” → “想想 LLM 实际上是如何处理它输入/接触到的数据的。”\n  Problems: “它所接收的数据” is a direct calque (“data they process/receive”) and slightly bureaucratic; “输入数据”/“处理的数据” is more idiomatic.\n\n3) Awkward expression and missing specificity\n- “想想 LLM 与一种熟悉功能的相似之处。” → “想想 LLM 和某个你熟悉的功能/机制有什么相似之处。”\n  Problems: “一种熟悉功能” is unnatural and vague in Chinese; it reads like word-for-word translation and causes a pause.\n\n4) Terminology choice slightly off\n- “预测序列中的下一个词或符号。” → “预测序列中的下一个词或 token（标记）。” / “预测下一个词元。”\n  Problems: “符号” is not the standard rendering of “token” in this context; it risks meaning drift and sounds odd to technically literate Chinese readers.\n\nWhy not 4 or 5:\n- Multiple phrases are stiff or calqued (“为了…而构建的”, “它所接收的数据”, “一种熟悉功能”), and at least one terminology choice (“符号”) is not idiomatic. These are concrete fixable issues across the passage, so it cannot be native-quality. Still, it is coherent, easy to follow, and doesn’t require constant re-reading, so it’s above 2."
+      },
+      {
+        "chunk_index": 25,
+        "segment_count": 4,
+        "src_chars": 317,
+        "mt_chars": 91,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall it’s readable and coherent, but it still sounds like a translation and has a couple of non-native/awkward choices that cause small pauses.\n\nKey fluency/coherence issues:\n1) Unnatural collocation / word choice\n- “你错过了正确答案。” reads odd in Chinese; “错过” is for missing a time/opportunity, not for choosing wrong in a quiz context. This is a calque that makes the opening feel non-native.\n  - original: “你错过了正确答案。” → fix: “你选错了答案。” / “你没有选到正确答案。”\n\n2) Slightly stiff, translated instructional tone\n- “请思考 LLM 的训练方式以及它们的根本目标。” is understandable but rigid; “训练方式” + “根本目标” feels like a direct mapping and not the most natural phrasing for UI feedback.\n  - original: “请思考 LLM 的训练方式以及它们的根本目标。” → fix: “想想 LLM 是如何训练的，以及它们的根本目的是什么。”\n\n3) A comma splice / parallelism issue causing a pause\n- “再看看你选择的答案，考虑训练过程及其目的。” has two imperatives glued by a comma; it reads slightly choppy. Also “训练过程及其目的” is abstract and a bit bureaucratic.\n  - original: “再看看你选择的答案，考虑训练过程及其目的。” → fix: “再看看你刚才选的答案，并想想训练过程以及训练的目的。” / “再回看你的选择，结合训练过程和目的再想一想。”\n\n4) Heading phrasing is okay but could be more idiomatic depending on context\n- “AI 智能体的演进” is understandable; however, “演进” is a bit academic and may not match common UI/course headings.\n  - original: “AI 智能体的演进” → fix: “AI 智能体的发展历程” / “AI 智能体的进化” (depending on desired tone)\n\nWhy score 3 (not 4+): multiple places show calque-like wording (“错过正确答案”, “训练方式/根本目标”), and several sentences would benefit from rewriting to sound native. Still, it’s coherent and doesn’t require heavy re-reading, so it’s not a 2."
+      },
+      {
+        "chunk_index": 26,
+        "segment_count": 1,
+        "src_chars": 301,
+        "mt_chars": 107,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall readable and coherent, but it still has clear translationese and a couple of unnatural collocations that would make a native reader pause slightly. No cross-sentence coherence issues in this short excerpt, but several phrases want rewriting.\n\nKey fluency/coherence defects (with fixes):\n\n1) Stiff, calque-like phrasing\n- “现在让我们把注意力转到‘智能体’的概念。” → “现在我们把重点放在什么是‘智能体’上。”\n  Reason: “把注意力转到…” is understandable but bookish/translated; “把重点放在…” or “转向讨论…” is more natural in Chinese expository writing.\n\n2) Unnatural word choice / collocation\n- “下面提供一个宽泛而统一的定义” → “下面给出一个宽泛且统一的定义” / “下面给出一个概括性的统一定义”\n  Reason: “宽泛” is less idiomatic in this context; “宽泛且/并” reads smoother. “提供一个…定义” is also slightly bureaucratic; “给出” is more natural.\n\n3) Slightly awkward modifier stacking\n- “以涵盖历史与现代 AI 驱动的应用。” → “用来涵盖历史上的以及现代的 AI 驱动应用。” / “以覆盖历史与当代的 AI 应用场景。”\n  Reason: “历史与现代 AI 驱动的应用” is grammatically OK but the attachment is a bit rigid; native Chinese often clarifies scope (“历史上的…以及现代的…”) or uses “当代/现代…场景”.\n\n4) Literal rendering of ‘actions’\n- “智能体能够执行四项关键动作：” → “智能体可以完成四项关键任务：” / “具备四种关键能力：”\n  Reason: In this conceptual definition, “动作” sounds too physical/mechanical; “任务/能力/行为” fits better and reads more natural.\n\nEvidence for score 3:\n- The text is easy to understand and flows logically, but multiple phrases (“把注意力转到”, “宽泛而统一”, “关键动作”) feel like direct English calques and would benefit from smoothing. This goes beyond 1–2 tiny nits, so it doesn’t reach 4, but it’s not poor enough to require re-reading, so it stays at 3."
+      },
+      {
+        "chunk_index": 27,
+        "segment_count": 1,
+        "src_chars": 287,
+        "mt_chars": 86,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Reads mostly smooth and understandable, but it still has clear translation artifacts and some awkward choices that a native writer would likely revise.\n\nKey fluency/coherence issues:\n1) Dangling/incorrect list numbering breaks coherence.\n- \"1.\" (final line) → delete it, or complete the list item. Example: \"1.\" → (remove) / or \"3. **……：** ……\". This stray \"1.\" forces a pause and feels like formatting leakage from the source.\n\n2) Slightly non-native/over-literal phrasing.\n- \"感知其环境\" → more natural would be \"感知周围环境\" or \"感知环境\". \"其\" is bookish and a bit stiff in this context.\n\n3) Word choice that feels redundant or MT-ish.\n- \"编程智能体智能解析源代码\" → \"编程智能体解析源代码\" / \"编程代理智能地解析源代码\". The repetition of \"智能体\" + \"智能\" is clunky.\n\n4) Minor collocation awkwardness.\n- \"检测可用文件\" → \"检测/发现可用的文件\" or \"检测可用文件是否存在\" depending on intent. As-is, it’s understandable but slightly blunt/technical in a non-native way.\n- \"跟踪抽屉的内容\" → often more natural as \"追踪/记录抽屉里的物品/内容\". \"抽屉的内容\" is okay, but \"跟踪\" + \"内容\" is a bit mechanical.\n\nOverall: most of the sentences read fine, but the formatting error plus several stiffness/redundancy issues make it clearly translated rather than native-polished. Hence 3, not 4."
+      },
+      {
+        "chunk_index": 28,
+        "segment_count": 1,
+        "src_chars": 373,
+        "mt_chars": 118,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent as Simplified Chinese. The flow is clear and requires little effort. However, there are a few localized issues that make it feel slightly translated and not fully polished native prose.\n\nKey fluency/coherence issues:\n1) Minor unnatural collocation / word choice\n- \"搜索网络\" is understandable but a bit calque-like; common native phrasing is \"上网搜索\"/\"搜索网页\"/\"在网上搜索\" depending on context.\n  - original: \"搜索网络\" → fix: \"上网搜索\" / \"在网上搜索信息\"\n\n2) Slight stiffness / missing parallelism in the example list\n- The example list mixes structures; adding \"可以\" or using a consistent verb-object pattern improves rhythm.\n  - original: \"例如 AI 智能体发送电子邮件、搜索网络，或机器人实际移动物体。\" → fix: \"例如，AI 智能体可以发送邮件、上网搜索信息，或由机器人在现实世界中移动物体。\"\n\n3) Slightly awkward modifier\n- \"机器人实际移动物体\" sounds like a literal rendering of “physically”; native Chinese would typically say \"在物理世界/现实环境中\" rather than \"实际\" here.\n  - original: \"机器人实际移动物体\" → fix: \"机器人在现实环境中移动物体\" / \"机器人在物理世界中搬动物体\"\n\n4) Enumeration formatting coherence\n- The first bullet is not numbered while the second starts with \"1.\"; as continuous text, this can cause a brief pause (format mismatch).\n  - original: first line unnumbered, second line starts \"1.\" → fix: either remove \"1.\" or number both items consistently.\n\nWhy not 5:\nThese are fixable but concrete: a couple of calque-ish phrases (\"搜索网络\", \"实际移动\") and minor stylistic stiffness. Still, the text is largely native-sounding with only 1–2 small rewrites needed, supporting a 4."
+      },
+      {
+        "chunk_index": 29,
+        "segment_count": 1,
+        "src_chars": 370,
+        "mt_chars": 125,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smoothly and coherently as native Chinese, with clear progression (ELIZA → early agents like Clippy → limitations). Only a couple of localized phrasing issues prevent a 5.\n\nKey fluency/coherence issues (with fixes):\n1) Slightly awkward modifier placement / information packaging\n- “这是一款基于规则的计算机程序，用来模拟心理治疗师。” → “它是一款基于规则脚本的程序，用于模拟心理治疗师。”\nReason: the source highlights “rule-based script”; current Chinese is fine but a bit generic, and “计算机程序” is redundant in Chinese (程序 already implies computer software). Adding “规则脚本” makes it more idiomatic and precise.\n\n2) Minor collocation / logic tightness at the end\n- “难以扩展到简单任务之外。” → “难以扩展到更复杂的任务/超出简单任务的范围。”\nReason: “扩展到……之外” is a slightly stiff calque; native Chinese more often says “扩展到更复杂的任务” or “超出……范围”。Current wording is understandable but mildly non-native.\n\n3) Terminology consistency (minor)\n- “早期的许多智能体” → “早期的许多代理/助手/智能代理”\nReason: “智能体” is acceptable in some AI contexts, but in popular/historical narration it can feel academic; “代理/助手” reads more naturally. Not a correctness error, but a register/fluency optimization.\n\nEvidence for score 4: The text does not require re-reading and has natural sentence flow; issues are limited to a few small calque-ish or slightly stiff collocations rather than pervasive MT artifacts."
+      },
+      {
+        "chunk_index": 30,
+        "segment_count": 2,
+        "src_chars": 376,
+        "mt_chars": 136,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads smooth and native-like, with clear progression across sentences. However, there are a few slightly calque-ish or terminology/wording choices that a native editor would likely tweak; hence not a 5.\n\nKey fluency/coherence issues (with fixes):\n1) Slightly stiff/translated connective\n- “即便是更先进的智能体，如 AlphaGo，也存在相似的挑战。” → “即使是更先进的智能体（如 AlphaGo），也面临类似的挑战。”\n  Rationale: “即便…也存在…” is understandable but a bit written/MT-ish; “面临” collocates more naturally with “挑战.”\n\n2) “融入 LLM” is a mild calque and sounds vague\n- “这些局限最终通过融入 LLM 得到解决。” → “这些局限最终通过引入/整合 LLM 得以解决。”\n  Rationale: “融入” can work, but “引入/整合” is more idiomatic for technical integration; “得到解决” is serviceable but “得以解决” is slightly more natural in formal prose.\n\n3) Slightly awkward sentence framing / dangling topic\n- “随后，将推理模型结合进来，催生出 **推理型智能体**。” → “随后又引入推理模型，发展出 **推理型智能体**。”\n  Rationale: The original has a topicless “将…结合进来” construction that reads a bit like a translation; making the subject implicit but the verb more direct (“引入/加入…发展出”) improves flow.\n\n4) Terminology consistency is okay, but could be tightened\n- “推理型智能体” → “推理智能体/具备推理能力的智能体”\n  Rationale: Not wrong, but “推理型” can feel like a direct suffixing (“-type”) from English; depending on style guide, a more native technical term might be preferred.\n\nWhy score = 4:\n- The passage is coherent, easy to read, and largely native-sounding.\n- Issues are localized and fixable with small edits; no cross-sentence reference problems.\n- Still shows faint translation fingerprints (“融入”, “将…结合进来”, “存在相似的挑战”), so it doesn’t reach indistinguishable-from-native (5)."
+      },
+      {
+        "chunk_index": 31,
+        "segment_count": 7,
+        "src_chars": 501,
+        "mt_chars": 143,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall it reads clearly, but the piece feels like a direct translation and has internal coherence issues across sentences (the content contradicts itself). Several phrases are slightly stiff or calqued, causing small pauses.\n\nMajor coherence problem (cross-sentence logic):\n- The text first says an agent’s definition includes four abilities, then twice states “only” two/one abilities. As continuous Chinese text, this reads self-contradictory and forces re-reading to figure out whether these are quiz options.\n  - “智能体只能处理信息并采取行动。…智能体只能感知其环境。” → If these are meant as alternative choices, Chinese should mark them as such: “（下列说法中哪项正确？）智能体只能……/智能体只能……” or “有一种说法是：智能体只能……（但这不完整）”. If it’s not multiple choice, then revise to be consistent: “智能体不仅能处理信息并采取行动，还能感知环境并根据经验适应。”\n\nStiff / non-native phrasing (MT-like):\n- “智能体的定义包含……” is understandable but a bit bookish and translated.\n  - “智能体的定义包含感知、处理信息、采取行动以及根据经验适应。” → “智能体的定义包括：感知、信息处理、采取行动，以及基于经验的适应能力。”\n\nAwkward collocations:\n- “动作组合” sounds mechanical; in Chinese for agents, “行为” is more natural than “动作,” and “组合” could be “组合方式/一组行为.”\n  - “想一想智能体能够执行的动作组合。” → “想一想智能体能做的一组行为（或这些行为的组合方式）。”\n\nMinor register/consistency issues:\n- Pronoun “其环境” is fine but slightly formal; “周围环境/所处环境” reads more natural.\n  - “智能体只能感知其环境。” → “智能体只能感知其所处的环境。”\n\nChoppy instructional flow:\n- A series of short imperatives (“想一想…再看看…请考虑…”) is acceptable, but without connectors it feels like separate UI prompts pasted together.\n  - “再看看智能体如何与环境互动。” → “再回顾一下：智能体是如何与环境交互的。”\n\nGiven the noticeable translated stiffness plus a clear cross-sentence coherence/logic conflict that disrupts continuous reading, this cannot score above 3."
+      },
+      {
+        "chunk_index": 32,
+        "segment_count": 4,
+        "src_chars": 469,
+        "mt_chars": 197,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads fairly smoothly, but it still feels like a translation and has a few non-native or slightly off collocations that cause small pauses. No major cross-sentence coherence problems, so it’s not a 2, but several phrases could be rewritten to sound more idiomatic.\n\nKey fluency/coherence issues:\n\n1) Slightly awkward/technical calque in the first sentence\n- “智能体只能根据预设的响应进行适应。” → “智能体只能基于预先编程的回应来调整/应对。”\n  *“进行适应” in this context is a bit stiff and abstract; “调整/应对” is more natural. Also “预设的响应” feels like a literal rendering; Chinese usually says “预先编程的回应/反应/规则”。\n\n2) Imperative phrasing is a bit translationese\n- “记住内容中提到的早期智能体的局限性。” → “请记住文中提到的早期智能体的局限。” / “注意文中提到的早期智能体有哪些局限。”\n  *Starting with bare “记住…” reads like a direct command and feels slightly abrupt in Chinese instructional prose; adding “请/注意” or rephrasing makes it smoother.\n\n3) Title handling / repetition feels clunky\n- “融合：Agentic AI” (followed immediately by the same heading) → either keep only one, or unify formatting:\n  - “融合：智能体式 AI（Agentic AI）” / “技术融合：Agentic AI”\n  *The standalone line plus the Markdown heading repeats the title, which is structurally odd in Chinese unless the source requires it. Also leaving “Agentic AI” untranslated without explanation can read abrupt; at minimum, introduce a Chinese term once.\n\n4) Minor punctuation/spacing and term consistency\n- ““AI 智能体”和 “Agentic AI” 都特指…” → ““AI 智能体”和“Agentic AI”都特指…”\n  *Extra spaces around quotation marks are nonstandard in Chinese typography and create visual/reading friction.\n\n5) Sentence is mostly fluent but slightly heavy\n- “LLM 与智能体这两项技术的结合，形成了我们现在称为 **Agentic AI** 的概念。” → “LLM 与智能体两项技术的融合，催生了我们如今称为 **Agentic AI** 的概念。”\n  *“形成了…概念” is serviceable but a bit stiff; “催生了/诞生了” is more idiomatic.\n\nWhy score 3:\n- The passage is coherent and understandable without re-reading, but multiple spots have clear MT-style calques (“预设的响应进行适应”, abrupt “记住…”, title handling, spacing), making it feel translated rather than native-polished. With a few targeted edits it could reach 4."
+      },
+      {
+        "chunk_index": 33,
+        "segment_count": 1,
+        "src_chars": 372,
+        "mt_chars": 114,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Reads smoothly and coherently overall with near-native flow; only a few localized choices feel slightly translated/technical or mildly imprecise.\n\nKey fluency/coherence issues (with fixes):\n1) Mild MT-like parallelism / ellipsis in the action list\n- \"LLM 能在多步过程中做决策、执行并调整策略\" → \"LLM 能在多步过程中做出决策、采取行动并调整策略\"\n  Rationale: “执行” is missing an object and sounds clipped; the English has “take actions,” so “采取行动” is more natural and complete.\n\n2) Slightly awkward connector phrase\n- \"自主规划与行动\" → \"自主规划并采取行动\" / \"自主规划、并付诸行动\"\n  Rationale: “规划与行动” is understandable but reads a bit like a calque; native Chinese typically uses “并” or “付诸行动” to express the sequence.\n\n3) Word choice: “表现强劲” is acceptable but a bit slogan-like/marketing\n- \"使其在复杂环境中表现强劲\" → \"使其在复杂环境中表现出色\" / \"因此在复杂环境中非常强大\"\n  Rationale: “表现强劲” can feel like a report headline; “表现出色/非常强大” is more neutral and natural in explanatory prose.\n\n4) Minor consistency/precision: “过去的系统” slightly broad vs “过去的 agentic systems”\n- \"过去的系统依赖…\" → \"以往的智能体系统/早期的智能体系统依赖…\"\n  Rationale: Not a major coherence problem, but tightening the referent improves clarity and keeps terminology consistent.\n\nEvidence for score 4: The paragraph is cohesive, reads naturally without re-reading, and the logical progression is clear. However, the above spots are identifiable, concrete fixes, so it cannot be a 5."
+      },
+      {
+        "chunk_index": 34,
+        "segment_count": 1,
+        "src_chars": 395,
+        "mt_chars": 114,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Reads smoothly overall and sounds largely native; no cross-sentence coherence issues. Minor translationese and slight meaning/idiom awkwardness prevent a 5.\n\nKey issues (with fixes):\n1) Slightly calqued title phrasing\n- \"规划的力量与对工具的需求\" → \"规划的力量与工具的必要性\" / \"规划的力量及工具之必要\"\nReason: \"对……的需求\" is usable but a bit stiff/English-like here; \"必要性\" is more idiomatic.\n\n2) Unnatural/ambiguous reference and register in the second sentence\n- \"这源自其训练数据的多样性\" → \"这种能力源于其训练数据的多样性\" / \"这得益于训练数据的多样性\"\nReason: \"这\" is slightly vague; adding \"这种能力\" improves coherence. \"源自\" is fine but a touch formal; \"源于/得益于\" reads more natural in popular-science prose.\n\n3) Awkward enumeration collocations\n- \"包括逐步数学题\" → \"包括分步骤的数学题\" / \"包含分步推导的数学题\"\nReason: \"逐步数学题\" is not a natural collocation; readers may pause.\n\n4) Slightly non-native connectives within the list\n- \"教科书中的逻辑推理、代码中的条件语句以及法律文档中的结构化论证\" → \"教科书里的逻辑推理、代码里的 if-then/条件语句，以及法律文书中的结构化论证\"\nReason: The list is fine, but \"if-then\" is an important cue from the source; keeping it (or tightening to \"if-then 条件语句\") improves clarity and reduces literal drift.\n\n5) Minor stylistic choice in the last sentence\n- \"然而，LLM 亦有局限。\" → \"不过，LLM 也有局限。\" / \"但 LLM 也有其局限。\"\nReason: \"亦有\" is slightly bookish; not wrong, just mildly stiff.\n\nOverall: coherent, readable, and close to native. A handful of localized phrasing/collocation tweaks would make it fully polished."
+      },
+      {
+        "chunk_index": 35,
+        "segment_count": 2,
+        "src_chars": 324,
+        "mt_chars": 114,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall readable, but it has clear translationese and a couple of phrasing choices that cause native-reader pauses.\n\n1) Awkward calque / ill-fitting word choice\n- “外部工具或 **实用工具**” sounds unnatural in Chinese for “utilities.” “实用工具” is not wrong, but reads like a literal rendering and feels redundant next to “工具.” More native would use “外部工具或实用程序/工具程序/插件等”.\n  - “外部工具或 实用工具” → “外部工具或实用程序（utilities）/外部工具与工具程序”\n\n2) Quotation and apposition structure is choppy\n- The segment “或 **实用工具**，“求助朋友”。” has punctuation that makes the sentence stumble: the comma + quoted phrase reads like a dangling aside, and “求助朋友” as a bare quoted verb phrase is odd.\n  - “外部工具或 实用工具，“求助朋友”” → “外部工具或实用程序，才能‘向朋友求助’，并在现实世界中采取行动”\n\n3) Minor coherence/flow issue in the first sentence\n- The cause-effect is fine, but the fronting “为了在现实世界采取行动” + later “‘求助朋友’” makes the intent slightly unclear on first pass (are they calling a friend, or using tools?). A more native ordering would group the purpose and the mechanism cleanly.\n  - “为了在现实世界采取行动，它们必须连接到外部工具…‘求助朋友’。” → “要在现实世界中采取行动，它们必须接入外部工具/实用程序，相当于可以‘向朋友求助’。”\n\n4) Term consistency / naturalness\n- “Agentic AI” is left untranslated while “LLM” is abbreviated; that’s acceptable in technical contexts, but “Agentic AI” could benefit from a more natural Chinese label if the surrounding text is Chinese.\n  - “关于 Agentic AI 和 LLM 的说法” → “关于具代理能力的 AI（Agentic AI）和大语言模型（LLM）的说法”\n\nBecause the text is understandable and mostly grammatical but has multiple noticeable MT artifacts (literal word choice, awkward punctuation/apposition), it fits score 3 rather than 4–5."
+      },
+      {
+        "chunk_index": 36,
+        "segment_count": 3,
+        "src_chars": 440,
+        "mt_chars": 144,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads clearly and is coherent, but it still feels like a translation in multiple places. Several phrases are literal/calqued and slightly unidiomatic, causing small pauses. Not bad enough for “Poor,” but not native-smooth enough for 4.\n\nKey fluency/coherence issues:\n1) Punctuation/structure feels machine-like (stacked semicolons) and disrupts natural rhythm.\n- “正确！LLM 需要外部实用工具来执行现实世界的任务；多样化的训练数据让它们能有效解决复杂问题；此外，可适应性是 Agentic AI 的关键特征。”\n  → Suggested: “正确！LLM 需要借助外部工具来完成现实世界的任务，而多样化的数据训练也使它们能够有效应对复杂问题。此外，适应性还是 Agentic AI 的关键特征。”\n\n2) Word choice is slightly off / calque-ish.\n- “外部实用工具” is not a natural collocation in Chinese; it reads like “external utilities” copied over.\n  → “外部实用工具 → 外部工具 / 外部工具链 / 外部工具（如检索、调用API等）”\n- “执行现实世界的任务” is understandable but stiff; “执行” + “任务” is OK, yet “现实世界的任务” sounds translated.\n  → “执行现实世界的任务 → 在现实场景中完成任务 / 处理现实任务”\n\n3) Some phrasing is grammatically fine but not idiomatic in context.\n- “多样化的训练数据让它们能有效解决复杂问题” reads a bit blunt/causal like MT; Chinese would more naturally say training “使其具备能力/更擅长”.\n  → “让它们能有效解决复杂问题 → 使它们能够更有效地应对复杂问题 / 提升它们处理复杂问题的能力”\n\n4) Slightly awkward emphasis/wording in the second paragraph.\n- “LLM 可根据遇到的任务调整自身行为” is understandable, but “遇到的任务” is a direct calque of “encounter”; “面对/针对” fits better.\n  → “根据遇到的任务 → 针对所面对的任务 / 根据不同任务”\n- “使得问题解决更加灵活” is also calqued; Chinese commonly says “解决问题更灵活/更具灵活性”.\n  → “使得问题解决更加灵活 → 让解决问题更灵活 / 从而更灵活地解决问题”\n\n5) Bracketed UI message is OK but can be more natural.\n- “[你错过了一个正确答案。]” is understandable but slightly odd in Chinese UX; usually “漏选/漏答/错过” depends on context.\n  → “你错过了一个正确答案 → 你漏选了一个正确选项 / 你漏答了一题（正确答案）”\n\nBecause multiple areas would benefit from rewriting for native flow (collocations, calques, and machine-like semicolon chaining), the text is “acceptable but clearly translated,” aligning with score 3."
+      },
+      {
+        "chunk_index": 37,
+        "segment_count": 5,
+        "src_chars": 480,
+        "mt_chars": 165,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall it’s readable and logically ordered, but it consistently feels like a direct translation with several calques and awkward collocations. A native reader will pause in multiple places, though it’s not totally broken.\n\nKey fluency/coherence issues:\n\n1) Unnatural/half-translated term left in English\n- “Agentic AI 依赖硬编码的规则…” → “智能体 AI/代理式 AI 依赖预设（硬编码）的规则…”\n  Keeping “Agentic AI” untranslated is jarring in otherwise Chinese text and hurts coherence/terminology consistency.\n\n2) Awkward instruction phrasing / missing object\n- “再审视你的选择。” → “再看看你选的答案。” / “请再检查你选择的答案。”\n  “再审视你的选择” is stiff and sounds like a literal calque; also the source implies “the answer you selected,” not just a generic “choice.”\n\n3) Calque of “utilities” and wrong register\n- “外部 **实用工具**” → “外部工具/外部功能（工具）/外部组件”\n  “实用工具” reads like “handy tools” or PC “utilities,” and the bolding around it makes it feel like an unlocalized glossary item rather than natural Chinese.\n\n4) “Actions” rendered inconsistently and unnaturally as “动作”\n- “执行…动作” → “执行…操作/采取行动/完成…任务”\n  In this AI context, “动作” is oddly physical and makes the sentence feel translated.\n\n5) Reference/wording slightly off in the bracketed feedback\n- “[你错过了一个正确答案。]” → “[你漏选了一个正确答案。]” / “[你遗漏了一个正确选项。]”\n  “错过” is more like “missed the chance,” less natural for quiz feedback.\n\n6) Final sentence is grammatical but still MT-stiff\n- “LLM 在多样化的数据集上训练，这帮助它们分解复杂问题。” → “LLM 在多样化数据集上进行训练，因此能够将复杂问题拆解开来。”\n  “这帮助它们…” is a common translationese structure; “分解复杂问题” is also less idiomatic than “拆解/拆分复杂问题.”\n\nWhy score 3:\n- The text is understandable and flows sentence-to-sentence, but multiple recurring translationese patterns (“再审视”, “实用工具”, “动作”, “这帮助它们…”) mean it does not read natively. Several sentences would benefit from rewriting, but the reader doesn’t get completely lost or face major cross-sentence coherence failures."
+      },
+      {
+        "chunk_index": 38,
+        "segment_count": 2,
+        "src_chars": 455,
+        "mt_chars": 162,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent, with only a couple of minor translation-ish choices that create slight stiffness or register mismatch.\n\n1) Minor awkward phrasing / calque feel\n- \"想一想是什么让 LLM 能够有效处理复杂问题。\" → \"想想是什么让 LLM 能够高效地处理复杂问题。\"\n  Rationale: \"想一想\" is a bit instructional/childlike and slightly stilted here; \"高效地\" is more idiomatic than \"有效\" for \"process\" in this context.\n\n2) Term choice / consistency\n- \"### 关键术语\" → \"### 核心术语\" / \"### 关键概念\"\n  Rationale: \"Key Terms\" is commonly rendered as \"核心术语/关键概念\". \"关键术语\" is understandable but slightly less natural as a heading.\n\n3) Sentence rhythm and connectives\n- \"与环境互动的智能系统，如自动驾驶汽车、文本聊天机器人和视频游戏角色等。\" → \"与环境交互的智能系统，例如自动驾驶汽车、文本聊天机器人，以及电子游戏中的角色。\"\n  Rationale: Current list is fine, but \"互动\" is acceptable yet slightly colloquial; adding a light connective (\"例如/以及\") improves native flow. Also \"视频游戏角色\" can sound like a direct calque; \"电子游戏中的角色\" is a bit more idiomatic.\n\n4) One spot slightly heavy/MT-like density (but still fluent)\n- \"让其无需遵循硬编码规则便能自主规划和行动的理念。\" → \"其核心是把大型语言模型作为智能体的“大脑”，使其不必依赖硬编码规则，也能自主规划并采取行动。\"\n  Rationale: The original is grammatical, but information is packed into a single modifier chain; a small restructure improves readability.\n\nEvidence for score: The passage is largely smooth and native-sounding, with no cross-sentence coherence issues and only minor localized stiffness/word-choice calques. Fixes are optional refinements rather than necessary rewrites, so it fits a 4 rather than 3 or 5."
+      },
+      {
+        "chunk_index": 39,
+        "segment_count": 1,
+        "src_chars": 353,
+        "mt_chars": 114,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent as Simplified Chinese, with only minor stiffness and one reference ambiguity.\n\nKey issues:\n1) Pronoun/reference is slightly unclear in the opening sentence\n- \"在本文中，它特指由 LLM 驱动的 AI 智能体。\" → \"本文所指的是由 LLM 驱动的 AI 智能体。\" / \"在本文中，该术语特指由 LLM 驱动的 AI 智能体。\"\nRationale: Starting with “它” forces the reader to infer what “it” refers to (which term?). This creates a small pause even though it’s understandable.\n\n2) Minor calque/technical stiffness\n- \"在本文语境下\" → \"在本文中\" / \"在本文语境中\"\nRationale: “语境下” is common but a bit formulaic/translated; “在本文中” is smoother and more direct for glossary-style definitions.\n\n3) Slightly literal causal connector in the Black Box definition\n- \"用以描述像 LLM 这样的复杂模型，因为人们往往难以完全理解其内部过程。\" → \"用于形容 LLM 等复杂模型，因为其内部机理往往难以完全理解。\"\nRationale: Current sentence is acceptable, but “用以描述…因为…” reads a touch bookish and MT-ish; tightening improves native fluency.\n\nEvidence for score 4: The text is largely native-sounding and flows well, with only localized edits needed; no major coherence breakdowns, but the initial “它” prevents a 5."
+      },
+      {
+        "chunk_index": 40,
+        "segment_count": 1,
+        "src_chars": 395,
+        "mt_chars": 149,
+        "score": 3,
+        "label": "Acceptable",
+        "rationale": "Overall reads smoothly enough, but it has multiple clear translation-calque choices and terminology awkwardness that make it feel “translated” rather than native. The bullets are coherent and the references are consistent, so it’s not broken—just stiff and slightly off in phrasing.\n\nKey fluency/coherence issues:\n1) Non-native terminology / calque in the first item\n- “链式思维” is not the common Chinese term for “Chain of Thought” in this context; native technical writing overwhelmingly uses “思维链/思维链（CoT）”. “链式思维” reads like a literal back-formation and causes a small pause.\n  - “链式思维、反思、ReAct” → “思维链（Chain-of-Thought/CoT）、反思（Reflection）、ReAct”\n- “为 AI 解锁了许多新能力” is a direct calque of “unlocking capabilities” and sounds marketing-like/translated. Native phrasing would be “促成/带来/推动……新能力”.\n  - “为 AI 解锁了许多新能力” → “推动了 AI 的多项新能力” / “让 AI 获得了许多新能力”\n\n2) Awkward noun phrase in item 1\n- “2022 和 2023 年的重要学术突破” is understandable, but it’s slightly clunky; “2022—2023 年间的” is more natural.\n  - “2022 和 2023 年的重要学术突破” → “2022—2023 年间的重要学术突破”\n\n3) Minor register/word choice issues in item 2\n- “最早的智能体例子之一” is a bit redundant (“例子” with “之一”) and not the most natural collocation; “案例/实例” works better.\n  - “最早的智能体例子之一” → “最早的智能体实例之一”\n- “电脑程序” is acceptable but slightly colloquial/dated in technical text; “计算机程序” is more standard.\n  - “基于规则的电脑程序” → “基于规则的计算机程序”\n- “用来模拟心理治疗师” is understandable but slightly unnatural; in Chinese you’d more often say “模拟……进行对话/咨询”.\n  - “用来模拟心理治疗师” → “用于模拟心理治疗师进行对话/咨询”\n\n4) Terminology consistency in item 3\n- “大型语言模型 (LLM)” is okay, but the standard term is “大语言模型（LLM）”. “大型语言模型” reads like a literal translation and feels less idiomatic in current Chinese AI discourse.\n  - “大型语言模型 (LLM)” → “大语言模型（LLM）”\n- “深度学习和 AI 的一个分支” is slightly odd because LLMs are typically described as a model class within NLP/AI rather than a “branch”. A more natural phrasing is “一种……模型/模型家族”.\n  - “深度学习和 AI 的一个分支” → “深度学习领域的一类模型/AI 中的一类模型”\n\nWhy score 3:\n- The text is coherent and readable without re-reading, so it’s not ≤2.\n- But multiple recurring calques/terminology choices (“链式思维”, “解锁新能力”, “大型语言模型”, “一个分支”) make it clearly translated and in need of several small rewrites, so it cannot be 4 or 5."
+      },
+      {
+        "chunk_index": 41,
+        "segment_count": 1,
+        "src_chars": 358,
+        "mt_chars": 104,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads natural and coherent in Chinese; minimal MT artifacts. Flow is fine across bullets, and terminology is mostly idiomatic.\n\nMinor fluency / wording issues (localized):\n1) Slightly calqued/technical mismatch: “token” rendered as “符号” can feel off in ML context (reads like punctuation/symbols rather than ‘token’ units).\n   - “下一个词或符号” → “下一个词或词元（token）/标记（token）”\n\n2) Awkward intensifier stack: “高度先进的自动补全功能” is understandable but a bit stiff; Chinese would more naturally say “更高级的自动补全”.\n   - “类似于高度先进的自动补全功能” → “类似于更高级的自动补全（功能）”\n\n3) Bullet definition slightly unnatural: “模型训练过程所在的系统” reads like a location/hosting calque; more idiomatic would describe it as the computational structure/framework.\n   - “模型训练过程所在的系统” → “用于进行模型训练的系统/进行模型训练的计算框架”\n\nThese are small, fixable phrasing choices; the text does not require re-reading and largely sounds native, so 4 fits (not 5 because concrete improvements are clearly identifiable)."
+      },
+      {
+        "chunk_index": 42,
+        "segment_count": 1,
+        "src_chars": 284,
+        "mt_chars": 100,
+        "score": 4,
+        "label": "Good",
+        "rationale": "Overall reads naturally and coherently as Chinese. Both bullets are smooth and require no re-reading. Minor issues are mostly lexical choice and slight stiffness, not meaning-breaking.\n\nKey issues / suggested improvements:\n1) Slightly awkward collocation in the first bullet\n- \"是现代 AI 智能体强大表现的重要原因\" → \"是现代 AI 智能体之所以能力强大的关键原因之一\" / \"是现代 AI 智能体能力显著提升的关键因素之一\"\nRationale: \"强大表现\" is a bit calquey and abstract; \"能力强大/能力提升\" is more idiomatic.\n\n2) \"实用工具\" is understandable but not the most idiomatic term for \"Utilities\" in this context\n- \"实用工具\" → \"工具（Utilities）\" / \"外部工具\" / \"实用程序（utilities）\"\nRationale: In AI/agent tooling contexts, \"外部工具\" or keeping the English/gloss is more standard; \"实用工具\" can sound like a generic consumer phrase.\n\n3) Minor syntactic tightening in the second bullet for naturalness\n- \"可以连接 LLM 的外部工具，使其在现实世界中采取行动\" → \"可与 LLM 连接的外部工具，使其能够在现实世界中执行操作\"\nRationale: \"采取行动\" is fine, but \"执行操作\" fits technical writing better; adding \"能够\" improves flow.\n\nEvidence for score 4: The text is native-quality overall with only 1–2 localized phrasing/terminology tweaks; no cross-sentence coherence problems and no heavy MT artifacts."
+      }
+    ],
+    "percentiles": {
+      "min": 3.0,
+      "max": 4.0,
+      "mean": 3.488372093023256,
+      "median": 3.0,
+      "p10": 3.0,
+      "p25": 3.0,
+      "std": 0.499864773493132
+    }
+  },
+  "terminology": {
+    "terminology_score": 0.7897521367521367,
+    "consistency_score": 0.9088461538461539,
+    "compliance_score": 0.6111111111111112,
+    "keep_terms_count": 18,
+    "translate_terms_count": 13,
+    "terms": [
+      {
+        "term": "Agentic AI Fluency",
+        "policy": "KEEP",
+        "reason": "Course title/program name; should remain unchanged as a named offering."
+      },
+      {
+        "term": "Agentic AI",
+        "policy": "KEEP",
+        "reason": "Coined/marketing-style label for a specific paradigm; best kept as an English term for consistency."
+      },
+      {
+        "term": "AI Agents",
+        "policy": "TRANSLATE",
+        "reason": "Core domain concept repeated throughout; has an established Chinese equivalent and should be translated consistently."
+      },
+      {
+        "term": "AI Agent",
+        "policy": "TRANSLATE",
+        "reason": "Core domain concept (singular form) used definitionally; should be translated consistently."
+      },
+      {
+        "term": "agentic reasoning",
+        "policy": "TRANSLATE",
+        "reason": "Key technical concept describing a capability within agentic systems; should be translated consistently."
+      },
+      {
+        "term": "Large Language Model (LLM)",
+        "policy": "TRANSLATE",
+        "reason": "Standard technical term with a well-established Chinese equivalent; central to the document."
+      },
+      {
+        "term": "Generative AI",
+        "policy": "TRANSLATE",
+        "reason": "Standard technical term with established Chinese equivalent; central prerequisite concept."
+      },
+      {
+        "term": "ChatGPT",
+        "policy": "KEEP",
+        "reason": "Product/model name; must remain in English."
+      },
+      {
+        "term": "Udacity",
+        "policy": "KEEP",
+        "reason": "Organization/brand name; must remain in English."
+      },
+      {
+        "term": "Discovering Generative AI",
+        "policy": "KEEP",
+        "reason": "Course/product title; should remain unchanged as a named offering."
+      },
+      {
+        "term": "Artificial Intelligence (AI)",
+        "policy": "TRANSLATE",
+        "reason": "Standard technical term with established Chinese equivalent; defined in the text."
+      },
+      {
+        "term": "Neural Network",
+        "policy": "TRANSLATE",
+        "reason": "Standard ML technical term with established Chinese equivalent; appears in explanatory/definitional context."
+      },
+      {
+        "term": "black boxes",
+        "policy": "TRANSLATE",
+        "reason": "Established descriptive term in AI interpretability context; should be translated consistently."
+      },
+      {
+        "term": "open-source models",
+        "policy": "TRANSLATE",
+        "reason": "Standard category term with established Chinese equivalent; contrasted with proprietary models."
+      },
+      {
+        "term": "Chain of Thought",
+        "policy": "KEEP",
+        "reason": "Named technique label used in literature and product discussions; commonly kept in English for consistency."
+      },
+      {
+        "term": "Reflection",
+        "policy": "KEEP",
+        "reason": "Named technique label presented as a proper-noun-style method; typically kept in English in AI contexts."
+      },
+      {
+        "term": "ReAct",
+        "policy": "KEEP",
+        "reason": "Specific coined method name/acronym; should remain in English."
+      },
+      {
+        "term": "OpenAI",
+        "policy": "KEEP",
+        "reason": "Company/organization name; must remain in English."
+      },
+      {
+        "term": "Mistral",
+        "policy": "KEEP",
+        "reason": "Model/brand family name; should remain in English."
+      },
+      {
+        "term": "Meta's LLaMA",
+        "policy": "KEEP",
+        "reason": "Model family name including brand reference; should remain in English."
+      },
+      {
+        "term": "DeepSeek",
+        "policy": "KEEP",
+        "reason": "Model/organization/product name; should remain in English."
+      },
+      {
+        "term": "OpenAI's o-series",
+        "policy": "KEEP",
+        "reason": "Product/model series name; should remain in English."
+      },
+      {
+        "term": "ELIZA",
+        "policy": "KEEP",
+        "reason": "Specific historical program name; proper noun and should remain in English."
+      },
+      {
+        "term": "MIT",
+        "policy": "KEEP",
+        "reason": "Organization acronym; proper noun that should remain in English."
+      },
+      {
+        "term": "Microsoft's Clippy",
+        "policy": "KEEP",
+        "reason": "Product/feature name; proper noun that should remain in English."
+      },
+      {
+        "term": "AlphaGo",
+        "policy": "KEEP",
+        "reason": "Product/model name; proper noun that should remain in English."
+      },
+      {
+        "term": "LLM-powered agents",
+        "policy": "TRANSLATE",
+        "reason": "Key concept describing agent type; should be translated consistently to avoid variation."
+      },
+      {
+        "term": "AutoGPT",
+        "policy": "KEEP",
+        "reason": "Product/project name; must remain in English."
+      },
+      {
+        "term": "Reasoning Agents",
+        "policy": "TRANSLATE",
+        "reason": "Category label for a class of agents; should be translated consistently."
+      },
+      {
+        "term": "reasoning models",
+        "policy": "TRANSLATE",
+        "reason": "Technical model class term used repeatedly and defined; should be translated consistently."
+      },
+      {
+        "term": "utilities",
+        "policy": "TRANSLATE",
+        "reason": "Defined key term for external tools connected to LLMs; should be translated consistently."
+      }
+    ],
+    "term_results": [
+      {
+        "term": "Agentic AI Fluency",
+        "policy": "KEEP",
+        "expected": 4,
+        "found": 4,
+        "preserved": 0,
+        "translated": 4,
+        "omitted": 0,
+        "score": 0.0,
+        "violations": [
+          "Agentic AI 熟练度",
+          "Agentic AI 熟练度",
+          "Agentic AI 熟练度",
+          "Agentic AI 熟练度"
+        ]
+      },
+      {
+        "term": "Agentic AI",
+        "policy": "KEEP",
+        "expected": 18,
+        "found": 18,
+        "preserved": 18,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "AI Agents",
+        "policy": "TRANSLATE",
+        "expected": 6,
+        "found": 6,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "ai 智能体"
+        ]
+      },
+      {
+        "term": "AI Agent",
+        "policy": "TRANSLATE",
+        "expected": 11,
+        "found": 11,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "ai 智能体"
+        ]
+      },
+      {
+        "term": "agentic reasoning",
+        "policy": "TRANSLATE",
+        "expected": 1,
+        "found": 1,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "智能体的推理"
+        ]
+      },
+      {
+        "term": "Large Language Model (LLM)",
+        "policy": "TRANSLATE",
+        "expected": 4,
+        "found": 4,
+        "score": 0.375,
+        "unique_count": 3,
+        "variants": [
+          "llm",
+          "大型语言模型（llm）",
+          "大型语言模型 (llm)"
+        ]
+      },
+      {
+        "term": "Generative AI",
+        "policy": "TRANSLATE",
+        "expected": 5,
+        "found": 5,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "生成式 ai"
+        ]
+      },
+      {
+        "term": "ChatGPT",
+        "policy": "KEEP",
+        "expected": 5,
+        "found": 5,
+        "preserved": 5,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "Udacity",
+        "policy": "KEEP",
+        "expected": 4,
+        "found": 4,
+        "preserved": 3,
+        "translated": 0,
+        "omitted": 1,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "Discovering Generative AI",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 0,
+        "translated": 1,
+        "omitted": 0,
+        "score": 0.0,
+        "violations": [
+          "探索生成式 AI"
+        ]
+      },
+      {
+        "term": "Artificial Intelligence (AI)",
+        "policy": "TRANSLATE",
+        "expected": 3,
+        "found": 3,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "人工智能 (ai)"
+        ]
+      },
+      {
+        "term": "Neural Network",
+        "policy": "TRANSLATE",
+        "expected": 3,
+        "found": 3,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "神经网络"
+        ]
+      },
+      {
+        "term": "black boxes",
+        "policy": "TRANSLATE",
+        "expected": 1,
+        "found": 1,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "黑盒"
+        ]
+      },
+      {
+        "term": "open-source models",
+        "policy": "TRANSLATE",
+        "expected": 3,
+        "found": 3,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "开源模型"
+        ]
+      },
+      {
+        "term": "Chain of Thought",
+        "policy": "KEEP",
+        "expected": 2,
+        "found": 2,
+        "preserved": 0,
+        "translated": 2,
+        "omitted": 0,
+        "score": 0.0,
+        "violations": [
+          "链式思维",
+          "链式思维"
+        ]
+      },
+      {
+        "term": "Reflection",
+        "policy": "KEEP",
+        "expected": 2,
+        "found": 2,
+        "preserved": 0,
+        "translated": 2,
+        "omitted": 0,
+        "score": 0.0,
+        "violations": [
+          "反思",
+          "反思"
+        ]
+      },
+      {
+        "term": "ReAct",
+        "policy": "KEEP",
+        "expected": 2,
+        "found": 2,
+        "preserved": 2,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "OpenAI",
+        "policy": "KEEP",
+        "expected": 3,
+        "found": 3,
+        "preserved": 3,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "Mistral",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 1,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "Meta's LLaMA",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 0,
+        "translated": 1,
+        "omitted": 0,
+        "score": 0.0,
+        "violations": [
+          "Meta 的 LLaMA"
+        ]
+      },
+      {
+        "term": "DeepSeek",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 1,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "OpenAI's o-series",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 0,
+        "translated": 1,
+        "omitted": 0,
+        "score": 0.0,
+        "violations": [
+          "OpenAI 的 o 系列"
+        ]
+      },
+      {
+        "term": "ELIZA",
+        "policy": "KEEP",
+        "expected": 2,
+        "found": 2,
+        "preserved": 2,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "MIT",
+        "policy": "KEEP",
+        "expected": 5,
+        "found": 5,
+        "preserved": 2,
+        "translated": 0,
+        "omitted": 3,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "Microsoft's Clippy",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 0,
+        "translated": 1,
+        "omitted": 0,
+        "score": 0.0,
+        "violations": [
+          "微软的 Clippy"
+        ]
+      },
+      {
+        "term": "AlphaGo",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 1,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "LLM-powered agents",
+        "policy": "TRANSLATE",
+        "expected": 1,
+        "found": 1,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "由 llm 驱动的智能体"
+        ]
+      },
+      {
+        "term": "AutoGPT",
+        "policy": "KEEP",
+        "expected": 1,
+        "found": 1,
+        "preserved": 1,
+        "translated": 0,
+        "omitted": 0,
+        "score": 1.0,
+        "violations": []
+      },
+      {
+        "term": "Reasoning Agents",
+        "policy": "TRANSLATE",
+        "expected": 1,
+        "found": 1,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "推理型智能体"
+        ]
+      },
+      {
+        "term": "reasoning models",
+        "policy": "TRANSLATE",
+        "expected": 4,
+        "found": 4,
+        "score": 1.0,
+        "unique_count": 1,
+        "variants": [
+          "推理模型"
+        ]
+      },
+      {
+        "term": "utilities",
+        "policy": "TRANSLATE",
+        "expected": 5,
+        "found": 5,
+        "score": 0.44,
+        "unique_count": 3,
+        "variants": [
+          "外部实用工具",
+          "实用工具",
+          "工具"
+        ]
+      }
+    ]
+  }
+}

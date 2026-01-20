@@ -304,3 +304,175 @@ For the most reliable evaluation, follow these construction rules:
 | **Terminology** | Pre-filtering | Use string matching before LLM calls to reduce tokens and improve accuracy |
 | **Terminology** | Validation | Track expected vs found occurrences to catch LLM misses |
 | **Terminology** | Deduplication | Case-insensitive dedupe of terms before evaluation |
+
+---
+
+## How to Work with Cursor (Vibe Coding)
+
+This section documents how I used Cursor to build this evaluation system through "vibe coding" — a collaborative approach where you guide the AI with clear intent while letting it handle implementation details.
+
+### Step 1: Think First, Code Later
+
+**Cursor is a coding tool, not a brainstorming tool.**
+
+Before opening Cursor, I needed to think carefully about:
+
+- **Requirements**: What problem am I solving? What are the success criteria?
+- **High-level strategy**: What dimensions to evaluate? (Adequacy, Coherence, Terminology)
+- **Evaluation framework**: What tools/methods for each dimension?
+  - Adequacy → COMETKiwi (reference-free quality estimation)
+  - Coherence → LLM-as-judge (native reading effort test)
+  - Terminology → LLM extraction + HHI consistency scoring
+- **Thresholds**: What scores indicate "good enough"?
+- **Scoring system**: How to aggregate and report results?
+
+**Takeaway**: Cursor accelerates implementation, but you still need to own the architecture. Garbage requirements in → garbage code out.
+
+### Step 2: Provide PRD and Implementation Strategy
+
+Once I had clarity, I gave Cursor:
+
+1. **PRD (Product Requirements Document)**: Clear description of what I wanted to build
+2. **Implementation strategy**: High-level approach for each component
+3. **Sample data**: Real examples to test against
+4. **Basic file structure**: Starting point for organization
+
+This gave Cursor enough context to make intelligent decisions while implementing.
+
+**Takeaway**: The more context you provide upfront, the less back-and-forth correction you'll need later.
+
+### Step 3: Set Ground Rules for Cursor
+
+After providing context, I asked Cursor to read everything and established these rules:
+
+**Build incrementally, not all at once**
+- Follow my instructions step by step
+- Don't build the entire system in one go
+- Wait for my feedback before moving to the next component
+
+**Start with Jupyter notebooks, not Python files**
+- Notebooks are better for debugging and experimenting
+- Can see intermediate outputs at each step
+- Easy to iterate on prompts and parameters
+- Convert to `.py` files only after the logic is validated
+
+**Be verbose — print everything**
+- Print as many messages and logs as possible during development
+- Show intermediate results, API responses, scores at each step
+- Makes it easier to understand what's happening and catch issues early
+- Can always remove verbose output later for production
+
+**Keep code flat and testable**
+- Avoid functions inside functions (nested functions)
+- Every piece of logic should be testable independently
+- Results should be visible at each step
+- Makes debugging much easier when something goes wrong
+
+**Takeaway**: These rules optimize for **learning and iteration**, not for production code. The goal is to understand what works before refactoring into clean modules.
+
+### Step 4: Implement Critically, Not Passively
+
+My goal wasn't just a quick prototype — I wanted to experiment with frameworks and methods, understand feasibility, and learn what works. This requires active engagement:
+
+**Understand each function at a high level**
+- Don't just accept code that "works"
+- Ask: What is this function doing? Why this approach?
+- Make sure you can explain the logic before moving on
+
+**Test everything with visible output**
+- Run each function and inspect the output
+- Verify the output is **exactly** what you need, not just "something that looks right"
+- Edge cases and unexpected output reveal the real behavior
+
+**Ask "why" and challenge the implementation**
+- When results aren't what you expected, ask Cursor to explain
+- Don't assume the code is correct just because it runs
+- Question design decisions: "Why did you do it this way?"
+
+**⚠️ Critical: Cursor tends to build on top of existing code**
+
+This is the most important lesson:
+
+- Cursor defaults to **fixing** what's broken, not **rethinking** the approach
+- It adds patches on top of patches instead of stepping back
+- The original implementation might have been wrong from the start
+- Cursor won't spontaneously say "actually, let's try a different approach"
+
+**Your job as the human**:
+- Be skeptical: "Why don't we do it this way instead?"
+- Challenge complexity: "Does this really need to be this complicated?"
+- Force a reset when needed: "Let's ignore what we built and think fresh"
+- Remember: You're the architect, Cursor is the builder
+
+**Takeaway**: Cursor optimizes locally (fix this error, add this feature). You need to optimize globally (is the overall approach correct?). The longer you go without questioning the foundation, the harder it becomes to change direction.
+
+### Step 5: Own Your Prompt Engineering
+
+Prompt engineering is where the magic happens — and where Cursor's help has limits.
+
+**Don't outsource prompt iteration to Cursor**
+- Cursor can write prompts, but it doesn't know what "good output" looks like for your use case
+- It will make generic changes that seem reasonable but miss the nuance
+- The difference between a score of 2 vs 3 requires domain understanding
+
+**Do your own research**
+- Read papers, blog posts, and examples of similar evaluation prompts
+- Understand *why* certain prompt patterns work (chain-of-thought, persona, rubrics)
+- Test variations manually and compare outputs side by side
+
+**Manually iterate on prompts**
+- Write the prompt yourself, run it, inspect the output
+- Make small targeted changes and observe the effect
+- Document what works and what doesn't (see the prompt version notes in this doc)
+
+**Takeaway**: Prompt engineering is a creative, experimental process. Cursor can help with boilerplate, but the craft of getting the right output requires your judgment and iteration.
+
+### Step 6: End-to-End Testing with Real Data
+
+Before refactoring, validate the system works correctly across different scenarios.
+
+**Test with multiple data files**
+- Don't just test with one "happy path" file
+- Use files with different quality levels (good translations, bad translations)
+- Include edge cases: short segments, long documents, missing data
+
+**Verify results match expectations**
+- Manually review a sample of outputs
+- Check: Do the scores make sense? Are the right issues flagged?
+- Compare automated results to your human judgment
+
+**Catch integration issues early**
+- Components that work in isolation may fail together
+- Data format mismatches, missing fields, unexpected nulls
+- Better to find these now than after refactoring
+
+**Takeaway**: End-to-end testing builds confidence that the system works. It's also your last chance to catch fundamental issues before investing time in clean code.
+
+### Step 7: Refactor from Notebooks to Python Files
+
+Once the logic is validated and tested, convert notebooks to production-ready code.
+
+**What changes during refactoring**
+- Remove verbose debug output (or make it optional via `verbose` flag)
+- Wrap code in proper functions with docstrings
+- Add type hints for clarity
+- Extract configuration to variables at the top
+- Add error handling for edge cases
+
+**What to preserve**
+- The core logic that you validated in notebooks
+- Comments explaining non-obvious decisions
+- The structure that made testing easy
+
+**Organize into logical modules**
+- `evaluators/` — Core evaluation logic (adequacy, coherence, terminology)
+- `data_utils.py` — Data loading and normalization
+- `evaluate.py` — Main entry point with configuration
+- `report.py` — Result formatting and saving
+- `plot.py` — Visualization
+
+**Takeaway**: Refactoring is about packaging validated logic, not rewriting it. If you find yourself changing the logic significantly, go back to the notebook and validate first.
+
+### Step 8: (To be continued...)
+
+<!-- Add more steps as the process evolves -->

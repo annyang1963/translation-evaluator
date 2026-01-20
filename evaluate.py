@@ -45,7 +45,7 @@ from report import (
 # =============================================================================
 
 # Path to your translation file (Excel with 'source' and 'translation' columns)
-TRANSLATION_FILE = "data/test_CN_segmented_4o.xlsx"
+TRANSLATION_FILE = "data/test_CN_segmented_v2.xlsx"
 
 # Target language of the translation
 TARGET_LANGUAGE = "Chinese-simplified"
